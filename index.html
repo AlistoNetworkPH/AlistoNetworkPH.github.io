@@ -2142,106 +2142,6 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
     buildBtns.forEach(b => b.addEventListener('click', () => renderBuild(b.dataset.build)));
     document.getElementById('f-cta').addEventListener('click', () => {
       selectMission('custom');
-
-    /* 5B. Interactive Napkin-to-Launchpad Idea Builder (Delegated & Hardened) */
-    (() => {
-      const section = document.getElementById('launchpad');
-      const headlineEl = document.getElementById('lp-headline');
-      const copyEl = document.getElementById('lp-copy');
-      const badgeEl = document.getElementById('lp-fit-badge');
-      const outStage = document.getElementById('lp-out-stage');
-      const outEngine = document.getElementById('lp-out-engine');
-      const outMode = document.getElementById('lp-out-mode');
-      const sendBtn = document.getElementById('lp-send-btn');
-      if (!section || !headlineEl || !sendBtn) return;
-
-      const state = {
-        stage: 'Fresh idea on paper',
-        engine: 'Android or Windows Desktop App',
-        mode: 'Client Build (Scoped Project)'
-      };
-
-      /* Seed initial state from whichever chips start active in the DOM */
-      section.querySelectorAll('[data-lp-group]').forEach(group => {
-        const key = group.getAttribute('data-lp-group');
-        const activeBtn = group.querySelector('.lp-chip.active') || group.querySelector('.lp-chip');
-        if (key && activeBtn) {
-          state[key] = activeBtn.getAttribute('data-lp-val') || activeBtn.textContent.trim();
-        }
-      });
-
-      function updateReadout() {
-        if (outStage) outStage.textContent = state.stage;
-        if (outEngine) outEngine.textContent = state.engine;
-        if (outMode) outMode.textContent = state.mode;
-
-        if (state.mode === 'Strategic Partnership' || state.stage === 'Want to co-build and share upside') {
-          if (badgeEl) badgeEl.textContent = 'PARTNER TRACK';
-          headlineEl.textContent = "Let's Co-Architect a Real Venture.";
-          if (copyEl) copyEl.textContent = "You bring industry muscle, distribution, or capital; we bring full-lifecycle systems architecture and battle-tested engineering. Let's put real math and working software behind it.";
-        } else if (state.stage === 'Existing business outgrowing Excel') {
-          if (badgeEl) badgeEl.textContent = 'OPS UPGRADE';
-          headlineEl.textContent = 'Retire the Broken Spreadsheets.';
-          if (copyEl) copyEl.textContent = 'We map how your staff actually operates day-to-day, then replace manual chasing and scattered chat threads with one clean, awesome system your company owns outright.';
-        } else if (state.engine === 'Not sure yet (architect it with me)') {
-          if (badgeEl) badgeEl.textContent = 'ARCHITECTURE CALL';
-          headlineEl.textContent = 'Bring the Problem. We Will Map the Stack.';
-          if (copyEl) copyEl.textContent = 'You do not need technical specs to start. Tell us the business model and bottlenecks, and we will lay out the leanest database, app, and rollout plan.';
-        } else {
-          if (badgeEl) badgeEl.textContent = 'BUILD READY';
-          headlineEl.textContent = 'Turn That Napkin Sketch Into a Real v1.';
-          if (copyEl) copyEl.textContent = 'We strip out bloated agency overhead, design the full architecture upfront, and build an awesome working Android, Windows, or web platform you can test with real users fast.';
-        }
-      }
-
-      section.addEventListener('click', (e) => {
-        const btn = e.target.closest('.lp-chip');
-        if (!btn) return;
-        const group = btn.closest('[data-lp-group]');
-        if (!group) return;
-        const key = group.getAttribute('data-lp-group');
-
-        group.querySelectorAll('.lp-chip').forEach(chip => {
-          const isPicked = chip === btn;
-          chip.classList.toggle('active', isPicked);
-          chip.setAttribute('aria-pressed', isPicked ? 'true' : 'false');
-        });
-
-        state[key] = btn.getAttribute('data-lp-val') || btn.textContent.trim();
-        updateReadout();
-      });
-
-      sendBtn.addEventListener('click', () => {
-        const isPartner = (state.mode === 'Strategic Partnership' || state.stage === 'Want to co-build and share upside');
-        if (typeof selectMission === 'function') selectMission(isPartner ? 'partner' : 'custom');
-
-        const subject = (isPartner ? 'Tech Venture Partnership' : 'New Tech-Backed Idea') + ' - Alisto Network PH';
-        const body =
-          "Hi DA,\n\nI'd like to talk about a tech-backed business / software idea.\n\n" +
-          "Starting point: " + state.stage + "\n" +
-          "Tech engine: " + state.engine + "\n" +
-          "Preferred setup: " + state.mode + "\n\n" +
-          "Quick summary of the idea:\n\nBest time to call or chat:";
-
-        if (typeof briefEl !== 'undefined' && briefEl) {
-          briefEl.textContent =
-            'SUBJECT: ' + subject +
-            '\nSTARTING POINT: ' + state.stage +
-            '\nENGINE: ' + state.engine +
-            '\nSETUP: ' + state.mode;
-        }
-        if (typeof mailtoCta !== 'undefined' && mailtoCta) {
-          mailtoCta.href = 'mailto:AlistoNetworkPH@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-        }
-
-        const contactSec = document.getElementById('contact');
-        if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
-        if (typeof showToast === 'function') showToast('Blueprint loaded into Direct Contact');
-      });
-
-      updateReadout();
-    })();
-
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     });
 
@@ -3154,6 +3054,105 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         }
       });
     });
+
+    /* 5B. Interactive Napkin-to-Launchpad Idea Builder (Top-Level Active) */
+    (() => {
+      const section = document.getElementById('launchpad');
+      const headlineEl = document.getElementById('lp-headline');
+      const copyEl = document.getElementById('lp-copy');
+      const badgeEl = document.getElementById('lp-fit-badge');
+      const outStage = document.getElementById('lp-out-stage');
+      const outEngine = document.getElementById('lp-out-engine');
+      const outMode = document.getElementById('lp-out-mode');
+      const sendBtn = document.getElementById('lp-send-btn');
+      if (!section || !headlineEl || !sendBtn) return;
+
+      const state = {
+        stage: 'Fresh idea on paper',
+        engine: 'Android or Windows Desktop App',
+        mode: 'Client Build (Scoped Project)'
+      };
+
+      /* Seed initial state from whichever chips start active in the DOM */
+      section.querySelectorAll('[data-lp-group]').forEach(group => {
+        const key = group.getAttribute('data-lp-group');
+        const activeBtn = group.querySelector('.lp-chip.active') || group.querySelector('.lp-chip');
+        if (key && activeBtn) {
+          state[key] = activeBtn.getAttribute('data-lp-val') || activeBtn.textContent.trim();
+        }
+      });
+
+      function updateReadout() {
+        if (outStage) outStage.textContent = state.stage;
+        if (outEngine) outEngine.textContent = state.engine;
+        if (outMode) outMode.textContent = state.mode;
+
+        if (state.mode === 'Strategic Partnership' || state.stage === 'Want to co-build and share upside') {
+          if (badgeEl) badgeEl.textContent = 'PARTNER TRACK';
+          headlineEl.textContent = "Let's Co-Architect a Real Venture.";
+          if (copyEl) copyEl.textContent = "You bring industry muscle, distribution, or capital; we bring full-lifecycle systems architecture and battle-tested engineering. Let's put real math and working software behind it.";
+        } else if (state.stage === 'Existing business outgrowing Excel') {
+          if (badgeEl) badgeEl.textContent = 'OPS UPGRADE';
+          headlineEl.textContent = 'Retire the Broken Spreadsheets.';
+          if (copyEl) copyEl.textContent = 'We map how your staff actually operates day-to-day, then replace manual chasing and scattered chat threads with one clean, awesome system your company owns outright.';
+        } else if (state.engine === 'Not sure yet (architect it with me)') {
+          if (badgeEl) badgeEl.textContent = 'ARCHITECTURE CALL';
+          headlineEl.textContent = 'Bring the Problem. We Will Map the Stack.';
+          if (copyEl) copyEl.textContent = 'You do not need technical specs to start. Tell us the business model and bottlenecks, and we will lay out the leanest database, app, and rollout plan.';
+        } else {
+          if (badgeEl) badgeEl.textContent = 'BUILD READY';
+          headlineEl.textContent = 'Turn That Napkin Sketch Into a Real v1.';
+          if (copyEl) copyEl.textContent = 'We strip out bloated agency overhead, design the full architecture upfront, and build an awesome working Android, Windows, or web platform you can test with real users fast.';
+        }
+      }
+
+      section.addEventListener('click', (e) => {
+        const btn = e.target.closest('.lp-chip');
+        if (!btn) return;
+        const group = btn.closest('[data-lp-group]');
+        if (!group) return;
+        const key = group.getAttribute('data-lp-group');
+
+        group.querySelectorAll('.lp-chip').forEach(chip => {
+          const isPicked = chip === btn;
+          chip.classList.toggle('active', isPicked);
+          chip.setAttribute('aria-pressed', isPicked ? 'true' : 'false');
+        });
+
+        state[key] = btn.getAttribute('data-lp-val') || btn.textContent.trim();
+        updateReadout();
+      });
+
+      sendBtn.addEventListener('click', () => {
+        const isPartner = (state.mode === 'Strategic Partnership' || state.stage === 'Want to co-build and share upside');
+        if (typeof selectMission === 'function') selectMission(isPartner ? 'partner' : 'custom');
+
+        const subject = (isPartner ? 'Tech Venture Partnership' : 'New Tech-Backed Idea') + ' - Alisto Network PH';
+        const body =
+          "Hi DA,\n\nI'd like to talk about a tech-backed business / software idea.\n\n" +
+          "Starting point: " + state.stage + "\n" +
+          "Tech engine: " + state.engine + "\n" +
+          "Preferred setup: " + state.mode + "\n\n" +
+          "Quick summary of the idea:\n\nBest time to call or chat:";
+
+        if (typeof briefEl !== 'undefined' && briefEl) {
+          briefEl.textContent =
+            'SUBJECT: ' + subject +
+            '\nSTARTING POINT: ' + state.stage +
+            '\nENGINE: ' + state.engine +
+            '\nSETUP: ' + state.mode;
+        }
+        if (typeof mailtoCta !== 'undefined' && mailtoCta) {
+          mailtoCta.href = 'mailto:AlistoNetworkPH@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        }
+
+        const contactSec = document.getElementById('contact');
+        if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
+        if (typeof showToast === 'function') showToast('Blueprint loaded into Direct Contact');
+      });
+
+      updateReadout();
+    })();
 
     /* 6. Interactive Founder Sprite Renderer (2x HiDPI Smooth + Locked Anchor) */
     (() => {
