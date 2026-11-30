@@ -516,8 +516,16 @@
     }
     .founder-stage canvas {
       width: 100%; height: 100%; display: block;
-      image-rendering: pixelated; image-rendering: crisp-edges;
+      image-rendering: auto;
     }
+    .founder-visual { display: flex; flex-direction: column; gap: 8px; }
+    .founder-disclaimer {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; line-height: 1.45;
+      color: var(--muted); text-align: center;
+      padding: 8px 10px; border-radius: 10px;
+      background: rgba(7, 10, 18, 0.72); border: 1px dashed rgba(148, 163, 184, 0.24);
+    }
+    .founder-disclaimer strong { color: var(--amber); }
     .founder-pill {
       position: absolute; top: 10px; left: 10px;
       font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700;
@@ -975,9 +983,12 @@
         </div>
 
         <div class="founder-card">
-          <div class="founder-stage" id="founder-stage" title="DA Cortez">
-            <canvas id="founder-canvas" width="360" height="270" aria-label="Animated pixel sprite of DA Cortez"></canvas>
-            <span class="founder-pill" id="founder-badge">CHIEF ARCHITECT &bull; PH</span>
+          <div class="founder-visual">
+            <div class="founder-stage" id="founder-stage" title="DA Cortez">
+              <canvas id="founder-canvas" width="720" height="540" aria-label="Animated character of DA Cortez"></canvas>
+              <span class="founder-pill" id="founder-badge">CHIEF ARCHITECT &bull; PH</span>
+            </div>
+            <p class="founder-disclaimer"><strong>Disclaimer:</strong> Character shown may or may not be the actual developer. For health and safety reasons, please do not imitate.</p>
           </div>
 
           <div class="founder-bio">
@@ -1376,14 +1387,13 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       });
     });
 
-    /* 6. Interactive Founder Sprite Renderer (Locked Anchor + Uniform Pixel Scale) */
+    /* 6. Interactive Founder Sprite Renderer (2x HiDPI Smooth + Locked Anchor) */
     (() => {
       const stage = document.getElementById('founder-stage');
       const canvas = document.getElementById('founder-canvas');
       const badge = document.getElementById('founder-badge');
       if (!stage || !canvas) return;
       const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = false;
 
       let spriteImg = null;
       let anims = null;
@@ -1454,9 +1464,13 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
             setState('idle');
           }
 
-          const cw = canvas.width;
-          const ch = canvas.height;
+          /* Logical 360x270 stage rendered onto 720x540 HiDPI backing store */
+          const cw = 360;
+          const ch = 270;
           const groundY = Math.round(ch * 0.85);
+          ctx.setTransform(2, 0, 0, 2, 0, 0);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
           ctx.clearRect(0, 0, cw, ch);
 
           ctx.strokeStyle = 'rgba(56, 189, 248, 0.09)';
@@ -1476,41 +1490,42 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
             roadOffset = (roadOffset + dt * speed) % 44;
             ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
             for (let x = cw - roadOffset; x > -44; x -= 44) {
-              ctx.fillRect(Math.round(x), groundY + 12, 22, 3);
+              ctx.fillRect(x, groundY + 12, 22, 3);
             }
-            if (Math.random() < (state === 'turbo' ? 0.45 : 0.24)) {
-              puffs.push({ x: cw * 0.34, y: groundY - 14 + (Math.random() * 5 - 2.5), vx: -(state === 'turbo' ? 0.24 : 0.14), vy: -0.02, r: 3 + Math.random() * 3, a: 0.65 });
+            if (Math.random() < (state === 'turbo' ? 0.42 : 0.22)) {
+              puffs.push({ x: cw * 0.35, y: groundY - 14 + (Math.random() * 5 - 2.5), vx: -(state === 'turbo' ? 0.24 : 0.14), vy: -0.02, r: 2.5 + Math.random() * 2.5, a: 0.55 });
             }
-          } else if (state === 'smoke' && frameIdx >= 1 && Math.random() < 0.14) {
-            puffs.push({ x: cw * 0.54, y: groundY - 116, vx: 0.025, vy: -0.045, r: 2.5, a: 0.55 });
+          } else if (state === 'smoke' && frameIdx >= 1 && Math.random() < 0.13) {
+            puffs.push({ x: cw * 0.53, y: groundY - 110, vx: 0.02, vy: -0.04, r: 2.2, a: 0.48 });
           }
 
           for (let i = puffs.length - 1; i >= 0; i--) {
             const p = puffs[i];
             p.x += dt * p.vx;
             p.y += dt * p.vy;
-            p.r += dt * 0.007;
-            p.a -= dt * 0.0012;
+            p.r += dt * 0.006;
+            p.a -= dt * 0.0011;
             if (p.a <= 0) { puffs.splice(i, 1); continue; }
             ctx.fillStyle = 'rgba(148, 163, 184,' + p.a.toFixed(2) + ')';
-            ctx.fillRect(Math.round(p.x), Math.round(p.y), Math.round(p.r), Math.round(p.r));
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
           }
 
-          /* Single locked pixel scale across ALL states & frames */
+          /* Locked scale capped near native sprite resolution for clean edges */
           const f = frames[frameIdx % frames.length];
-          const lockedScale = 152 / refHeight;
-          const dw = Math.round(f.w * lockedScale);
-          const dh = Math.round(f.h * lockedScale);
-          const vib = isBike ? Math.round(Math.sin(now * 0.045)) : 0;
-          const dx = Math.round((cw - dw) / 2);
-          const dy = Math.round(groundY - dh + vib);
+          const lockedScale = Math.min(1.16, 146 / refHeight);
+          const dw = f.w * lockedScale;
+          const dh = f.h * lockedScale;
+          const vib = isBike ? Math.sin(now * 0.045) * 0.85 : 0;
+          const dx = (cw - dw) / 2;
+          const dy = groundY - dh + vib;
 
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.44)';
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
           ctx.beginPath();
-          ctx.ellipse(cw / 2, groundY + 2, isBike ? 64 : 30, 7, 0, 0, Math.PI * 2);
+          ctx.ellipse(cw / 2, groundY + 2, isBike ? 60 : 28, 6.5, 0, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.imageSmoothingEnabled = false;
           ctx.drawImage(spriteImg, f.x, f.y, f.w, f.h, dx, dy, dw, dh);
           requestAnimationFrame(loop);
         }
