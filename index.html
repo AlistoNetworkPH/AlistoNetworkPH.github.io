@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alisto Network PH — Software Foundry &amp; Venture Studio</title>
+  <meta name="description" content="Alisto Network PH is a Philippine software and platform engineering studio building custom ERPs, internal communications, logistics systems, and live civic-commercial platforms—100% self-funded and built before the paperwork." />
+  <link rel="canonical" href="https://alistonetworkph.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alisto Network PH — Built Before the Paperwork" />
+  <meta property="og:description" content="Custom ERPs, company communications, logistics engines, and two production-ready platforms already live in the wild. Seeking strategic partners and enterprise clients." />
+  <meta property="og:url" content="https://alistonetworkph.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#070a12" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Alisto Network PH",
+    "url": "https://alistonetworkph.github.io/",
+    "email": "AlistoNetworkPH@gmail.com",
+    "telephone": "+63-949-194-0357",
+    "areaServed": "PH",
+    "description": "Independent Philippine software foundry and venture studio (pre-incorporation) specializing in custom ERP, internal communications, logistics systems, Project Sentinel, and Alisto App."
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700;800;900&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a12;
+      --bg-panel: #0c1220;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hi: rgba(56, 189, 248, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #00f2fe;
+      --sky: #38bdf8;
+      --blue: #0284c7;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --red: #ef4444;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(2, 132, 199, 0.28) 0%, rgba(7, 10, 18, 0) 68%),
+        linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      background-position: top center, 0 0, 0 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .container { width: min(1240px, 92vw); margin: 0 auto; }
+
+    /* ---- FLOATING NAV ---- */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 10, 18, 0.76);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 12px 0;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; }
+    .nav-brand-text {
+      font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 0.92rem;
+      letter-spacing: 0.14em; color: #fff;
+    }
+    .nav-brand-sub {
+      display: block; font-family: 'Rajdhani', sans-serif; font-size: 0.68rem;
+      letter-spacing: 0.28em; color: var(--sky); line-height: 1;
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 0.88rem; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.86rem;
+      color: #06101c;
+      background: linear-gradient(135deg, var(--cyan), var(--sky));
+      box-shadow: 0 0 24px rgba(0, 242, 254, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 32px rgba(0, 242, 254, 0.45); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.86rem;
+      color: var(--text); background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border);
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .btn-ghost:hover { border-color: var(--border-hi); background: rgba(30, 41, 59, 0.9); }
+
+    /* ---- HERO WITH FLANKING TELEMETRY HUD ---- */
+    .hero { padding: 42px 0 28px; text-align: center; position: relative; }
+    .hero-grid {
+      display: grid; grid-template-columns: 220px minmax(0, 1fr) 220px;
+      align-items: center; gap: 20px;
+    }
+    .hud-cluster {
+      display: flex; flex-direction: column; gap: 10px; text-align: left;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--muted);
+    }
+    .hud-cluster.right { text-align: right; }
+    .hud-row {
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 8px 10px; border-radius: 8px;
+      background: rgba(12, 18, 32, 0.62); border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .hud-label { display: flex; justify-content: space-between; gap: 8px; letter-spacing: 0.06em; }
+    .hud-val { color: var(--sky); font-weight: 700; }
+    .hud-val.amber { color: var(--amber); }
+    .hud-val.emerald { color: var(--emerald); }
+    .hud-bars { display: flex; gap: 4px; height: 4px; }
+    .hud-cluster.right .hud-bars { justify-content: flex-end; }
+    .hud-bar { height: 100%; border-radius: 2px; background: rgba(148, 163, 184, 0.22); flex: 1; }
+    .hud-bar.on { background: var(--sky); box-shadow: 0 0 8px rgba(56, 189, 248, 0.6); }
+    .hud-bar.amber { background: var(--amber); box-shadow: 0 0 8px rgba(251, 191, 36, 0.5); }
+    .hud-bar.emerald { background: var(--emerald); box-shadow: 0 0 8px rgba(52, 211, 153, 0.5); }
+
+    .hero-logo-wrap { max-width: 480px; margin: 0 auto 12px; }
+    .hero-logo-wrap svg { width: 100%; height: auto; display: block; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em;
+      color: var(--amber); background: rgba(251, 191, 36, 0.09); border: 1px solid rgba(251, 191, 36, 0.28);
+    }
+    .hero-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif; font-weight: 900;
+      font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+      line-height: 1.12; letter-spacing: 0.02em; margin-bottom: 12px;
+      background: linear-gradient(180deg, #ffffff 15%, #93c5fd 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 680px; margin: 0 auto 22px; color: var(--muted);
+      font-size: clamp(0.95rem, 1.4vw, 1.06rem);
+    }
+    .hero-sub strong { color: #e2e8f0; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    /* ---- ALISTO NETWORK PH LOGO ANIMATIONS ---- */
+    @keyframes anphAmberPulse {
+      0%, 100% { opacity: 0.72; transform: scale(0.96); filter: drop-shadow(0 0 3px #f59e0b); }
+      50% { opacity: 1; transform: scale(1.08); filter: drop-shadow(0 0 14px #fbbf24); }
+    }
+    @keyframes anphNodePulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px #00f2fe); }
+      50% { transform: scale(1.35); filter: drop-shadow(0 0 10px #00f2fe); }
+    }
+    @keyframes anphSweep {
+      0% { transform: translateX(0px) scaleX(0.5); opacity: 0.35; }
+      50% { transform: translateX(110px) scaleX(1.55); opacity: 1; }
+      100% { transform: translateX(225px) scaleX(0.5); opacity: 0.35; }
+    }
+    .anph-amber { transform-box: fill-box; transform-origin: center; animation: anphAmberPulse 2.2s infinite ease-in-out; }
+    .anph-node-l { transform-box: fill-box; transform-origin: center; animation: anphNodePulse 1.8s infinite ease-in-out; }
+    .anph-node-r { transform-box: fill-box; transform-origin: center; animation: anphNodePulse 1.8s infinite ease-in-out 0.9s; }
+    .anph-sweep { transform-box: fill-box; transform-origin: left center; animation: anphSweep 2.8s infinite ease-in-out; }
+
+    /* ---- PROJECT SENTINEL LOGO ANIMATIONS ---- */
+    @keyframes psCorePulse {
+      0% { fill: #ef4444; opacity: 0.8; }
+      100% { fill: #f87171; opacity: 1; filter: drop-shadow(0 0 6px #ef4444); }
+    }
+    @keyframes psWaveExpand {
+      0% { transform: scale(0.2); opacity: 0.9; stroke-width: 2.5px; }
+      70% { opacity: 0.35; }
+      100% { transform: scale(1.6); opacity: 0; stroke-width: 0.5px; }
+    }
+    @keyframes psReticleSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .ps-beacon, .ps-wave-1, .ps-wave-2, .ps-reticle { transform-box: view-box; transform-origin: 100px 100px; }
+    .ps-beacon { animation: psCorePulse 1.2s infinite alternate ease-in-out; }
+    .ps-wave-1 { animation: psWaveExpand 1.8s infinite cubic-bezier(0.1, 0.7, 0.1, 1); }
+    .ps-wave-2 { animation: psWaveExpand 1.8s infinite cubic-bezier(0.1, 0.7, 0.1, 1) 0.6s; }
+    .ps-reticle { animation: psReticleSpin 12s linear infinite; }
+
+    /* ---- ALISTO APP LOGO ANIMATIONS (TRIGGERED VIA .aa-animate) ---- */
+    @keyframes aaDraw { to { stroke-dashoffset: 0; } }
+    @keyframes aaRipple {
+      0% { transform: scale(0.12); opacity: 0.95; }
+      100% { transform: scale(1.1); opacity: 0; }
+    }
+    @keyframes aaBounceIn {
+      0% { opacity: 0; transform: translateY(26px); }
+      60% { opacity: 1; transform: translateY(-5px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .aa-ring {
+      stroke: #34d399; stroke-width: 8; fill: none; opacity: 0;
+      transform-box: fill-box; transform-origin: center;
+    }
+    .aa-path {
+      fill: none; stroke: #f1f5f9; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 820; stroke-dashoffset: 820;
+    }
+    .aa-logotype { fill: #fbbf24; font-family: 'Inter', sans-serif; font-weight: 800; opacity: 0; }
+    .aa-animate .aa-path { animation: aaDraw 1.4s ease-out forwards; }
+    .aa-animate .aa-ring-1 { animation: aaRipple 3s infinite ease-out; }
+    .aa-animate .aa-ring-2 { animation: aaRipple 3s infinite ease-out 1.5s; }
+    .aa-animate .aa-logotype { animation: aaBounceIn 0.9s ease-out 1.2s forwards; }
+
+    /* ---- 3-FRAME PEEK ARENA STAGE (TPSO2024 INSPIRED) ---- */
+    .stage-section { padding: 14px 0 68px; position: relative; }
+    .stage-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 10px; margin-bottom: 20px;
+    }
+    .stage-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      color: var(--muted); background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .stage-pill:hover { color: #fff; border-color: rgba(148, 163, 184, 0.4); }
+    .stage-pill.active {
+      color: #fff; background: rgba(2, 132, 199, 0.22);
+      border-color: var(--sky); box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    .arena-viewport {
+      position: relative; width: 100%; overflow: hidden;
+      padding: 8px 0 18px;
+    }
+    .arena-track {
+      position: relative; max-width: 1520px; margin: 0 auto;
+      min-height: 605px;
+    }
+    .browser-frame {
+      position: absolute; top: 0; left: 50%;
+      width: min(1020px, 92vw);
+      background: #0a101d;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 18px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 50px rgba(2, 132, 199, 0.12);
+      overflow: hidden;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, border-color 0.3s ease;
+      will-change: transform, opacity;
+    }
+    .browser-frame.is-active {
+      transform: translateX(-50%) scale(1);
+      opacity: 1; z-index: 20; filter: none;
+    }
+    .browser-frame.is-prev {
+      transform: translateX(-146%) scale(0.9);
+      opacity: 0.42; z-index: 10; filter: saturate(0.65); cursor: pointer;
+    }
+    .browser-frame.is-next {
+      transform: translateX(46%) scale(0.9);
+      opacity: 0.42; z-index: 10; filter: saturate(0.65); cursor: pointer;
+    }
+    .browser-frame.is-prev:hover, .browser-frame.is-next:hover {
+      opacity: 0.7; border-color: var(--sky);
+    }
+    .browser-frame.is-prev .frame-body, .browser-frame.is-next .frame-body { pointer-events: none; }
+
+    /* Browser Top Chrome */
+    .browser-chrome {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 16px; background: #0e1627; border-bottom: 1px solid var(--border);
+    }
+    .chrome-dots { display: flex; gap: 6px; }
+    .chrome-dots span { width: 9px; height: 9px; border-radius: 50%; background: #334155; }
+    .chrome-dots span:nth-child(1) { background: #38bdf8; }
+    .chrome-dots span:nth-child(2) { background: #0284c7; }
+    .chrome-dots span:nth-child(3) { background: #1e293b; }
+    .chrome-url {
+      flex: 1; max-width: 440px; text-align: center;
+      padding: 4px 12px; border-radius: 7px;
+      background: rgba(7, 10, 18, 0.78); border: 1px solid rgba(148, 163, 184, 0.12);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .chrome-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700;
+      padding: 4px 9px; border-radius: 6px; letter-spacing: 0.06em;
+    }
+    .badge-cyan { color: var(--cyan); background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.25); }
+    .badge-red { color: #fca5a5; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .badge-emerald { color: var(--emerald); background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.32); }
+
+    /* ---- ARENA INTERNAL LAYOUT ---- */
+    .frame-body { padding: 18px; }
+    .arena-dash {
+      display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 16px;
+      min-height: 508px;
+    }
+    .dash-sidebar {
+      background: rgba(15, 23, 42, 0.76); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--border);
+    }
+    .sidebar-title { font-weight: 800; font-size: 0.88rem; color: #fff; line-height: 1.15; }
+    .sidebar-sub { font-size: 0.7rem; color: var(--muted); }
+    .side-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 600; color: var(--muted);
+      border: 1px solid transparent; transition: all 0.16s ease;
+    }
+    .side-btn:hover { background: rgba(30, 41, 59, 0.6); color: #fff; }
+    .side-btn.active {
+      color: #fff; background: rgba(2, 132, 199, 0.22);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .side-foot {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 0.74rem; color: var(--muted);
+    }
+    .side-foot strong { color: var(--amber); display: block; margin-bottom: 2px; }
+
+    .dash-main { display: flex; flex-direction: column; gap: 14px; }
+    .dash-banner {
+      padding: 18px 20px; border-radius: 12px;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.22), transparent 55%),
+        linear-gradient(135deg, #0f1b33 0%, #091020 100%);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .dash-kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+      letter-spacing: 0.1em; color: var(--sky); text-transform: uppercase; margin-bottom: 4px;
+    }
+    .dash-banner h3 {
+      font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800; color: #fff;
+      margin-bottom: 5px;
+    }
+    .dash-banner p { font-size: 0.84rem; color: #cbd5e1; max-width: 490px; }
+
+    .dual-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .module-card {
+      padding: 14px 16px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.76); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .module-card h4 { font-size: 0.92rem; font-weight: 700; color: #fff; }
+    .module-card p { font-size: 0.8rem; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .mini-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+      padding: 3px 8px; border-radius: 6px;
+      background: rgba(30, 41, 59, 0.9); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    }
+    .kpi-tile {
+      padding: 11px 12px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.86); border: 1px solid var(--border);
+    }
+    .kpi-num { font-family: 'Orbitron', sans-serif; font-size: 1.02rem; font-weight: 800; color: #fff; }
+    .kpi-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+    /* ---- HYBRID PLATFORM WINDOWS (SENTINEL & ALISTO APP) ---- */
+    .platform-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .platform-id { display: flex; align-items: center; gap: 12px; }
+    .platform-logo-box {
+      width: 58px; height: 58px; border-radius: 12px;
+      background: #0f172a; border: 1px solid var(--border);
+      display: grid; place-items: center; flex-shrink: 0; padding: 4px;
+    }
+    .platform-logo-box svg { width: 100%; height: 100%; overflow: visible; }
+    .platform-id h3 { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; color: #fff; }
+    .platform-id p { font-size: 0.8rem; color: var(--muted); }
+
+    .platform-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mode-switch {
+      display: inline-flex; padding: 3px; border-radius: 9px;
+      background: #070a12; border: 1px solid var(--border);
+    }
+    .mode-btn {
+      padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; color: var(--muted);
+      transition: all 0.16s ease;
+    }
+    .mode-btn.active { background: #1e293b; color: #fff; }
+
+    /* Interactive Simulators */
+    .sim-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .sim-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .sim-box {
+      padding: 14px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.82); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px; min-height: 272px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .sim-box.alert-red { border-color: rgba(239, 68, 68, 0.75); box-shadow: 0 0 24px rgba(239, 68, 68, 0.18); }
+    .sim-box.alert-cyan { border-color: rgba(56, 189, 248, 0.75); box-shadow: 0 0 24px rgba(56, 189, 248, 0.18); }
+    .sim-box.alert-emerald { border-color: rgba(52, 211, 153, 0.75); box-shadow: 0 0 24px rgba(52, 211, 153, 0.18); }
+
+    .sim-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--sky);
+    }
+    .sim-status {
+      padding: 2px 7px; border-radius: 5px; font-size: 0.65rem; font-weight: 700;
+      background: rgba(30, 41, 59, 0.9); color: #cbd5e1;
+    }
+    .sim-status.live { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .sim-status.ok { background: rgba(52, 211, 153, 0.2); color: var(--emerald); }
+
+    .sim-action-btn {
+      width: 100%; padding: 10px 12px; border-radius: 9px; font-size: 0.8rem; font-weight: 700;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .sim-action-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .sim-action-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-red { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #b45309); color: #0b0f19; }
+    .btn-emerald { background: linear-gradient(135deg, #34d399, #059669); color: #051610; }
+    .btn-slate { background: #1e293b; color: #e2e8f0; border: 1px solid var(--border); }
+
+    .radar-map {
+      position: relative; flex: 1; min-height: 120px; border-radius: 10px; overflow: hidden;
+      background:
+        radial-gradient(circle at center, rgba(56, 189, 248, 0.16) 0%, transparent 60%),
+        repeating-linear-gradient(0deg, rgba(56, 189, 248, 0.08) 0 1px, transparent 1px 22px),
+        repeating-linear-gradient(90deg, rgba(56, 189, 248, 0.08) 0 1px, transparent 1px 22px),
+        #070d19;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      display: grid; place-items: center;
+    }
+    .radar-pin {
+      width: 16px; height: 16px; border-radius: 50%; background: var(--red);
+      box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.24), 0 0 22px var(--red);
+      display: none;
+    }
+    .radar-pin.active { display: block; }
+    .sim-log {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #cbd5e1;
+      background: rgba(7, 10, 18, 0.8); border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 8px; padding: 8px 10px; min-height: 54px;
+    }
+    .service-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .svc-pill {
+      padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 600;
+      background: #0b1220; border: 1px solid var(--border); color: var(--muted);
+    }
+    .svc-pill.active { color: var(--amber); border-color: var(--amber); background: rgba(251, 191, 36, 0.1); }
+
+    /* Footage Mode Pane */
+    .video-pane { display: none; margin-bottom: 14px; }
+    .video-pane.active { display: block; }
+    .sim-pane.hidden { display: none; }
+    .video-stage {
+      position: relative; border-radius: 12px; overflow: hidden; min-height: 272px;
+      background: #070a12; border: 1px solid var(--border);
+      display: grid; place-items: center;
+    }
+    .video-stage video { width: 100%; max-height: 310px; object-fit: contain; display: block; }
+    .video-fallback {
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 28px 20px; gap: 10px; max-width: 480px;
+    }
+    .video-fallback.show { display: flex; }
+    .video-fallback code {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--cyan);
+      background: rgba(15, 23, 42, 0.9); padding: 4px 9px; border-radius: 6px;
+    }
+
+    /* ---- SECTIONS BELOW STAGE ---- */
+    section.band { padding: 58px 0; border-top: 1px solid rgba(148, 163, 184, 0.1); }
+    .sec-head { max-width: 700px; margin-bottom: 28px; }
+    .sec-eyebrow {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--sky); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      font-family: 'Orbitron', sans-serif; font-size: clamp(1.35rem, 2.5vw, 2rem);
+      font-weight: 800; color: #fff; margin-bottom: 8px;
+    }
+    .sec-head p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Foundry Advantage Split */
+    .vs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .vs-card {
+      padding: 24px; border-radius: var(--radius);
+      background: var(--bg-card); border: 1px solid var(--border);
+    }
+    .vs-card.alisto {
+      border-color: rgba(56, 189, 248, 0.42);
+      background: radial-gradient(circle at top right, rgba(2, 132, 199, 0.16), transparent 55%), var(--bg-card);
+    }
+    .vs-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.04rem; margin-bottom: 14px; }
+    .vs-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; color: #cbd5e1; }
+    .vs-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .vs-mark { font-family: 'JetBrains Mono', monospace; font-weight: 700; flex-shrink: 0; }
+    .vs-mark.bad { color: #f87171; }
+    .vs-mark.good { color: var(--emerald); }
+
+    /* Mission Selector + Direct Comms Desk */
+    .mission-layout { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: start; }
+    .mission-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .mission-card {
+      text-align: left; padding: 18px; border-radius: 14px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      transition: all 0.2s ease; display: flex; flex-direction: column; gap: 6px;
+    }
+    .mission-card:hover { border-color: rgba(56, 189, 248, 0.45); transform: translateY(-2px); }
+    .mission-card.active {
+      border-color: var(--cyan);
+      background: radial-gradient(circle at top left, rgba(0, 242, 254, 0.14), transparent 65%), var(--bg-card);
+      box-shadow: 0 0 28px rgba(0, 242, 254, 0.14);
+    }
+    .mission-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+      color: var(--amber); letter-spacing: 0.08em;
+    }
+    .mission-card h3 { font-size: 0.98rem; font-weight: 700; color: #fff; }
+    .mission-card p { font-size: 0.82rem; color: var(--muted); }
+
+    .comms-desk {
+      padding: 22px; border-radius: 16px;
+      background: #0c1324; border: 1px solid rgba(56, 189, 248, 0.32);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .comms-title { font-family: 'Orbitron', sans-serif; font-size: 1rem; color: #fff; }
+    .comms-brief {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: #cbd5e1;
+      background: #070a12; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; white-space: pre-line;
+    }
+    .contact-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+    .contact-row span { font-family: 'JetBrains Mono', monospace; color: #fff; word-break: break-all; }
+    .copy-btn {
+      padding: 5px 10px; border-radius: 7px; font-size: 0.72rem; font-weight: 700;
+      background: rgba(56, 189, 248, 0.15); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.3);
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { background: rgba(56, 189, 248, 0.28); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 30px 0 42px;
+      color: var(--muted); font-size: 0.82rem;
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--sky); }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 90;
+      padding: 10px 16px; border-radius: 10px;
+      background: #0f172a; border: 1px solid var(--emerald); color: var(--emerald);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 1080px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hud-cluster { display: none; }
+      .browser-frame.is-prev, .browser-frame.is-next { opacity: 0; pointer-events: none; }
+      .mission-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .arena-dash, .sim-grid-3, .sim-grid-2, .dual-cards, .vs-grid, .mission-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arena-track { min-height: 0; }
+      .browser-frame { position: relative; left: auto; width: 100%; transform: none !important; display: none; }
+      .browser-frame.is-active { display: block; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING NAV -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="nav-brand" aria-label="Alisto Network PH Home">
+        <svg width="34" height="38" viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="navCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f2fe"/><stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <path d="M 65 5 L 122 30 L 108 114 L 65 142 L 22 114 L 8 30 Z" fill="#090d16" stroke="url(#navCyan)" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M 65 24 L 96 112 L 81 112 L 65 70 L 49 112 L 34 112 Z" fill="#38bdf8"/>
+          <polygon points="65,58 74,77 56,77" fill="#fbbf24"/>
+        </svg>
+        <div>
+          <span class="nav-brand-text">ALISTO</span>
+          <span class="nav-brand-sub">NETWORK PH</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#arena">Live Arena</a>
+        <a href="#foundry">How We Build</a>
+        <a href="#mission">Partnerships</a>
+      </nav>
+
+      <a href="#mission" class="btn-primary">Start a Conversation</a>
+    </div>
+  </header>
+
+  <!-- HERO + FLANKING TELEMETRY -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <!-- Left HUD Cluster -->
+        <aside class="hud-cluster" aria-label="Venture Status">
+          <div class="hud-row">
+            <div class="hud-label"><span>R&amp;D FUNDING</span><span class="hud-val emerald">100% SELF</span></div>
+            <div class="hud-bars"><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span></div>
+          </div>
+          <div class="hud-row">
+            <div class="hud-label"><span>LIVE PLATFORMS</span><span class="hud-val">02 SHIPPED</span></div>
+            <div class="hud-bars"><span class="hud-bar on"></span><span class="hud-bar on"></span><span class="hud-bar on"></span><span class="hud-bar"></span></div>
+          </div>
+          <div class="hud-row">
+            <div class="hud-label"><span>VAPORWARE</span><span class="hud-val amber">0.00%</span></div>
+            <div class="hud-bars"><span class="hud-bar"></span><span class="hud-bar"></span><span class="hud-bar"></span><span class="hud-bar"></span></div>
+          </div>
+        </aside>
+
+        <!-- Center Brand Emblem & Pitch -->
+        <div>
+          <div class="hero-badge">
+            <span class="hero-dot"></span>
+            PRE-INCORPORATION &bull; SELF-FUNDED R&amp;D &bull; SEEKING STRATEGIC PARTNERS
+          </div>
+
+          <div class="hero-logo-wrap">
+            <svg viewBox="0 0 660 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alisto Network PH Animated Logo">
+              <defs>
+                <linearGradient id="anphCyanBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00f2fe"/><stop offset="100%" stop-color="#0284c7"/>
+                </linearGradient>
+                <linearGradient id="anphFacetL" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0369a1"/>
+                </linearGradient>
+                <linearGradient id="anphFacetR" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/>
+                </linearGradient>
+                <radialGradient id="anphAmberGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fbbf24" stop-opacity="1"/>
+                  <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g transform="translate(60, 10)">
+                <path d="M 65 5 L 122 30 L 108 114 L 65 142 L 22 114 L 8 30 Z" fill="#090d16" stroke="url(#anphCyanBorder)" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M 65 10 L 65 136 L 24 110 L 12 32 Z" fill="url(#anphFacetL)" opacity="0.95"/>
+                <path d="M 65 10 L 118 32 L 106 110 L 65 136 Z" fill="url(#anphFacetR)" opacity="0.95"/>
+                <circle class="anph-amber" cx="65" cy="76" r="20" fill="url(#anphAmberGlow)"/>
+                <polygon class="anph-amber" points="65,60 74,78 56,78" fill="#fbbf24"/>
+                <path d="M 65 22 L 98 116 L 82 116 L 65 72 L 48 116 L 32 116 Z" fill="#070a12" stroke="#00f2fe" stroke-width="1.5"/>
+                <line x1="42" y1="82" x2="88" y2="82" stroke="#00f2fe" stroke-width="3.5" stroke-linecap="round"/>
+                <circle class="anph-node-l" cx="42" cy="82" r="4.5" fill="#00f2fe"/>
+                <circle class="anph-node-r" cx="88" cy="82" r="4.5" fill="#00f2fe"/>
+              </g>
+              <g>
+                <text x="220" y="73" font-family="'Orbitron', sans-serif" font-weight="900" font-size="50" fill="#ffffff" letter-spacing="3.5">ALISTO</text>
+                <rect x="220" y="87" width="285" height="3.5" fill="#1e293b" rx="1.75"/>
+                <rect class="anph-sweep" x="220" y="87" width="60" height="3.5" fill="#00f2fe" rx="1.75"/>
+                <text x="220" y="121" font-family="'Rajdhani', sans-serif" font-weight="900" font-size="27.5" fill="#38bdf8" letter-spacing="9">NETWORK PH</text>
+              </g>
+            </svg>
+          </div>
+
+          <h1>BUILT BEFORE THE PAPERWORK.</h1>
+          <p class="hero-sub">
+            We engineer <strong>custom ERPs, company communication tools, logistics platforms, and bespoke software</strong>—without the 12-layer agency circus. Two production platforms are already live; now we're opening doors for strategic partners and enterprise builds.
+          </p>
+          <div class="hero-actions">
+            <a href="#arena" class="btn-primary">Test-Drive the Live Arena</a>
+            <a href="#mission" class="btn-ghost">Partner or Commission a Build</a>
+          </div>
+        </div>
+
+        <!-- Right HUD Cluster -->
+        <aside class="hud-cluster right" aria-label="Engineering Stack">
+          <div class="hud-row">
+            <div class="hud-label"><span class="hud-val">PRE-INCORP</span><span>ENTITY</span></div>
+            <div class="hud-bars"><span class="hud-bar amber"></span><span class="hud-bar amber"></span><span class="hud-bar"></span><span class="hud-bar"></span></div>
+          </div>
+          <div class="hud-row">
+            <div class="hud-label"><span class="hud-val">CUSTOM ERP / OPS</span><span>FOCUS</span></div>
+            <div class="hud-bars"><span class="hud-bar on"></span><span class="hud-bar on"></span><span class="hud-bar on"></span><span class="hud-bar on"></span></div>
+          </div>
+          <div class="hud-row">
+            <div class="hud-label"><span class="hud-val emerald">CENTRAL LUZON, PH</span><span>BASE</span></div>
+            <div class="hud-bars"><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar"></span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3-FRAME PEEK ARENA STAGE -->
+    <section id="arena" class="stage-section">
+      <div class="container">
+        <div class="stage-controls" role="tablist" aria-label="Platform Showcase Switcher">
+          <button class="stage-pill active" data-slide="0" role="tab" aria-selected="true">
+            <span class="pill-dot" style="background: var(--cyan);"></span>
+            01 &bull; Custom Software Foundry
+          </button>
+          <button class="stage-pill" data-slide="1" role="tab" aria-selected="false">
+            <span class="pill-dot" style="background: var(--red);"></span>
+            02 &bull; Project Sentinel (Live)
+          </button>
+          <button class="stage-pill" data-slide="2" role="tab" aria-selected="false">
+            <span class="pill-dot" style="background: var(--emerald);"></span>
+            03 &bull; Alisto App (Live)
+          </button>
+        </div>
+      </div>
+
+      <div class="arena-viewport">
+        <div class="arena-track">
+
+          <!-- WINDOW 0: CUSTOM SOFTWARE FOUNDRY -->
+          <article class="browser-frame is-active" data-frame="0">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">alistonetworkph.github.io / custom-software-foundry</div>
+              <span class="chrome-badge badge-cyan">INTERACTIVE SPEC</span>
+            </div>
+            <div class="frame-body">
+              <div class="arena-dash">
+                <div class="dash-sidebar">
+                  <div class="sidebar-brand">
+                    <div>
+                      <div class="sidebar-title">Software Foundry</div>
+                      <div class="sidebar-sub">Pick a system to preview</div>
+                    </div>
+                  </div>
+                  <button class="side-btn active" data-foundry="erp">Custom ERP <span>&rsaquo;</span></button>
+                  <button class="side-btn" data-foundry="comms">Company Comms <span>&rsaquo;</span></button>
+                  <button class="side-btn" data-foundry="logistics">Logistics &amp; Fleet <span>&rsaquo;</span></button>
+                  <button class="side-btn" data-foundry="bespoke">Bespoke Platforms <span>&rsaquo;</span></button>
+                  <div class="side-foot">
+                    <strong>Principal-Led Cell</strong>
+                    Architected directly by DA Cortez + handpicked specialists. Zero junior bait-and-switch.
+                  </div>
+                </div>
+
+                <div class="dash-main">
+                  <div class="dash-banner">
+                    <div>
+                      <div class="dash-kicker" id="f-kicker">CUSTOM ENTERPRISE RESOURCE PLANNING</div>
+                      <h3 id="f-title">ERP Built Around How You Actually Work</h3>
+                      <p id="f-desc">Stop duct-taping five overpriced subscriptions together. We architect unified inventory, billing, payroll-ready ledgers, and role-locked approvals tailored to Philippine operations.</p>
+                    </div>
+                    <button class="btn-primary" id="f-cta" style="flex-shrink:0;">Scope This Build</button>
+                  </div>
+
+                  <div class="dual-cards">
+                    <div class="module-card">
+                      <h4 id="f-c1-title">Core Operational Modules</h4>
+                      <p id="f-c1-desc">Multi-branch stock control, automated purchase orders, supplier ledgers, and real-time P&amp;L dashboards without spreadsheet chaos.</p>
+                      <div class="tag-row" id="f-c1-tags">
+                        <span class="mini-tag">Inventory + COGS</span>
+                        <span class="mini-tag">Role-Locked Approvals</span>
+                        <span class="mini-tag">Audit Exports</span>
+                      </div>
+                    </div>
+                    <div class="module-card">
+                      <h4 id="f-c2-title">Security &amp; Deployment Posture</h4>
+                      <p id="f-c2-desc">Row-level access isolation, hardened web/Android clients, automated backups, and lean hosting that doesn't burn cash while idle.</p>
+                      <div class="tag-row" id="f-c2-tags">
+                        <span class="mini-tag">Zero-Leak Builds</span>
+                        <span class="mini-tag">Native Android + Web</span>
+                        <span class="mini-tag">Low OpEx</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="kpi-strip">
+                    <div class="kpi-tile"><div class="kpi-num" id="f-k1">100%</div><div class="kpi-lbl" id="f-l1">Tailored Workflow</div></div>
+                    <div class="kpi-tile"><div class="kpi-num" id="f-k2">0</div><div class="kpi-lbl" id="f-l2">Per-Seat SaaS Tax</div></div>
+                    <div class="kpi-tile"><div class="kpi-num" id="f-k3">24/7</div><div class="kpi-lbl" id="f-l3">Cloud-Static Uptime</div></div>
+                    <div class="kpi-tile"><div class="kpi-num" id="f-k4">Direct</div><div class="kpi-lbl" id="f-l4">To Chief Architect</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- WINDOW 1: PROJECT SENTINEL (HYBRID SIM + FOOTAGE) -->
+          <article class="browser-frame is-next" data-frame="1">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">devprojectsentinel.github.io / Project-Sentinel</div>
+              <span class="chrome-badge badge-red">FINISHED PLATFORM #1</span>
+            </div>
+            <div class="frame-body">
+              <div class="platform-header">
+                <div class="platform-id">
+                  <div class="platform-logo-box">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Project Sentinel Logo">
+                      <defs>
+                        <linearGradient id="ps-shieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#1e293b"/><stop offset="50%" stop-color="#0f172a"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.2"/>
+                        </linearGradient>
+                        <linearGradient id="ps-shieldBorder" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                        <filter id="ps-beaconGlow" x="-50%" y="-50%" width="200%" height="200%">
+                          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                      </defs>
+                      <path d="M 100 20 L 165 50 V 105 C 165 148, 100 180, 100 180 C 100 180, 35 148, 35 105 V 50 Z" fill="url(#ps-shieldBg)" stroke="url(#ps-shieldBorder)" stroke-width="3" stroke-linejoin="round"/>
+                      <circle cx="100" cy="100" r="30" fill="none" stroke="#00f0ff" class="ps-wave-1"/>
+                      <circle cx="100" cy="100" r="30" fill="none" stroke="#38bdf8" class="ps-wave-2"/>
+                      <g stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.85">
+                        <line x1="100" y1="55" x2="100" y2="75"/><line x1="100" y1="125" x2="100" y2="145"/>
+                        <line x1="55" y1="100" x2="75" y2="100"/><line x1="125" y1="100" x2="145" y2="100"/>
+                      </g>
+                      <circle cx="100" cy="100" r="22" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 3" class="ps-reticle" opacity="0.75"/>
+                      <circle cx="100" cy="100" r="6" fill="#ef4444" filter="url(#ps-beaconGlow)" class="ps-beacon"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Project Sentinel</h3>
+                    <p>3-tier autonomous emergency rescue dispatch &bull; PHP 0.00 cost to public responders</p>
+                  </div>
+                </div>
+                <div class="platform-controls">
+                  <div class="mode-switch" role="group" aria-label="Sentinel View Mode">
+                    <button class="mode-btn active" data-platform="sentinel" data-mode="sim">Interactive Sim</button>
+                    <button class="mode-btn" data-platform="sentinel" data-mode="video">Real Footage</button>
+                  </div>
+                  <a href="https://devprojectsentinel.github.io/Project-Sentinel/" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Live Portal &nearr;</a>
+                </div>
+              </div>
+
+              <!-- SENTINEL INTERACTIVE SIM -->
+              <div class="sim-pane" id="sentinel-sim">
+                <div class="sim-grid-3">
+                  <div class="sim-box" id="ps-t1-box">
+                    <div class="sim-head"><span>TIER 1 &bull; CITIZEN BYOD</span><span class="sim-status" id="ps-t1-st">STANDBY</span></div>
+                    <p style="font-size:0.78rem;color:var(--muted);">Trigger a sandboxed alert to watch the 3-tier pipeline fire—zero real alarms sent.</p>
+                    <button class="sim-action-btn btn-red" id="ps-trigger-sos">Trigger Standard SOS</button>
+                    <button class="sim-action-btn btn-amber" id="ps-trigger-silent">Trigger Silent Duress</button>
+                    <button class="sim-action-btn btn-slate" id="ps-reset">Reset Simulation</button>
+                  </div>
+
+                  <div class="sim-box" id="ps-t2-box">
+                    <div class="sim-head"><span>TIER 2 &bull; GUARDHOUSE KIOSK</span><span class="sim-status" id="ps-t2-st">MONITORING</span></div>
+                    <div class="sim-log" id="ps-t2-log">Waiting for Tier 1 alert. 30s auto-escalation guard armed.</div>
+                    <button class="sim-action-btn btn-emerald" id="ps-dispatch-btn" disabled>Verify &amp; Dispatch to Station</button>
+                    <div style="font-size:0.72rem;color:var(--muted);margin-top:auto;">Includes hot-seat shift handover, remote cam toggle, and local audit capture.</div>
+                  </div>
+
+                  <div class="sim-box" id="ps-t3-box">
+                    <div class="sim-head"><span>TIER 3 &bull; STATION COMMAND</span><span class="sim-status" id="ps-t3-st">CLEAR</span></div>
+                    <div class="radar-map">
+                      <div class="radar-pin" id="ps-pin"></div>
+                    </div>
+                    <div class="sim-log" id="ps-t3-log">Strict escalation isolation active. Unverified alerts stay at Tier 2.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SENTINEL FOOTAGE SLOT -->
+              <div class="video-pane" id="sentinel-video">
+                <div class="video-stage">
+                  <video id="sentinel-vid-el" muted loop playsinline preload="none">
+                    <source src="assets/media/sentinel-demo.webm" type="video/webm" />
+                    <source src="assets/media/sentinel-demo.mp4" type="video/mp4" />
+                  </video>
+                  <div class="video-fallback" id="sentinel-vid-fb">
+                    <span class="chrome-badge badge-red">FOOTAGE SLOT ARMED</span>
+                    <p style="font-size:0.86rem;color:#cbd5e1;">Drop a compressed 8&ndash;12s screen capture at <code>assets/media/sentinel-demo.mp4</code> and it auto-plays right inside this frame.</p>
+                    <button class="btn-ghost" data-platform="sentinel" data-mode="sim">Back to Interactive Sim</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kpi-strip">
+                <div class="kpi-tile"><div class="kpi-num">3 Tiers</div><div class="kpi-lbl">BYOD &rarr; Kiosk &rarr; Command</div></div>
+                <div class="kpi-tile"><div class="kpi-num">PHP 0.00</div><div class="kpi-lbl">Public Agency Cost</div></div>
+                <div class="kpi-tile"><div class="kpi-num">Kotlin</div><div class="kpi-lbl">Hardened Android APKs</div></div>
+                <div class="kpi-tile"><div class="kpi-num">24/7</div><div class="kpi-lbl">Keyless Maps + Static Cloud</div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- WINDOW 2: ALISTO APP (HYBRID SIM + FOOTAGE) -->
+          <article class="browser-frame is-prev" data-frame="2">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">alistonetworkph.github.io / AlistoApp</div>
+              <span class="chrome-badge badge-emerald">FINISHED PLATFORM #2</span>
+            </div>
+            <div class="frame-body">
+              <div class="platform-header">
+                <div class="platform-id">
+                  <div class="platform-logo-box" id="aa-logo-wrap">
+                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-label="Alisto App Logo">
+                      <circle class="aa-ring aa-ring-1" cx="200" cy="200" r="140"/>
+                      <circle class="aa-ring aa-ring-2" cx="200" cy="200" r="140"/>
+                      <path class="aa-path" d="M 100 100 L 300 100 L 200 320 Z M 150 180 L 250 180"/>
+                      <text class="aa-logotype" x="200" y="382" text-anchor="middle" font-size="50" letter-spacing="8">ALISTO</text>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Alisto App</h3>
+                    <p>Hyper-local skills marketplace &bull; Dual native Android APKs + atomic dispatch</p>
+                  </div>
+                </div>
+                <div class="platform-controls">
+                  <div class="mode-switch" role="group" aria-label="Alisto App View Mode">
+                    <button class="mode-btn active" data-platform="alisto" data-mode="sim">Interactive Sim</button>
+                    <button class="mode-btn" data-platform="alisto" data-mode="video">Real Footage</button>
+                  </div>
+                  <a href="https://alistonetworkph.github.io/AlistoApp/" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Live Portal &nearr;</a>
+                </div>
+              </div>
+
+              <!-- ALISTO APP INTERACTIVE SIM -->
+              <div class="sim-pane" id="alisto-sim">
+                <div class="sim-grid-2">
+                  <div class="sim-box" id="aa-cust-box">
+                    <div class="sim-head"><span>CUSTOMER APK &bull; BOOKING FLOW</span><span class="sim-status" id="aa-cust-st">READY</span></div>
+                    <div class="service-pills" id="aa-svc-list">
+                      <button class="svc-pill active" data-svc="Aircon Cleaning" data-fare="850">Aircon Cleaning (PHP 850)</button>
+                      <button class="svc-pill" data-svc="Electrical Repair" data-fare="650">Electrical (PHP 650)</button>
+                      <button class="svc-pill" data-svc="Plumbing Fix" data-fare="700">Plumbing (PHP 700)</button>
+                    </div>
+                    <div class="sim-log" id="aa-cust-log">Idempotency key armed. Pick a service and place a test booking.</div>
+                    <div style="display:flex;gap:8px;margin-top:auto;">
+                      <button class="sim-action-btn btn-emerald" id="aa-book-btn">Place Booking</button>
+                      <button class="sim-action-btn btn-slate" id="aa-reset-btn" style="width:auto;padding:10px 14px;">Reset</button>
+                    </div>
+                  </div>
+
+                  <div class="sim-box" id="aa-cont-box">
+                    <div class="sim-head"><span>CONTRACTOR APK + LEDGER</span><span class="sim-status ok" id="aa-cont-st">ONLINE &bull; AUTO</span></div>
+                    <div class="sim-log" id="aa-cont-log">Waiting for nearby OPEN_PENDING dispatch offers...</div>
+                    <button class="sim-action-btn btn-amber" id="aa-claim-btn" disabled>Claim Job (Atomic Lock)</button>
+                    <div class="sim-log" id="aa-ledger-log" style="color:var(--emerald);">Ledger status: PHP 0.00 net float drift (paired append-only rows).</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ALISTO APP FOOTAGE SLOT -->
+              <div class="video-pane" id="alisto-video">
+                <div class="video-stage">
+                  <video id="alisto-vid-el" muted loop playsinline preload="none">
+                    <source src="assets/media/alisto-demo.webm" type="video/webm" />
+                    <source src="assets/media/alisto-demo.mp4" type="video/mp4" />
+                  </video>
+                  <div class="video-fallback" id="alisto-vid-fb">
+                    <span class="chrome-badge badge-emerald">FOOTAGE SLOT ARMED</span>
+                    <p style="font-size:0.86rem;color:#cbd5e1;">Drop a compressed 8&ndash;12s screen capture at <code>assets/media/alisto-demo.mp4</code> and it auto-plays right inside this frame.</p>
+                    <button class="btn-ghost" data-platform="alisto" data-mode="sim">Back to Interactive Sim</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kpi-strip">
+                <div class="kpi-tile"><div class="kpi-num">2 APKs</div><div class="kpi-lbl">Customer + Contractor</div></div>
+                <div class="kpi-tile"><div class="kpi-num">API 36</div><div class="kpi-lbl">R8-Hardened Kotlin</div></div>
+                <div class="kpi-tile"><div class="kpi-num">Atomic</div><div class="kpi-lbl">Single-Winner Dispatch</div></div>
+                <div class="kpi-tile"><div class="kpi-num">PHP 0.00</div><div class="kpi-lbl">Ledger Float Drift</div></div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW WE BUILD -->
+    <section id="foundry" class="band">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-eyebrow">THE FOUNDRY ADVANTAGE</div>
+          <h2>Skip the 12-Layer Agency Circus.</h2>
+          <p>Every platform and custom enterprise system is designed directly by Chief Systems Architect <strong>DA Cortez</strong> alongside a handpicked specialist engineering cell. We proved the model with our own money first—now we build for partners who value working software over decorative slide decks.</p>
+        </div>
+
+        <div class="vs-grid">
+          <div class="vs-card">
+            <h3>Typical Software Agencies</h3>
+            <ul class="vs-list">
+              <li><span class="vs-mark bad">[x]</span><span>Senior pitch team disappears the day after you sign the retainer.</span></li>
+              <li><span class="vs-mark bad">[x]</span><span>Months of "discovery workshops" before a single real screen compiles.</span></li>
+              <li><span class="vs-mark bad">[x]</span><span>Bloated cloud servers that rack up monthly bills even at 2 AM with zero traffic.</span></li>
+              <li><span class="vs-mark bad">[x]</span><span>Off-the-shelf SaaS templates forcing your staff to change how your business runs.</span></li>
+            </ul>
+          </div>
+
+          <div class="vs-card alisto">
+            <h3>Alisto Network PH</h3>
+            <ul class="vs-list">
+              <li><span class="vs-mark good">[+]</span><span>Direct access to the Chief Systems Architect and a vetted specialist cell from sprint one.</span></li>
+              <li><span class="vs-mark good">[+]</span><span>Two live, compiled platforms already in the wild—proof before incorporation.</span></li>
+              <li><span class="vs-mark good">[+]</span><span>Lean, hardened architecture (R8-obfuscated Android, zero-leak static edges, RLS-locked data).</span></li>
+              <li><span class="vs-mark good">[+]</span><span>Custom ERPs, internal company comms, and logistics workflows built around your real ops.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MISSION & PARTNERSHIP DESK -->
+    <section id="mission" class="band">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-eyebrow">CHOOSE YOUR MISSION</div>
+          <h2>Let's Build—Or Incorporate Together.</h2>
+          <p>Select what brings you here and our direct comms desk will prep the brief for you. No automated gatekeepers, no ticket queues.</p>
+        </div>
+
+        <div class="mission-layout">
+          <div class="mission-grid" role="radiogroup" aria-label="Partnership Track">
+            <button class="mission-card active" data-mission="custom">
+              <span class="mission-tag">ENTERPRISE BUILD</span>
+              <h3>Commission Custom Software</h3>
+              <p>Custom ERPs, internal company comms, logistics &amp; dispatch engines, or bespoke web/Android tools.</p>
+            </button>
+            <button class="mission-card" data-mission="partner">
+              <span class="mission-tag">PRE-INCORPORATION</span>
+              <h3>Co-Incorporation &amp; Strategic Partner</h3>
+              <p>Join forces on corporate formation, governance, capital, or commercial scaling of the studio.</p>
+            </button>
+            <button class="mission-card" data-mission="sentinel">
+              <span class="mission-tag">CIVIC / INSTITUTIONAL</span>
+              <h3>Project Sentinel Pilot</h3>
+              <p>Onboard schools, private estates, barangays, or LGU response units onto autonomous rescue dispatch.</p>
+            </button>
+            <button class="mission-card" data-mission="alisto">
+              <span class="mission-tag">MARKETPLACE ROLLOUT</span>
+              <h3>Alisto App Commercial Alliance</h3>
+              <p>Regional service-network expansion, contractor onboarding, or local commercial partnerships.</p>
+            </button>
+          </div>
+
+          <aside class="comms-desk" aria-label="Direct Contact Desk">
+            <div class="comms-title">Direct Comms Terminal</div>
+            <div class="comms-brief" id="comms-brief">SUBJECT: Custom Software Inquiry — Alisto Network PH
+TRACK: Enterprise ERP / Comms / Logistics Build
+
+Hi DA, we'd like to discuss a custom software build for our operations...</div>
+
+            <div class="contact-row">
+              <span>AlistoNetworkPH@gmail.com</span>
+              <button class="copy-btn" data-copy="AlistoNetworkPH@gmail.com">Copy Email</button>
+            </div>
+            <div class="contact-row">
+              <span>+63-949-194-0357</span>
+              <button class="copy-btn" data-copy="+63-949-194-0357">Copy Number</button>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+              <a id="mailto-cta" href="mailto:AlistoNetworkPH@gmail.com?subject=Custom%20Software%20Inquiry%20%E2%80%94%20Alisto%20Network%20PH" class="btn-primary" style="flex:1;">Open Pre-Filled Email</a>
+              <a href="tel:+639491940357" class="btn-ghost">Call / Text</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#fff;">Alisto Network PH</strong> &bull; Central Luzon, Philippines<br />
+        <span>Independent systems engineering venture currently in pre-incorporation &amp; pre-registration (100% self-funded R&amp;D).</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://devprojectsentinel.github.io/Project-Sentinel/" target="_blank" rel="noopener noreferrer">Project Sentinel Portal</a>
+        <a href="https://alistonetworkph.github.io/AlistoApp/" target="_blank" rel="noopener noreferrer">Alisto App Portal</a>
+        <a href="mailto:AlistoNetworkPH@gmail.com">AlistoNetworkPH@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    /* ---- 1. 3-FRAME PEEK ARENA CAROUSEL ---- */
+    let activeSlide = 0;
+    const frames = Array.from(document.querySelectorAll('.browser-frame'));
+    const pills = Array.from(document.querySelectorAll('.stage-pill'));
+    const aaLogoWrap = document.getElementById('aa-logo-wrap');
+
+    function replayAlistoLogo() {
+      if (!aaLogoWrap) return;
+      aaLogoWrap.classList.remove('aa-animate');
+      void aaLogoWrap.offsetWidth;
+      aaLogoWrap.classList.add('aa-animate');
+    }
+
+    function setSlide(idx) {
+      activeSlide = ((idx % 3) + 3) % 3;
+      const prevIdx = (activeSlide + 2) % 3;
+      const nextIdx = (activeSlide + 1) % 3;
+      frames.forEach((f, i) => {
+        f.classList.remove('is-active', 'is-prev', 'is-next');
+        if (i === activeSlide) f.classList.add('is-active');
+        else if (i === prevIdx) f.classList.add('is-prev');
+        else if (i === nextIdx) f.classList.add('is-next');
+      });
+      pills.forEach((p, i) => {
+        const on = i === activeSlide;
+        p.classList.toggle('active', on);
+        p.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (activeSlide === 2) replayAlistoLogo();
+    }
+
+    pills.forEach(p => p.addEventListener('click', () => setSlide(Number(p.dataset.slide))));
+    frames.forEach(f => f.addEventListener('click', () => {
+      const i = Number(f.dataset.frame);
+      if (i !== activeSlide) setSlide(i);
+    }));
+
+    /* Replay Alisto logo if scrolled into view while active */
+    if ('IntersectionObserver' in window && aaLogoWrap) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting && activeSlide === 2) replayAlistoLogo();
+        });
+      }, { threshold: 0.35 });
+      io.observe(document.getElementById('arena'));
+    }
+
+    /* ---- 2. CUSTOM SOFTWARE FOUNDRY CONFIGURATOR ---- */
+    const foundryData = {
+      erp: {
+        kicker: 'CUSTOM ENTERPRISE RESOURCE PLANNING',
+        title: 'ERP Built Around How You Actually Work',
+        desc: 'Stop duct-taping five overpriced subscriptions together. We architect unified inventory, billing, payroll-ready ledgers, and role-locked approvals tailored to Philippine operations.',
+        c1t: 'Core Operational Modules',
+        c1d: 'Multi-branch stock control, automated purchase orders, supplier ledgers, and real-time P&L dashboards without spreadsheet chaos.',
+        c1tags: ['Inventory + COGS', 'Role-Locked Approvals', 'Audit Exports'],
+        c2t: 'Security & Deployment Posture',
+        c2d: 'Row-level access isolation, hardened web/Android clients, automated backups, and lean hosting that does not burn cash while idle.',
+        c2tags: ['Zero-Leak Builds', 'Native Android + Web', 'Low OpEx'],
+        kpis: [['100%', 'Tailored Workflow'], ['0', 'Per-Seat SaaS Tax'], ['24/7', 'Cloud-Static Uptime'], ['Direct', 'To Chief Architect']]
+      },
+      comms: {
+        kicker: 'INTERNAL COMPANY COMMUNICATIONS',
+        title: 'Private Dispatch, Alerts & Team Comms You Own',
+        desc: 'Keep operational directives, shift handovers, field escalations, and incident logs off scattered personal chat apps—inside one auditable, role-segregated system.',
+        c1t: 'Operational Channels',
+        c1d: 'Priority broadcast alerts, branch-to-HQ escalation queues, shift handover ledgers, and timestamped acknowledgement trails.',
+        c1tags: ['Shift Handover', 'Priority Alerts', 'Role Isolation'],
+        c2t: 'Built For Real Field Conditions',
+        c2d: 'Optimized for low-bandwidth mobile data across Android fleets and desktop command consoles without bloated video-call overhead.',
+        c2tags: ['Mobile Data Ready', 'Web + Android', 'Full Audit Trail'],
+        kpis: [['Zero', 'Chat App Leakage'], ['Live', 'Shift Handover Log'], ['RLS', 'Role-Isolated Data'], ['Owned', 'Your Infrastructure']]
+      },
+      logistics: {
+        kicker: 'LOGISTICS, FLEET & FIELD DISPATCH',
+        title: 'Real-Time Routing, Proof of Delivery & Fleet Ops',
+        desc: 'Track riders, technicians, or delivery trucks with atomic job assignment, keyless live maps, automated status checkpoints, and clean settlement ledgers.',
+        c1t: 'Dispatch & Tracking Engine',
+        c1d: 'Single-winner claim locks prevent double-booking, while live presence heartbeats keep active fleet availability accurate.',
+        c1tags: ['Atomic Dispatch', 'Keyless Live Maps', 'Proof of Delivery'],
+        c2t: 'Financial Reconciliation',
+        c2d: 'Append-only trip and COD ledgers reconcile driver remittances and partner payouts down to the centavo.',
+        c2tags: ['Zero-Drift Ledger', 'Offline Tolerant', 'CSV / XLS Exports'],
+        kpis: [['0', 'Double Assignments'], ['Keyless', 'OSM + Satellite'], ['Live', 'Fleet Heartbeat'], ['Exact', 'Centavo Ledgers']]
+      },
+      bespoke: {
+        kicker: 'BESPOKE PLATFORMS & VENTURE BUILDS',
+        title: 'Got an Operational Bottleneck? We Architect the Fix.',
+        desc: 'From multi-tier marketplaces and kiosk wrappers to executive analytics portals, we take gnarly operational ideas from whiteboard architecture to hardened release.',
+        c1t: 'Full-Lifecycle Ownership',
+        c1d: 'Database schema design, RPC security boundaries, native Android Kotlin packaging, CI/CD release verification, and zero-downtime rollout.',
+        c1tags: ['PostgreSQL + RPC', 'Android Kotlin', 'CI/CD Hardened'],
+        c2t: 'Flexible Engagement Models',
+        c2d: 'Commission a fixed-scope custom build or explore a strategic venture partnership when the platform has broader market legs.',
+        c2tags: ['Fixed-Scope Build', 'Strategic Equity', 'PH-Grounded'],
+        kpis: [['End-to-End', 'Schema to APK'], ['R8', 'Release Hardening'], ['Rapid', 'Sprint Cadence'], ['No Fluff', 'Working Code First']]
+      }
+    };
+
+    const foundryBtns = Array.from(document.querySelectorAll('[data-foundry]'));
+    function renderFoundry(key) {
+      const d = foundryData[key];
+      if (!d) return;
+      foundryBtns.forEach(b => b.classList.toggle('active', b.dataset.foundry === key));
+      document.getElementById('f-kicker').textContent = d.kicker;
+      document.getElementById('f-title').textContent = d.title;
+      document.getElementById('f-desc').textContent = d.desc;
+      document.getElementById('f-c1-title').textContent = d.c1t;
+      document.getElementById('f-c1-desc').textContent = d.c1d;
+      document.getElementById('f-c1-tags').innerHTML = d.c1tags.map(t => '<span class="mini-tag">' + t + '</span>').join('');
+      document.getElementById('f-c2-title').textContent = d.c2t;
+      document.getElementById('f-c2-desc').textContent = d.c2d;
+      document.getElementById('f-c2-tags').innerHTML = d.c2tags.map(t => '<span class="mini-tag">' + t + '</span>').join('');
+      d.kpis.forEach((pair, i) => {
+        document.getElementById('f-k' + (i + 1)).textContent = pair[0];
+        document.getElementById('f-l' + (i + 1)).textContent = pair[1];
+      });
+    }
+    foundryBtns.forEach(b => b.addEventListener('click', () => renderFoundry(b.dataset.foundry)));
+    document.getElementById('f-cta').addEventListener('click', () => {
+      selectMission('custom');
+      document.getElementById('mission').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* ---- 3. HYBRID MODE SWITCHER (SIM vs REAL FOOTAGE) ---- */
+    function switchMode(platform, mode) {
+      document.querySelectorAll('.mode-btn[data-platform="' + platform + '"]').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+      const simPane = document.getElementById(platform + '-sim');
+      const vidPane = document.getElementById(platform + '-video');
+      const vidEl = document.getElementById(platform + '-vid-el');
+      const fbEl = document.getElementById(platform + '-vid-fb');
+
+      if (mode === 'video') {
+        simPane.classList.add('hidden');
+        vidPane.classList.add('active');
+        fbEl.classList.remove('show');
+        vidEl.style.display = 'block';
+        vidEl.load();
+        const p = vidEl.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            vidEl.style.display = 'none';
+            fbEl.classList.add('show');
+          });
+        }
+      } else {
+        vidEl.pause();
+        vidPane.classList.remove('active');
+        simPane.classList.remove('hidden');
+      }
+    }
+
+    document.querySelectorAll('[data-platform][data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => switchMode(btn.dataset.platform, btn.dataset.mode));
+    });
+
+    ['sentinel', 'alisto'].forEach(p => {
+      const v = document.getElementById(p + '-vid-el');
+      const fb = document.getElementById(p + '-vid-fb');
+      v.addEventListener('error', () => { v.style.display = 'none'; fb.classList.add('show'); }, true);
+    });
+
+    /* ---- 4. PROJECT SENTINEL 3-TIER SIMULATOR ---- */
+    let psTimer = null;
+    let psSec = 30;
+    const psT1Box = document.getElementById('ps-t1-box');
+    const psT2Box = document.getElementById('ps-t2-box');
+    const psT3Box = document.getElementById('ps-t3-box');
+    const psT1St = document.getElementById('ps-t1-st');
+    const psT2St = document.getElementById('ps-t2-st');
+    const psT3St = document.getElementById('ps-t3-st');
+    const psT2Log = document.getElementById('ps-t2-log');
+    const psT3Log = document.getElementById('ps-t3-log');
+    const psDispatchBtn = document.getElementById('ps-dispatch-btn');
+    const psPin = document.getElementById('ps-pin');
+
+    function resetSentinel() {
+      clearInterval(psTimer);
+      psSec = 30;
+      [psT1Box, psT2Box, psT3Box].forEach(el => el.classList.remove('alert-red', 'alert-cyan', 'alert-emerald'));
+      psT1St.textContent = 'STANDBY'; psT1St.className = 'sim-status';
+      psT2St.textContent = 'MONITORING'; psT2St.className = 'sim-status';
+      psT3St.textContent = 'CLEAR'; psT3St.className = 'sim-status';
+      psT2Log.textContent = 'Waiting for Tier 1 alert. 30s auto-escalation guard armed.';
+      psT3Log.textContent = 'Strict escalation isolation active. Unverified alerts stay at Tier 2.';
+      psDispatchBtn.disabled = true;
+      psPin.classList.remove('active');
+    }
+
+    function escalateToTier3(reason) {
+      clearInterval(psTimer);
+      psDispatchBtn.disabled = true;
+      psT2Box.classList.remove('alert-red');
+      psT2Box.classList.add('alert-cyan');
+      psT2St.textContent = 'ESCALATED'; psT2St.className = 'sim-status ok';
+      psT3Box.classList.add('alert-red');
+      psT3St.textContent = 'DISPATCH ACTIVE'; psT3St.className = 'sim-status live';
+      psPin.classList.add('active');
+      psT3Log.textContent = reason + ' -> Pin locked on Station Command map. Nearest PNP/EMS unit notified (PHP 0.00 public cost).';
+    }
+
+    function triggerSentinel(modeLabel) {
+      resetSentinel();
+      psT1Box.classList.add('alert-red');
+      psT1St.textContent = modeLabel; psT1St.className = 'sim-status live';
+      psT2Box.classList.add('alert-red');
+      psT2St.textContent = 'TRIAGE 30s'; psT2St.className = 'sim-status live';
+      psDispatchBtn.disabled = false;
+      psT2Log.textContent = 'INCOMING ' + modeLabel + ' -> A/V feed live on Guardhouse Kiosk. Auto-escalating in 30s unless cleared.';
+      psT3Log.textContent = 'Isolated: Tier 3 remains clean until Tier 2 dispatches or 30s timer expires.';
+      psTimer = setInterval(() => {
+        psSec -= 1;
+        if (psSec <= 0) {
+          escalateToTier3('30s Dead-Man Timer Expired');
+        } else {
+          psT2St.textContent = 'TRIAGE ' + psSec + 's';
+        }
+      }, 1000);
+    }
+
+    document.getElementById('ps-trigger-sos').addEventListener('click', () => triggerSentinel('STANDARD SOS'));
+    document.getElementById('ps-trigger-silent').addEventListener('click', () => triggerSentinel('SILENT DURESS'));
+    document.getElementById('ps-dispatch-btn').addEventListener('click', () => escalateToTier3('Guard Verified & Dispatched'));
+    document.getElementById('ps-reset').addEventListener('click', resetSentinel);
+
+    /* ---- 5. ALISTO APP LIVE BOOKING & LEDGER SIMULATOR ---- */
+    let selectedSvc = { name: 'Aircon Cleaning', fare: 850 };
+    let openJobId = null;
+    const svcPills = Array.from(document.querySelectorAll('.svc-pill'));
+    const aaCustBox = document.getElementById('aa-cust-box');
+    const aaContBox = document.getElementById('aa-cont-box');
+    const aaCustSt = document.getElementById('aa-cust-st');
+    const aaContSt = document.getElementById('aa-cont-st');
+    const aaCustLog = document.getElementById('aa-cust-log');
+    const aaContLog = document.getElementById('aa-cont-log');
+    const aaLedgerLog = document.getElementById('aa-ledger-log');
+    const aaBookBtn = document.getElementById('aa-book-btn');
+    const aaClaimBtn = document.getElementById('aa-claim-btn');
+
+    svcPills.forEach(p => p.addEventListener('click', () => {
+      svcPills.forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      selectedSvc = { name: p.dataset.svc, fare: Number(p.dataset.fare) };
+    }));
+
+    function resetAlistoSim() {
+      openJobId = null;
+      aaCustBox.classList.remove('alert-emerald');
+      aaContBox.classList.remove('alert-emerald');
+      aaCustSt.textContent = 'READY'; aaCustSt.className = 'sim-status';
+      aaContSt.textContent = 'ONLINE • AUTO'; aaContSt.className = 'sim-status ok';
+      aaCustLog.textContent = 'Idempotency key armed. Pick a service and place a test booking.';
+      aaContLog.textContent = 'Waiting for nearby OPEN_PENDING dispatch offers...';
+      aaLedgerLog.textContent = 'Ledger status: PHP 0.00 net float drift (paired append-only rows).';
+      aaBookBtn.disabled = false;
+      aaClaimBtn.disabled = true;
+    }
+
+    aaBookBtn.addEventListener('click', () => {
+      openJobId = 'BK-' + Math.floor(1000 + Math.random() * 9000);
+      aaBookBtn.disabled = true;
+      aaClaimBtn.disabled = false;
+      aaCustBox.classList.add('alert-emerald');
+      aaCustSt.textContent = 'OPEN_PENDING'; aaCustSt.className = 'sim-status ok';
+      aaCustLog.textContent = openJobId + ' placed (' + selectedSvc.name + ' • PHP ' + selectedSvc.fare + '). Broadcasting to online contractors...';
+      aaContBox.classList.add('alert-emerald');
+      aaContSt.textContent = 'OFFER RECEIVED'; aaContSt.className = 'sim-status live';
+      aaContLog.textContent = 'NEW OFFER ' + openJobId + ': ' + selectedSvc.name + ' (PHP ' + selectedSvc.fare + '). Tap Claim to acquire atomic lock.';
+    });
+
+    aaClaimBtn.addEventListener('click', () => {
+      if (!openJobId) return;
+      aaClaimBtn.disabled = true;
+      const fee = Math.round(selectedSvc.fare * 0.1);
+      aaContSt.textContent = 'ASSIGNED'; aaContSt.className = 'sim-status ok';
+      aaCustSt.textContent = 'CONTRACTOR EN ROUTE';
+      aaContLog.textContent = openJobId + ' locked exclusively to Contractor #042. Stale offers purged for other riders.';
+      aaCustLog.textContent = openJobId + ' confirmed! Live ETA active on Customer map.';
+      aaLedgerLog.textContent = 'LEDGER POSTED: -PHP ' + fee + ' / +PHP ' + fee + ' (Net Drift: PHP 0.00).';
+    });
+
+    document.getElementById('aa-reset-btn').addEventListener('click', resetAlistoSim);
+
+    /* ---- 6. MISSION SELECTOR & DIRECT COMMS ---- */
+    const missions = {
+      custom: {
+        subject: 'Custom Software Inquiry — Alisto Network PH',
+        track: 'Enterprise ERP / Comms / Logistics Build',
+        body: "Hi DA,\n\nWe'd like to discuss a custom software build (ERP / internal comms / logistics / bespoke tool) for our operations.\n\nCompany / Team:\nCore workflow to solve:\nPreferred call/chat schedule:"
+      },
+      partner: {
+        subject: 'Strategic Partnership & Co-Incorporation — Alisto Network PH',
+        track: 'Pre-Incorporation & Venture Scaling',
+        body: "Hi DA,\n\nI'm reaching out regarding strategic partnership / co-incorporation opportunities with Alisto Network PH.\n\nBackground / Role:\nHow we might collaborate:\nPreferred time to connect:"
+      },
+      sentinel: {
+        subject: 'Project Sentinel Pilot Inquiry — Alisto Network PH',
+        track: 'LGU / School / Estate Rescue Dispatch Pilot',
+        body: "Hi DA,\n\nWe'd like to explore a Project Sentinel deployment or briefing for our institution / municipality.\n\nOrganization / LGU:\nEstimated coverage:\nPreferred schedule:"
+      },
+      alisto: {
+        subject: 'Alisto App Commercial Alliance — Alisto Network PH',
+        track: 'Regional Skills Marketplace Rollout',
+        body: "Hi DA,\n\nWe're interested in exploring a commercial or regional rollout partnership for Alisto App.\n\nOrganization / Area:\nPartnership idea:\nPreferred schedule:"
+      }
+    };
+
+    const missionCards = Array.from(document.querySelectorAll('.mission-card'));
+    const briefEl = document.getElementById('comms-brief');
+    const mailtoCta = document.getElementById('mailto-cta');
+
+    function selectMission(key) {
+      const m = missions[key] || missions.custom;
+      missionCards.forEach(c => c.classList.toggle('active', c.dataset.mission === key));
+      briefEl.textContent = 'SUBJECT: ' + m.subject + '\nTRACK: ' + m.track + '\n\n' + m.body.split('\n')[0] + ' ' + m.body.split('\n')[2];
+      mailtoCta.href = 'mailto:AlistoNetworkPH@gmail.com?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+    }
+
+    missionCards.forEach(c => c.addEventListener('click', () => selectMission(c.dataset.mission)));
+    selectMission('custom');
+
+    /* One-tap Copy Buttons */
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const val = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(val);
+          showToast('Copied: ' + val);
+        } catch (_) {
+          showToast('Contact: ' + val);
+        }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
