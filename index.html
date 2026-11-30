@@ -1507,6 +1507,132 @@
       .founder-card { grid-template-columns: 0.9fr 1.1fr !important; gap: 16px !important; }
     }
 
+
+    /* ---- MOBILE TRANSFORMER ANIMATIONS ---- */
+    @keyframes tfTransformNext {
+      0% {
+        opacity: 0;
+        transform: perspective(1100px) rotateX(-16deg) rotateY(12deg) scale(0.91);
+        clip-path: inset(0 16% 0 16% round 14px);
+        filter: brightness(1.35);
+      }
+      45% {
+        opacity: 1;
+        transform: perspective(1100px) rotateX(4deg) rotateY(-2deg) scale(1.018);
+        clip-path: inset(0 0% 0 0% round 14px);
+        filter: brightness(1.12);
+      }
+      72% {
+        transform: perspective(1100px) rotateX(-1.5deg) rotateY(0.8deg) scale(0.994);
+        filter: brightness(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1100px) rotateX(0deg) rotateY(0deg) scale(1);
+        clip-path: inset(0 0% 0 0% round 14px);
+        filter: brightness(1);
+      }
+    }
+    @keyframes tfTransformPrev {
+      0% {
+        opacity: 0;
+        transform: perspective(1100px) rotateX(-16deg) rotateY(-12deg) scale(0.91);
+        clip-path: inset(0 16% 0 16% round 14px);
+        filter: brightness(1.35);
+      }
+      45% {
+        opacity: 1;
+        transform: perspective(1100px) rotateX(4deg) rotateY(2deg) scale(1.018);
+        clip-path: inset(0 0% 0 0% round 14px);
+        filter: brightness(1.12);
+      }
+      72% {
+        transform: perspective(1100px) rotateX(-1.5deg) rotateY(-0.8deg) scale(0.994);
+        filter: brightness(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1100px) rotateX(0deg) rotateY(0deg) scale(1);
+        clip-path: inset(0 0% 0 0% round 14px);
+        filter: brightness(1);
+      }
+    }
+    @keyframes tfSeamSweep {
+      0%   { opacity: 0.95; transform: translateY(-100%); }
+      100% { opacity: 0;    transform: translateY(220%); }
+    }
+    @keyframes tfBuildModule {
+      0% {
+        opacity: 0.18;
+        transform: perspective(900px) rotateX(-14deg) scale(0.96);
+        filter: brightness(1.25);
+      }
+      55% {
+        opacity: 1;
+        transform: perspective(900px) rotateX(2.5deg) scale(1.01);
+        filter: brightness(1.06);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(900px) rotateX(0deg) scale(1);
+        filter: brightness(1);
+      }
+    }
+    @keyframes tfHydraulicSnap {
+      0%   { transform: scale(0.91); }
+      50%  { transform: scale(1.05); }
+      80%  { transform: scale(0.985); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 960px), (max-height: 540px) and (orientation: landscape) {
+      .browser-frame.tf-anim-next,
+      .browser-frame.tf-anim-prev {
+        position: relative;
+        overflow: hidden;
+        transform-origin: center top;
+        will-change: transform, opacity, clip-path;
+      }
+      .browser-frame.tf-anim-next {
+        animation: tfTransformNext 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .browser-frame.tf-anim-prev {
+        animation: tfTransformPrev 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .browser-frame.tf-anim-next::after,
+      .browser-frame.tf-anim-prev::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        height: 42%;
+        pointer-events: none;
+        z-index: 30;
+        background: linear-gradient(180deg, transparent, var(--tf-seam, rgba(56, 189, 248, 0.45)), transparent);
+        animation: tfSeamSweep 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .stage-pill.tf-pill-snap,
+      .side-btn.tf-pill-snap {
+        animation: tfHydraulicSnap 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .tf-build-swap {
+        transform-origin: center top;
+        animation: tfBuildModule 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+        will-change: transform, opacity;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .browser-frame.tf-anim-next,
+      .browser-frame.tf-anim-prev,
+      .browser-frame.tf-anim-next::after,
+      .browser-frame.tf-anim-prev::after,
+      .stage-pill.tf-pill-snap,
+      .side-btn.tf-pill-snap,
+      .tf-build-swap {
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -3820,6 +3946,68 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       const obs = new MutationObserver(syncCounter);
       pills.forEach(p => obs.observe(p, { attributes: true, attributeFilter: ['class'] }));
       syncCounter();
+    })();
+
+
+    /* 11. Mobile Transformer Animations (3D Chassis Fold/Lock + Energy Seam) */
+    (() => {
+      const pills = Array.from(document.querySelectorAll('.stage-pill'));
+      const frames = Array.from(document.querySelectorAll('.browser-frame'));
+      const sideBtns = Array.from(document.querySelectorAll('.side-btn'));
+      if (!pills.length || !frames.length) return;
+
+      const mobileMq = window.matchMedia('(max-width: 960px), (max-height: 540px) and (orientation: landscape)');
+      const seamColors = [
+        'rgba(56, 189, 248, 0.45)',  /* Slide 0: What We Build (Cyan) */
+        'rgba(248, 113, 113, 0.45)', /* Slide 1: Project Sentinel (Red) */
+        'rgba(52, 211, 153, 0.45)'   /* Slide 2: Alisto App (Emerald) */
+      ];
+      let lastSlideIdx = Math.max(0, pills.findIndex(p => p.classList.contains('active')));
+
+      function triggerAnim(el, cls, seamColor) {
+        if (!el) return;
+        el.classList.remove('tf-anim-next', 'tf-anim-prev', 'tf-pill-snap', 'tf-build-swap');
+        if (seamColor) el.style.setProperty('--tf-seam', seamColor);
+        void el.offsetWidth;
+        el.classList.add(cls);
+        el.addEventListener('animationend', (ev) => {
+          if (ev.target === el) el.classList.remove(cls);
+        }, { once: true });
+      }
+
+      function onSlideChange() {
+        const nextIdx = pills.findIndex(p => p.classList.contains('active'));
+        if (nextIdx < 0 || nextIdx === lastSlideIdx) return;
+
+        const total = pills.length;
+        const goingForward =
+          (nextIdx > lastSlideIdx && !(lastSlideIdx === 0 && nextIdx === total - 1)) ||
+          (lastSlideIdx === total - 1 && nextIdx === 0);
+
+        lastSlideIdx = nextIdx;
+        if (!mobileMq.matches) return;
+
+        triggerAnim(
+          frames[nextIdx],
+          goingForward ? 'tf-anim-next' : 'tf-anim-prev',
+          seamColors[nextIdx] || seamColors[0]
+        );
+        triggerAnim(pills[nextIdx], 'tf-pill-snap');
+      }
+
+      const obs = new MutationObserver(onSlideChange);
+      pills.forEach(p => obs.observe(p, { attributes: true, attributeFilter: ['class'] }));
+
+      /* 3D mechanical flip-lock for What We Build options on mobile */
+      const buildAnchor = document.getElementById('f-c1-title');
+      const buildPanel = buildAnchor ? (buildAnchor.closest('.arena-dash > div:last-child') || buildAnchor.parentElement) : null;
+      sideBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!mobileMq.matches) return;
+          triggerAnim(btn, 'tf-pill-snap');
+          if (buildPanel) triggerAnim(buildPanel, 'tf-build-swap');
+        });
+      });
     })();
 
   })();
