@@ -1376,7 +1376,7 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       });
     });
 
-    /* 6. Interactive Founder Sprite Renderer (Idle -> Smoke Break -> Tap for Cafe Racer Ride) */
+    /* 6. Interactive Founder Sprite Renderer (Locked Anchor + Uniform Pixel Scale) */
     (() => {
       const stage = document.getElementById('founder-stage');
       const canvas = document.getElementById('founder-canvas');
@@ -1387,6 +1387,7 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
 
       let spriteImg = null;
       let anims = null;
+      let refHeight = 128;
       let state = 'idle';
       let frameIdx = 0;
       let accMs = 0;
@@ -1394,7 +1395,7 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       let roadOffset = 0;
       const puffs = [];
 
-      const fpsMap = { idle: 5.5, smoke: 5.5, ride: 10, turbo: 13 };
+      const fpsMap = { idle: 5, smoke: 5.5, ride: 10, turbo: 13 };
       const badgeMap = {
         idle: 'CHIEF ARCHITECT • PH',
         smoke: 'ARCHITECTURE BREAK',
@@ -1417,15 +1418,16 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       });
 
       Promise.all([
-        fetch('assets/founder/founder_sprites.json?v=2').then(r => r.json()),
+        fetch('assets/founder/founder_sprites.json?v=3').then(r => r.json()),
         new Promise((res, rej) => {
           const im = new Image();
           im.onload = () => res(im);
           im.onerror = rej;
-          im.src = 'assets/founder/founder_sprites.webp?v=2';
+          im.src = 'assets/founder/founder_sprites.webp?v=3';
         })
       ]).then(([manifest, im]) => {
         anims = manifest.animations;
+        refHeight = manifest.refHeight || 128;
         spriteImg = im;
         let lastTs = performance.now();
 
@@ -1436,13 +1438,13 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
           stateMs += dt;
 
           const frames = anims[state] || anims.idle;
-          const stepMs = 1000 / (fpsMap[state] || 6);
+          const stepMs = 1000 / (fpsMap[state] || 5);
           if (accMs >= stepMs) {
             accMs -= stepMs;
             frameIdx = (frameIdx + 1) % frames.length;
           }
 
-          if (state === 'idle' && stateMs > 4600) {
+          if (state === 'idle' && stateMs > 4400) {
             setState('smoke');
           } else if (state === 'smoke' && stateMs > (anims.smoke.length * (1000 / fpsMap.smoke) * 1.15)) {
             setState('idle');
@@ -1454,10 +1456,10 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
 
           const cw = canvas.width;
           const ch = canvas.height;
-          const groundY = Math.round(ch * 0.84);
+          const groundY = Math.round(ch * 0.85);
           ctx.clearRect(0, 0, cw, ch);
 
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.10)';
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.09)';
           ctx.lineWidth = 1;
           for (let y = 32; y < groundY; y += 28) {
             ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
@@ -1468,43 +1470,47 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
           ctx.fillStyle = state === 'turbo' ? '#fbbf24' : '#38bdf8';
           ctx.fillRect(0, groundY - 6, cw, 2);
 
-          const speed = state === 'turbo' ? 0.34 : (state === 'ride' ? 0.21 : 0);
+          const isBike = (state === 'ride' || state === 'turbo');
+          const speed = state === 'turbo' ? 0.36 : (state === 'ride' ? 0.22 : 0);
           if (speed > 0) {
             roadOffset = (roadOffset + dt * speed) % 44;
             ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
             for (let x = cw - roadOffset; x > -44; x -= 44) {
               ctx.fillRect(Math.round(x), groundY + 12, 22, 3);
             }
-            if (Math.random() < (state === 'turbo' ? 0.45 : 0.25)) {
-              puffs.push({ x: cw * 0.34, y: groundY - 14 + (Math.random() * 6 - 3), r: 3 + Math.random() * 3, a: 0.7 });
+            if (Math.random() < (state === 'turbo' ? 0.45 : 0.24)) {
+              puffs.push({ x: cw * 0.34, y: groundY - 14 + (Math.random() * 5 - 2.5), vx: -(state === 'turbo' ? 0.24 : 0.14), vy: -0.02, r: 3 + Math.random() * 3, a: 0.65 });
             }
+          } else if (state === 'smoke' && frameIdx >= 1 && Math.random() < 0.14) {
+            puffs.push({ x: cw * 0.54, y: groundY - 116, vx: 0.025, vy: -0.045, r: 2.5, a: 0.55 });
           }
 
           for (let i = puffs.length - 1; i >= 0; i--) {
             const p = puffs[i];
-            p.x -= dt * (state === 'turbo' ? 0.24 : 0.14);
-            p.y -= dt * 0.025;
-            p.r += dt * 0.008;
-            p.a -= dt * 0.0014;
+            p.x += dt * p.vx;
+            p.y += dt * p.vy;
+            p.r += dt * 0.007;
+            p.a -= dt * 0.0012;
             if (p.a <= 0) { puffs.splice(i, 1); continue; }
             ctx.fillStyle = 'rgba(148, 163, 184,' + p.a.toFixed(2) + ')';
             ctx.fillRect(Math.round(p.x), Math.round(p.y), Math.round(p.r), Math.round(p.r));
           }
 
+          /* Single locked pixel scale across ALL states & frames */
           const f = frames[frameIdx % frames.length];
-          const targetH = (state === 'ride' || state === 'turbo') ? 132 : 148;
-          const scale = targetH / f.h;
-          const dw = Math.round(f.w * scale);
-          const dh = Math.round(f.h * scale);
-          const bob = (state === 'ride' || state === 'turbo') ? Math.round(Math.sin(now * 0.03) * 1.5) : 0;
+          const lockedScale = 152 / refHeight;
+          const dw = Math.round(f.w * lockedScale);
+          const dh = Math.round(f.h * lockedScale);
+          const vib = isBike ? Math.round(Math.sin(now * 0.045)) : 0;
           const dx = Math.round((cw - dw) / 2);
-          const dy = Math.round(groundY - dh + bob);
+          const dy = Math.round(groundY - dh + vib);
 
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.44)';
           ctx.beginPath();
-          ctx.ellipse(cw / 2, groundY + 2, Math.max(28, dw * 0.36), 7, 0, 0, Math.PI * 2);
+          ctx.ellipse(cw / 2, groundY + 2, isBike ? 64 : 30, 7, 0, 0, Math.PI * 2);
           ctx.fill();
 
+          ctx.imageSmoothingEnabled = false;
           ctx.drawImage(spriteImg, f.x, f.y, f.w, f.h, dx, dy, dw, dh);
           requestAnimationFrame(loop);
         }
