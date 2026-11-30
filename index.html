@@ -1447,7 +1447,8 @@
                       <div class="map-viewport tall">
                         <canvas id="aa-cust-map" width="440" height="220" aria-label="Simulated Alisto Customer live map"></canvas>
                         <button type="button" class="map-overlay-btn" id="aa-cust-layer">OSM Dark</button>
-                        <span class="map-eta-pill" id="aa-cust-eta">3 Verified Pros Nearby</span>
+                        <span class="av-chip live-gps" id="aa-cust-gps" style="position:absolute;top:6px;left:6px;z-index:4;">GPS SYNC &bull; 15.1419 N, 120.5844 E</span>
+                        <span class="map-eta-pill" id="aa-cust-eta">Pro #042 Online &bull; 1.4 km</span>
                       </div>
 
                       <div class="sched-row">
@@ -1488,7 +1489,7 @@
                           </div>
                           <div class="hud-offer-title" id="aa-offer-title">Aircon Cleaning &bull; PHP 850</div>
                           <div class="dev-btn-row">
-                            <button class="sim-action-btn btn-amber" id="aa-claim-btn" style="flex:1;">Claim (Atomic Lock)</button>
+                            <button class="sim-action-btn btn-amber" id="aa-claim-btn" style="flex:1;">Claim Job (1st-Tap Lock)</button>
                             <button class="sim-action-btn btn-slate" id="aa-reject-btn" style="width:auto;padding:8px 12px;">Skip</button>
                           </div>
                         </div>
@@ -1503,7 +1504,7 @@
               <div class="kpi-strip">
                 <div class="kpi-tile"><div class="kpi-num">2 APKs</div><div class="kpi-lbl">Customer + Contractor</div></div>
                 <div class="kpi-tile"><div class="kpi-num">API 36</div><div class="kpi-lbl">R8-Hardened Kotlin</div></div>
-                <div class="kpi-tile"><div class="kpi-num">Atomic</div><div class="kpi-lbl">No Double Claims</div></div>
+                <div class="kpi-tile"><div class="kpi-num">1-Winner</div><div class="kpi-lbl">No Double Claims</div></div>
                 <div class="kpi-tile"><div class="kpi-num">PHP 0.00</div><div class="kpi-lbl">Ledger Drift</div></div>
               </div>
             </div>
@@ -1814,7 +1815,7 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         desc: 'Assign riders, technicians, or trucks with conflict-free booking locks, live maps without recurring map API fees, and exact daily settlement logs.',
         c1t: 'Fleet & Job Control',
         c1d: 'One-winner job claims stop double bookings while live presence checks keep your active roster accurate.',
-        c1tags: ['Atomic Claims', 'Keyless Maps', 'Status Tracking'],
+        c1tags: ['Single-Winner Claims', 'Keyless Maps', 'Status Tracking'],
         c2t: 'Clean Remittances',
         c2d: 'Append-only trip and COD ledgers track collections and payouts down to the centavo.',
         c2tags: ['Zero-Drift Ledger', 'CSV / XLS Export', 'Driver Logs'],
@@ -2094,19 +2095,32 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         psT3MapToggle.textContent = psSatMap ? 'Satellite' : 'Street';
       });
 
-      /* ---- ALISTO APP SCREEN CONTROLLER ---- */
+      /* ---- ALISTO APP SCREEN CONTROLLER (SHARED LIVE GPS ENGINE) ---- */
       let aaSvc = { name: 'Aircon Cleaning', fare: 850 };
       let aaSched = 'NOW';
       let aaOnline = true;
-      let aaState = 'IDLE'; /* 'IDLE' | 'OFFER' | 'CLAIMED' */
+      let aaState = 'IDLE'; /* 'IDLE' | 'OFFER' | 'CLAIMED' | 'ARRIVED' */
       let aaJobId = null;
       let aaSatLayer = false;
-      let aaApproach = 0;
+
+      /* Shared normalized map coordinates on the exact rendered road network */
+      const aaPickup = { x: 0.68, y: 0.386 };
+      const aaCorners = [
+        { x: 0.399, y: 0.736 }, /* Lower street x Main Ave */
+        { x: 0.373, y: 0.410 }, /* Main Ave x Upper Ave */
+        { x: 0.680, y: 0.386 }  /* Customer Pickup Pin */
+      ];
+      let aaRoutePts = [];
+      let aaRouteProg = 0;
+      let aaLastNow = 0;
+      let aaPatrolPhase = 0;
+      const aaProPos = { x: 0.22, y: 0.747, angle: -0.06 };
 
       const aaCustBox = document.getElementById('aa-cust-box');
       const aaContBox = document.getElementById('aa-cont-box');
       const aaCustSt = document.getElementById('aa-cust-st');
       const aaCustEta = document.getElementById('aa-cust-eta');
+      const aaCustGps = document.getElementById('aa-cust-gps');
       const aaCustLog = document.getElementById('aa-cust-log');
       const aaContLog = document.getElementById('aa-cont-log');
       const aaLedgerLog = document.getElementById('aa-ledger-log');
@@ -2115,12 +2129,50 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       const aaHbLabel = document.getElementById('aa-hb-label');
       const aaOfferCard = document.getElementById('aa-offer-card');
       const aaOfferTitle = document.getElementById('aa-offer-title');
+      const aaOfferDist = document.getElementById('aa-offer-dist');
       const aaCustLayerBtn = document.getElementById('aa-cust-layer');
       const aaSchedNow = document.getElementById('aa-sched-now');
       const aaSchedLater = document.getElementById('aa-sched-later');
 
       const cCustMap = document.getElementById('aa-cust-map');
       const cContMap = document.getElementById('aa-cont-map');
+
+      function toLatLng(pt) {
+        const lat = 15.1490 - pt.y * 0.0095;
+        const lng = 120.5820 + pt.x * 0.0105;
+        return lat.toFixed(4) + ' N, ' + lng.toFixed(4) + ' E';
+      }
+
+      function computeDistKm(a, b) {
+        const dx = (b.x - a.x) * 2.2;
+        const dy = (b.y - a.y) * 1.4;
+        return Math.hypot(dx, dy);
+      }
+
+      function syncGpsReadouts() {
+        const coords = toLatLng(aaProPos);
+        const distKm = computeDistKm(aaProPos, aaPickup);
+        const distTxt = distKm.toFixed(1) + ' km';
+
+        if (!aaOnline && aaState !== 'CLAIMED' && aaState !== 'ARRIVED') {
+          if (aaHbLabel) aaHbLabel.textContent = 'GPS PAUSED • OFFLINE';
+          if (aaCustGps) aaCustGps.textContent = 'PRO #042 OFFLINE';
+          return;
+        }
+
+        if (aaHbLabel) aaHbLabel.textContent = 'GPS SYNC • ' + coords;
+        if (aaCustGps) aaCustGps.textContent = 'GPS SYNC • ' + coords;
+        if (aaOfferDist) aaOfferDist.textContent = distTxt + ' away';
+
+        if (aaState === 'CLAIMED') {
+          const mins = Math.max(1, Math.ceil(distKm * 3.5));
+          aaCustEta.textContent = 'Pro #042 • ' + distTxt + ' (' + mins + ' min)';
+        } else if (aaState === 'ARRIVED') {
+          aaCustEta.textContent = 'Pro #042 Arrived • 0.0 km';
+        } else if (aaState === 'IDLE') {
+          aaCustEta.textContent = 'Pro #042 Online • ' + distTxt;
+        }
+      }
 
       document.querySelectorAll('#aa-svc-list .svc-pill').forEach(p => {
         p.addEventListener('click', () => {
@@ -2149,25 +2201,33 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       function resetAlistoSim() {
         aaState = 'IDLE';
         aaJobId = null;
-        aaApproach = 0;
+        aaRoutePts = [];
+        aaRouteProg = 0;
+        aaPatrolPhase = 0;
+        aaProPos.x = 0.22;
+        aaProPos.y = 0.747;
+        aaProPos.angle = -0.06;
         aaCustBox.classList.remove('alert-emerald');
         aaContBox.classList.remove('alert-emerald');
         aaCustSt.textContent = 'READY'; aaCustSt.className = 'sim-status';
-        aaCustEta.textContent = aaOnline ? '3 Verified Pros Nearby' : '2 Verified Pros Nearby';
-        aaCustLog.textContent = 'Pickup pinned at Angeles City. Double-tap idempotency guard armed.';
+        aaCustLog.textContent = 'Pickup pinned at Angeles City. Double-tap guard armed.';
         aaContLog.textContent = aaOnline
-          ? 'Drive HUD active. Waiting for nearby open jobs within pickup radius...'
+          ? 'Drive HUD live. GPS synced with nearby open bookings.'
           : 'Contractor OFFLINE. Tap the top status pill to go back online.';
         aaLedgerLog.textContent = 'WALLET LEDGER: PHP 0.00 net float drift (paired append-only rows).';
         aaBookBtn.disabled = false;
         aaOfferCard.classList.remove('show');
+        syncGpsReadouts();
       }
 
       aaOnlinePill.addEventListener('click', () => {
+        if (aaState === 'CLAIMED') {
+          aaContLog.textContent = 'Finish or reset active job ' + aaJobId + ' before going offline.';
+          return;
+        }
         aaOnline = !aaOnline;
         aaOnlinePill.textContent = aaOnline ? 'ONLINE • AUTO' : 'OFFLINE';
         aaOnlinePill.classList.toggle('offline', !aaOnline);
-        aaHbLabel.textContent = aaOnline ? 'HB 30s • GPS LOCK' : 'PRESENCE OFFLINE';
         if (!aaOnline && aaState === 'OFFER') {
           aaOfferCard.classList.remove('show');
           aaContLog.textContent = 'Went offline cleanly -> open offer released back to pool.';
@@ -2177,12 +2237,13 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         } else {
           aaContLog.textContent = aaOnline ? 'Online & auto-sweeping nearby open bookings.' : 'Presence set OFFLINE (zero ghost offers).';
         }
+        syncGpsReadouts();
       });
 
       aaBookBtn.addEventListener('click', () => {
         aaJobId = 'BK-' + Math.floor(1000 + Math.random() * 9000);
         aaState = 'OFFER';
-        aaApproach = 0;
+        aaRouteProg = 0;
         aaBookBtn.disabled = true;
         aaCustBox.classList.add('alert-emerald');
         aaCustSt.textContent = aaSched === 'NOW' ? 'OPEN_PENDING' : 'SCHEDULED';
@@ -2194,23 +2255,25 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         if (aaOnline) {
           aaContBox.classList.add('alert-emerald');
           aaOfferCard.classList.add('show');
-          aaContLog.textContent = 'Heads-up offer ' + aaJobId + ' popped on Drive HUD. Tap Claim to lock.';
+          aaContLog.textContent = 'Heads-up offer ' + aaJobId + ' popped on Drive HUD. Tap Claim to lock it.';
         } else {
-          aaContLog.textContent = aaJobId + ' is waiting in OPEN_PENDING. Tap OFFLINE -> ONLINE above to catch it via auto-sweep.';
+          aaContLog.textContent = aaJobId + ' is waiting in OPEN_PENDING. Tap OFFLINE -> ONLINE above to catch it.';
         }
+        syncGpsReadouts();
       });
 
       document.getElementById('aa-claim-btn').addEventListener('click', () => {
         if (aaState !== 'OFFER') return;
         aaState = 'CLAIMED';
-        aaApproach = 0.04;
+        aaRouteProg = 0;
+        aaRoutePts = [{ x: aaProPos.x, y: aaProPos.y }, ...aaCorners];
         aaOfferCard.classList.remove('show');
         const fee = Math.round(aaSvc.fare * 0.1);
         aaCustSt.textContent = 'EN ROUTE';
-        aaCustEta.textContent = 'Contractor #042 • 5 min away';
-        aaCustLog.textContent = aaJobId + ' claimed! Tracking Contractor #042 live toward pickup pin.';
-        aaContLog.textContent = aaJobId + ' locked exclusively (atomic winner). Stale cards purged for other riders.';
+        aaCustLog.textContent = aaJobId + ' claimed! Tracking Contractor #042 live on the same GPS feed.';
+        aaContLog.textContent = aaJobId + ' locked exclusively to Contractor #042. Other riders cleared.';
         aaLedgerLog.textContent = 'LEDGER: -PHP ' + fee + ' / +PHP ' + fee + ' paired rows (Net Drift: PHP 0.00).';
+        syncGpsReadouts();
       });
 
       document.getElementById('aa-reject-btn').addEventListener('click', () => {
@@ -2218,7 +2281,7 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         aaContLog.textContent = 'Offer skipped. Job stays OPEN_PENDING for the next nearby contractor.';
       });
       document.getElementById('aa-reset-btn').addEventListener('click', resetAlistoSim);
-
+      syncGpsReadouts();
       /* ---- PROCEDURAL CANVAS RENDERERS (WEBRTC STREAMS + LIVE MAPS) ---- */
       function drawWebRTC(canvas, isLive, camMode, now, compact) {
         if (!canvas) return;
@@ -2397,90 +2460,141 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
       }
 
-      function drawAlistoMaps(now) {
-        if (!cCustMap || !cContMap) return;
-        const cCtx = cCustMap.getContext('2d');
-        const cw = cCustMap.width, ch = cCustMap.height;
-        drawMapBase(cCtx, cw, ch, aaSatLayer);
+      function advanceSharedAlistoGps(now) {
+        const dt = aaLastNow ? Math.min(60, now - aaLastNow) : 16;
+        aaLastNow = now;
 
-        const px = cw * 0.54, py = ch * 0.46;
-        /* Pickup beacon */
-        const pulse = (now * 0.0012) % 1;
-        cCtx.strokeStyle = 'rgba(251, 191, 36,' + (0.8 - pulse * 0.7).toFixed(2) + ')';
-        cCtx.lineWidth = 2;
-        cCtx.beginPath(); cCtx.arc(px, py, 8 + pulse * 24, 0, Math.PI * 2); cCtx.stroke();
-
-        if (aaState === 'CLAIMED') {
-          aaApproach = Math.min(0.88, aaApproach + 0.0015);
-          const sx = cw * 0.18, sy = ch * 0.78;
-          const mx = cw * 0.40, my = ch * 0.42;
-          cCtx.strokeStyle = '#34d399';
-          cCtx.lineWidth = 3;
-          cCtx.beginPath(); cCtx.moveTo(sx, sy); cCtx.lineTo(mx, my); cCtx.lineTo(px, py); cCtx.stroke();
-
-          const rx = aaApproach < 0.5
-            ? sx + (mx - sx) * (aaApproach * 2)
-            : mx + (px - mx) * ((aaApproach - 0.5) * 2);
-          const ry = aaApproach < 0.5
-            ? sy + (my - sy) * (aaApproach * 2)
-            : my + (py - my) * ((aaApproach - 0.5) * 2);
-
-          cCtx.fillStyle = '#34d399';
-          cCtx.beginPath(); cCtx.arc(rx, ry, 6.5, 0, Math.PI * 2); cCtx.fill();
-          cCtx.strokeStyle = '#051610'; cCtx.lineWidth = 2; cCtx.stroke();
-
-          const mins = Math.max(1, Math.round(5 - aaApproach * 4));
-          aaCustEta.textContent = 'Contractor #042 • ' + mins + ' min away';
-        } else {
-          /* Roaming nearby contractor dots */
-          const pros = [
-            [cw * 0.24 + Math.sin(now * 0.001) * 8, ch * 0.32],
-            [cw * 0.76, ch * 0.64 + Math.cos(now * 0.0013) * 7],
-            [cw * 0.30, ch * 0.74 + Math.sin(now * 0.0011) * 6]
-          ];
-          pros.forEach(([x, y]) => {
-            cCtx.fillStyle = '#34d399';
-            cCtx.beginPath(); cCtx.arc(x, y, 4.5, 0, Math.PI * 2); cCtx.fill();
-          });
+        if ((aaState === 'IDLE' || aaState === 'OFFER') && aaOnline) {
+          /* Slow synchronized patrol along lower street */
+          aaPatrolPhase += dt * 0.00075;
+          const prevX = aaProPos.x;
+          const prevY = aaProPos.y;
+          aaProPos.x = 0.22 + Math.sin(aaPatrolPhase) * 0.07;
+          aaProPos.y = 0.76 - 0.06 * aaProPos.x;
+          const dx = aaProPos.x - prevX;
+          const dy = aaProPos.y - prevY;
+          if (Math.hypot(dx, dy) > 0.00001) aaProPos.angle = Math.atan2(dy, dx);
+        } else if (aaState === 'CLAIMED' && aaRoutePts.length >= 2) {
+          /* Compute segment lengths so speed stays uniform across turns */
+          const segLens = [];
+          let totalLen = 0;
+          for (let i = 0; i < aaRoutePts.length - 1; i++) {
+            const l = Math.hypot(aaRoutePts[i + 1].x - aaRoutePts[i].x, aaRoutePts[i + 1].y - aaRoutePts[i].y);
+            segLens.push(l);
+            totalLen += l;
+          }
+          aaRouteProg = Math.min(1, aaRouteProg + dt * 0.00013);
+          let targetDist = aaRouteProg * totalLen;
+          for (let i = 0; i < segLens.length; i++) {
+            if (targetDist <= segLens[i] || i === segLens.length - 1) {
+              const t = segLens[i] > 0 ? Math.min(1, targetDist / segLens[i]) : 1;
+              const a = aaRoutePts[i], b = aaRoutePts[i + 1];
+              aaProPos.x = a.x + (b.x - a.x) * t;
+              aaProPos.y = a.y + (b.y - a.y) * t;
+              aaProPos.angle = Math.atan2(b.y - a.y, b.x - a.x);
+              break;
+            }
+            targetDist -= segLens[i];
+          }
+          if (aaRouteProg >= 1) {
+            aaState = 'ARRIVED';
+            aaCustSt.textContent = 'ARRIVED';
+            aaCustLog.textContent = aaJobId + ': Contractor #042 has arrived at your pickup pin.';
+            aaContLog.textContent = aaJobId + ': Arrived at customer location. Ready to start service.';
+          }
         }
 
-        /* Customer Pin */
-        cCtx.fillStyle = '#fbbf24';
-        cCtx.beginPath(); cCtx.arc(px, py, 6.5, 0, Math.PI * 2); cCtx.fill();
-        cCtx.strokeStyle = '#070a12'; cCtx.lineWidth = 2; cCtx.stroke();
-
-        /* Contractor Drive HUD Map */
-        const dCtx = cContMap.getContext('2d');
-        const dw = cContMap.width, dh = cContMap.height;
-        drawMapBase(dCtx, dw, dh, false);
-
-        /* Pickup radius ring around contractor */
-        const cx = dw * 0.44, cy = dh * 0.58;
-        dCtx.strokeStyle = aaOnline ? 'rgba(52, 211, 153, 0.28)' : 'rgba(148, 163, 184, 0.18)';
-        dCtx.fillStyle = aaOnline ? 'rgba(52, 211, 153, 0.07)' : 'rgba(148, 163, 184, 0.04)';
-        dCtx.lineWidth = 1.5;
-        dCtx.beginPath(); dCtx.arc(cx, cy, 62, 0, Math.PI * 2); dCtx.fill(); dCtx.stroke();
-
-        if (aaState === 'CLAIMED') {
-          const tx = dw * 0.74, ty = dh * 0.30;
-          dCtx.strokeStyle = '#fbbf24';
-          dCtx.lineWidth = 3;
-          dCtx.setLineDash([7, 5]);
-          dCtx.beginPath(); dCtx.moveTo(cx, cy); dCtx.lineTo(dw * 0.56, dh * 0.36); dCtx.lineTo(tx, ty); dCtx.stroke();
-          dCtx.setLineDash([]);
-          dCtx.fillStyle = '#fbbf24';
-          dCtx.beginPath(); dCtx.arc(tx, ty, 6, 0, Math.PI * 2); dCtx.fill();
+        if (Math.floor(now / 250) !== Math.floor((now - dt) / 250)) {
+          syncGpsReadouts();
         }
-
-        /* Contractor navigation chevron */
-        dCtx.save();
-        dCtx.translate(cx, cy);
-        dCtx.fillStyle = aaOnline ? '#38bdf8' : '#64748b';
-        dCtx.beginPath(); dCtx.moveTo(0, -10); dCtx.lineTo(8, 8); dCtx.lineTo(0, 4); dCtx.lineTo(-8, 8); dCtx.closePath();
-        dCtx.fill();
-        dCtx.restore();
       }
 
+      function drawNavArrow(ctx, x, y, angleRad, fill, stroke) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angleRad + Math.PI / 2);
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, -9);
+        ctx.lineTo(7, 7);
+        ctx.lineTo(0, 3.5);
+        ctx.lineTo(-7, 7);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawAlistoMaps(now) {
+        if (!cCustMap || !cContMap) return;
+        advanceSharedAlistoGps(now);
+
+        const screens = [
+          { canvas: cCustMap, isContractor: false, sat: aaSatLayer },
+          { canvas: cContMap, isContractor: true,  sat: false }
+        ];
+
+        screens.forEach(({ canvas, isContractor, sat }) => {
+          const ctx = canvas.getContext('2d');
+          const w = canvas.width, h = canvas.height;
+          drawMapBase(ctx, w, h, sat);
+
+          const px = aaPickup.x * w, py = aaPickup.y * h;
+          const cx = aaProPos.x * w, cy = aaProPos.y * h;
+          const pulse = (now * 0.0012) % 1;
+
+          /* Pickup radius ring locked onto Contractor #042 on the Drive HUD */
+          if (isContractor) {
+            ctx.strokeStyle = aaOnline ? 'rgba(52, 211, 153, 0.30)' : 'rgba(148, 163, 184, 0.18)';
+            ctx.fillStyle = aaOnline ? 'rgba(52, 211, 153, 0.07)' : 'rgba(148, 163, 184, 0.04)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(cx, cy, 48, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+
+          /* Synced street route rendered identically on BOTH screens */
+          if ((aaState === 'CLAIMED' || aaState === 'ARRIVED') && aaRoutePts.length >= 2) {
+            ctx.strokeStyle = isContractor ? '#fbbf24' : '#34d399';
+            ctx.lineWidth = 3;
+            if (isContractor) ctx.setLineDash([7, 5]);
+            ctx.beginPath();
+            ctx.moveTo(aaRoutePts[0].x * w, aaRoutePts[0].y * h);
+            for (let i = 1; i < aaRoutePts.length; i++) {
+              ctx.lineTo(aaRoutePts[i].x * w, aaRoutePts[i].y * h);
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          /* Customer pickup beacon (visible on Customer map always, and on Contractor map when job is active) */
+          if (!isContractor || aaState !== 'IDLE') {
+            ctx.strokeStyle = 'rgba(251, 191, 36,' + (0.85 - pulse * 0.75).toFixed(2) + ')';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(px, py, 7 + pulse * 22, 0, Math.PI * 2); ctx.stroke();
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#070a12'; ctx.lineWidth = 1.8; ctx.stroke();
+
+            ctx.font = '700 9px JetBrains Mono, monospace';
+            ctx.fillStyle = '#fde68a';
+            ctx.textAlign = 'left';
+            ctx.fillText('PICKUP', px + 9, py + 3);
+          }
+
+          /* Contractor #042 live GPS marker — identical coordinates & heading on BOTH maps */
+          const activeColor = aaOnline || aaState === 'CLAIMED' || aaState === 'ARRIVED'
+            ? (isContractor ? '#38bdf8' : '#34d399')
+            : '#64748b';
+          drawNavArrow(ctx, cx, cy, aaProPos.angle, activeColor, '#070a12');
+
+          ctx.font = '700 9px JetBrains Mono, monospace';
+          ctx.fillStyle = activeColor;
+          ctx.textAlign = 'left';
+          ctx.fillText(isContractor ? 'YOU (#042)' : 'PRO #042', cx + 10, cy + 3);
+        });
+      }
       /* Single rAF loop that only renders the currently active slide while visible */
       let arenaVisible = true;
       if ('IntersectionObserver' in window) {
