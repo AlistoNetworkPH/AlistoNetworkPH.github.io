@@ -755,6 +755,7 @@
       height: 152px;
     }
     .map-viewport.tall { height: 176px; }
+    .map-viewport.compact { height: 112px; }
     .map-viewport canvas { width: 100%; height: 100%; display: block; }
     .map-overlay-btn {
       position: absolute; top: 6px; right: 6px; z-index: 4;
@@ -1326,8 +1327,11 @@
                       <span class="sim-status" id="ps-t1-st">ARMED</span>
                     </div>
                     <div class="dev-body">
-                      <div class="dev-meta" id="ps-t1-gps">BIOMETRIC: VERIFIED<br />GPS: 15.1450 N, 120.5887 E (&plusmn;6m)</div>
-                      <p style="font-size:0.73rem;color:var(--muted);">Trigger a sandboxed alert to open live WebRTC &amp; GPS across the guardhouse and station screens.</p>
+                      <div class="map-viewport compact">
+                        <canvas id="ps-t1-map" width="320" height="145" aria-label="Simulated Tier 1 live GPS and responder tracker"></canvas>
+                        <span class="av-chip live-gps" id="ps-t1-gps" style="position:absolute;top:6px;left:6px;z-index:4;">GPS LOCK &bull; 15.1452 N, 120.5879 E</span>
+                        <span class="map-eta-pill" id="ps-t1-eta">BIOMETRIC READY</span>
+                      </div>
                       <button class="sim-action-btn btn-red" id="ps-trigger-sos">Slide / Trigger Standard SOS</button>
                       <button class="sim-action-btn btn-amber" id="ps-trigger-silent">Trigger Silent Duress (Blackout)</button>
                       <button class="sim-action-btn btn-slate" id="ps-reset" style="margin-top:auto;">Reset Demo</button>
@@ -1383,6 +1387,7 @@
                     <div class="dev-body">
                       <div class="map-viewport">
                         <canvas id="ps-t3-map" width="340" height="190" aria-label="Simulated Station Command GPS map"></canvas>
+                        <span class="av-chip live-gps" id="ps-t3-gps" style="position:absolute;top:6px;left:6px;z-index:4;">UNITS ON STANDBY</span>
                         <button type="button" class="map-overlay-btn" id="ps-t3-map-toggle">Street</button>
                         <span class="map-eta-pill" id="ps-t3-coords">AOR CLEAR</span>
                       </div>
@@ -1956,15 +1961,49 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       updatePhtClock();
       setInterval(updatePhtClock, 15000);
 
-      /* ---- PROJECT SENTINEL SCREEN CONTROLLER ---- */
+      /* ---- PROJECT SENTINEL SCREEN CONTROLLER (SYNCED RESPONDER NAV) ---- */
       let psTimer = null;
       let psSec = 30;
       let psActive = false;
       let psEscalated = false;
       let psSilent = false;
-      let psCam = 'rear'; /* 'rear' | 'front' */
+      let psCam = 'rear';
       let psSatMap = false;
-      let psRespProg = 0;
+      let psLastNow = 0;
+
+      /* Exact road-network coordinates shared between Tier 1 and Tier 3 maps */
+      const psIncident = { x: 0.560, y: 0.395 };
+      const psUnits = [
+        {
+          id: 'PNP-01',
+          color: '#00f2fe',
+          strobe: '#38bdf8',
+          speed: 0.000145,
+          prog: 0,
+          arrived: false,
+          route: [
+            { x: 0.188, y: 0.749 }, /* Station HQ (West Lane x Lower St) */
+            { x: 0.399, y: 0.736 }, /* Lower St x Main Ave */
+            { x: 0.373, y: 0.410 }, /* Main Ave x Upper Ave */
+            { x: 0.560, y: 0.395 }  /* Incident Pin on Upper Ave */
+          ],
+          pos: { x: 0.188, y: 0.749, angle: -0.06 }
+        },
+        {
+          id: 'EMS-02',
+          color: '#fbbf24',
+          strobe: '#ef4444',
+          speed: 0.000112,
+          prog: 0,
+          arrived: false,
+          route: [
+            { x: 0.648, y: 0.860 }, /* East Response Post */
+            { x: 0.677, y: 0.386 }, /* East Ave x Upper Ave */
+            { x: 0.560, y: 0.395 }  /* Incident Pin on Upper Ave */
+          ],
+          pos: { x: 0.648, y: 0.860, angle: -1.52 }
+        }
+      ];
 
       const psT1Box = document.getElementById('ps-t1-box');
       const psT2Box = document.getElementById('ps-t2-box');
@@ -1973,6 +2012,7 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       const psT2St = document.getElementById('ps-t2-st');
       const psT3St = document.getElementById('ps-t3-st');
       const psT1Gps = document.getElementById('ps-t1-gps');
+      const psT1Eta = document.getElementById('ps-t1-eta');
       const psBlackout = document.getElementById('ps-blackout-overlay');
       const psT2CamLbl = document.getElementById('ps-t2-cam-label');
       const psT2AvTag = document.getElementById('ps-t2-av-tag');
@@ -1983,13 +2023,74 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       const psT2Log = document.getElementById('ps-t2-log');
       const psT3CamBtn = document.getElementById('ps-t3-cam-btn');
       const psT3MapToggle = document.getElementById('ps-t3-map-toggle');
+      const psT3Gps = document.getElementById('ps-t3-gps');
       const psT3Coords = document.getElementById('ps-t3-coords');
       const psT3AvTag = document.getElementById('ps-t3-av-tag');
       const psT3Log = document.getElementById('ps-t3-log');
 
+      const cT1Map = document.getElementById('ps-t1-map');
       const cT2Av = document.getElementById('ps-t2-webrtc');
       const cT3Av = document.getElementById('ps-t3-webrtc');
       const cT3Map = document.getElementById('ps-t3-map');
+
+      function psLatLng(pt) {
+        const lat = 15.1490 - pt.y * 0.0095;
+        const lng = 120.5820 + pt.x * 0.0105;
+        return lat.toFixed(4) + ' N, ' + lng.toFixed(4) + ' E';
+      }
+
+      function psDistKm(a, b) {
+        return Math.hypot((b.x - a.x) * 2.2, (b.y - a.y) * 1.4);
+      }
+
+      function syncSentinelNavReadouts() {
+        const incCoords = psLatLng(psIncident);
+        if (!psActive) {
+          if (psT1Gps) psT1Gps.textContent = 'GPS LOCK • ' + incCoords;
+          if (psT1Eta) psT1Eta.textContent = 'BIOMETRIC READY';
+          if (psT3Gps) psT3Gps.textContent = 'UNITS ON STANDBY';
+          if (psT3Coords) psT3Coords.textContent = 'AOR CLEAR';
+          return;
+        }
+        if (!psEscalated) {
+          if (psT1Gps) psT1Gps.textContent = 'SOS GPS • ' + incCoords;
+          if (psT1Eta) psT1Eta.textContent = 'GUARDHOUSE TRIAGE (' + psSec + 's)';
+          if (psT3Gps) psT3Gps.textContent = 'ISOLATED AT TIER 2';
+          if (psT3Coords) psT3Coords.textContent = 'AOR CLEAR';
+          return;
+        }
+
+        const lead = psUnits[0];
+        const med = psUnits[1];
+        const dLead = psDistKm(lead.pos, psIncident);
+        const leadCoords = psLatLng(lead.pos);
+
+        if (lead.arrived && med.arrived) {
+          if (psT1Gps) psT1Gps.textContent = 'GPS SYNC • ' + incCoords;
+          if (psT1Eta) psT1Eta.textContent = 'PNP-01 & EMS-02 ON SCENE';
+          if (psT3Gps) psT3Gps.textContent = 'GPS SYNC • ' + incCoords;
+          if (psT3Coords) psT3Coords.textContent = 'ALL UNITS ON SCENE (0.0 km)';
+          psT3St.textContent = 'ON SCENE'; psT3St.className = 'sim-status ok';
+          psT2Log.textContent = 'PNP-01 & EMS-02 arrived on scene. Live audit trail locked.';
+          psT3Log.textContent = 'PNP-01 & EMS-02 ON SCENE at ' + incCoords + ' (PHP 0.00 public cost).';
+        } else if (lead.arrived) {
+          const dMed = psDistKm(med.pos, psIncident);
+          const mins = Math.max(1, Math.ceil(dMed * 3.2));
+          if (psT1Gps) psT1Gps.textContent = 'EMS-02 GPS • ' + psLatLng(med.pos);
+          if (psT1Eta) psT1Eta.textContent = 'PNP-01 ON SCENE • EMS ' + dMed.toFixed(1) + ' km';
+          if (psT3Gps) psT3Gps.textContent = 'EMS-02 GPS • ' + psLatLng(med.pos);
+          if (psT3Coords) psT3Coords.textContent = 'PNP-01 ON SCENE • EMS ' + mins + 'm';
+          psT2Log.textContent = 'PNP-01 arrived! EMS-02 closing in (' + dMed.toFixed(1) + ' km away).';
+        } else {
+          const mins = Math.max(1, Math.ceil(dLead * 3.0));
+          const etaLine = 'PNP-01 • ' + dLead.toFixed(1) + ' km (' + mins + ' min)';
+          if (psT1Gps) psT1Gps.textContent = 'PNP-01 GPS • ' + leadCoords;
+          if (psT1Eta) psT1Eta.textContent = etaLine;
+          if (psT3Gps) psT3Gps.textContent = 'PNP-01 GPS • ' + leadCoords;
+          if (psT3Coords) psT3Coords.textContent = etaLine + ' • EMS EN ROUTE';
+          psT2Log.textContent = 'Units en route -> ' + etaLine + ' | EMS-02 converging.';
+        }
+      }
 
       function updateCamUI() {
         const lbl = psCam === 'rear' ? 'CAM: REAR' : 'CAM: FRONT';
@@ -2002,7 +2103,17 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         if (!psActive) return;
         psCam = psCam === 'rear' ? 'front' : 'rear';
         updateCamUI();
-        psT2Log.textContent = 'Remote track swapped seamlessly -> ' + psCam.toUpperCase() + ' camera (zero audio drop).';
+        psT2Log.textContent = 'Remote track swapped -> ' + psCam.toUpperCase() + ' camera (zero audio drop).';
+      }
+
+      function resetSentinelUnits() {
+        psUnits.forEach((u, idx) => {
+          u.prog = 0;
+          u.arrived = false;
+          u.pos.x = u.route[0].x;
+          u.pos.y = u.route[0].y;
+          u.pos.angle = idx === 0 ? -0.06 : -1.52;
+        });
       }
 
       function resetSentinel() {
@@ -2012,7 +2123,8 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         psEscalated = false;
         psSilent = false;
         psCam = 'rear';
-        psRespProg = 0;
+        psLastNow = 0;
+        resetSentinelUnits();
         [psT1Box, psT2Box, psT3Box].forEach(el => el.classList.remove('alert-red', 'alert-cyan', 'alert-emerald'));
         psBlackout.classList.remove('active');
         psT1St.textContent = 'ARMED'; psT1St.className = 'sim-status';
@@ -2021,7 +2133,6 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         psT2AvTag.textContent = 'STANDBY';
         psT2AudioTag.textContent = 'PCM IDLE';
         psT3AvTag.textContent = 'NO ESCALATION';
-        psT3Coords.textContent = 'AOR CLEAR';
         psT2Log.textContent = 'Standby clock active. 30s auto-escalation armed.';
         psT3Log.textContent = 'Strict isolation: stays clean until Tier 2 dispatches or 30s timer expires.';
         psT2CamBtn.disabled = true;
@@ -2029,23 +2140,25 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         psDispatchBtn.disabled = true;
         psT3CamBtn.disabled = true;
         updateCamUI();
+        syncSentinelNavReadouts();
       }
 
       function escalateToTier3(reason) {
         clearInterval(psTimer);
         psEscalated = true;
-        psRespProg = 0.02;
+        psLastNow = 0;
+        resetSentinelUnits();
         psDispatchBtn.disabled = true;
         psT2HoldBtn.disabled = true;
         psT3CamBtn.disabled = false;
         psT2Box.classList.remove('alert-red');
         psT2Box.classList.add('alert-cyan');
-        psT2St.textContent = 'ESCALATED'; psT2St.className = 'sim-status ok';
+        psT2St.textContent = 'DISPATCHED'; psT2St.className = 'sim-status ok';
         psT3Box.classList.add('alert-red');
-        psT3St.textContent = 'DISPATCH ACTIVE'; psT3St.className = 'sim-status live';
+        psT3St.textContent = 'UNITS EN ROUTE'; psT3St.className = 'sim-status live';
         psT3AvTag.textContent = 'LIVE WEBRTC SYNC';
-        psT3Coords.textContent = '15.1450 N, 120.5887 E (±6m)';
-        psT3Log.textContent = reason + ' -> Incident pin + live WebRTC synced. Nearest PNP/EMS en route (PHP 0.00 cost).';
+        psT3Log.textContent = reason + ' -> PNP-01 & EMS-02 dispatched on synced GPS routes (PHP 0.00 cost).';
+        syncSentinelNavReadouts();
       }
 
       function triggerSentinel(isSilent) {
@@ -2066,6 +2179,7 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         psDispatchBtn.disabled = false;
         psT2Log.textContent = (isSilent ? 'COVERT DURESS' : 'SOS ALERT') + ' -> Live WebRTC + GPS streaming. Switch cam or hold +60s.';
         psT3Log.textContent = 'Isolated: Tier 3 remains clean until Tier 2 verifies or 30s timer runs out.';
+        syncSentinelNavReadouts();
 
         psTimer = setInterval(() => {
           psSec -= 1;
@@ -2073,6 +2187,7 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
             escalateToTier3('30s Auto-Escalation Triggered');
           } else {
             psT2St.textContent = 'TRIAGE ' + psSec + 's';
+            syncSentinelNavReadouts();
           }
         }, 1000);
       }
@@ -2088,13 +2203,14 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         psSec += 60;
         psT2St.textContent = 'HOLD ' + psSec + 's';
         psT2Log.textContent = 'Tactical Hold +60s granted while guard verifies live A/V feed.';
+        syncSentinelNavReadouts();
       });
       psDispatchBtn.addEventListener('click', () => escalateToTier3('Guard Verified & Dispatched'));
       psT3MapToggle.addEventListener('click', () => {
         psSatMap = !psSatMap;
         psT3MapToggle.textContent = psSatMap ? 'Satellite' : 'Street';
       });
-
+      syncSentinelNavReadouts();
       /* ---- ALISTO APP SCREEN CONTROLLER (SHARED LIVE GPS ENGINE) ---- */
       let aaSvc = { name: 'Aircon Cleaning', fare: 850 };
       let aaSched = 'NOW';
@@ -2409,57 +2525,127 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         ctx.stroke();
       }
 
-      function drawSentinelMap(now) {
-        if (!cT3Map) return;
-        const ctx = cT3Map.getContext('2d');
-        const w = cT3Map.width, h = cT3Map.height;
-        drawMapBase(ctx, w, h, psSatMap);
-
-        const ix = w * 0.56, iy = h * 0.46;
+      function advanceSentinelResponders(now) {
         if (!psEscalated) {
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
-          ctx.beginPath(); ctx.arc(w * 0.26, h * 0.70, 4.5, 0, Math.PI * 2); ctx.fill();
-          ctx.font = '600 9px JetBrains Mono, monospace';
-          ctx.fillStyle = '#94a3b8';
-          ctx.fillText('STATION HQ', w * 0.26 + 8, h * 0.70 + 3);
+          psLastNow = now;
           return;
         }
+        const dt = psLastNow ? Math.min(60, now - psLastNow) : 16;
+        psLastNow = now;
 
-        /* Pulsing incident accuracy ring + pin */
-        const pulse = (now * 0.0014) % 1;
-        ctx.strokeStyle = 'rgba(239, 68, 68,' + (0.85 - pulse * 0.75).toFixed(2) + ')';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(ix, iy, 8 + pulse * 26, 0, Math.PI * 2); ctx.stroke();
+        psUnits.forEach((u) => {
+          if (u.arrived) return;
+          const segLens = [];
+          let totalLen = 0;
+          for (let i = 0; i < u.route.length - 1; i++) {
+            const l = Math.hypot(u.route[i + 1].x - u.route[i].x, u.route[i + 1].y - u.route[i].y);
+            segLens.push(l);
+            totalLen += l;
+          }
+          u.prog = Math.min(1, u.prog + dt * u.speed);
+          let targetDist = u.prog * totalLen;
+          for (let i = 0; i < segLens.length; i++) {
+            if (targetDist <= segLens[i] || i === segLens.length - 1) {
+              const t = segLens[i] > 0 ? Math.min(1, targetDist / segLens[i]) : 1;
+              const a = u.route[i], b = u.route[i + 1];
+              u.pos.x = a.x + (b.x - a.x) * t;
+              u.pos.y = a.y + (b.y - a.y) * t;
+              u.pos.angle = Math.atan2(b.y - a.y, b.x - a.x);
+              break;
+            }
+            targetDist -= segLens[i];
+          }
+          if (u.prog >= 1) u.arrived = true;
+        });
 
-        /* Route line from Station HQ to incident */
-        const sx = w * 0.22, sy = h * 0.78;
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2.5;
-        ctx.setLineDash([6, 5]);
-        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(w * 0.39, h * 0.50); ctx.lineTo(ix, iy); ctx.stroke();
-        ctx.setLineDash([]);
-
-        /* Moving PNP/EMS responder marker */
-        psRespProg = Math.min(0.92, psRespProg + 0.0016);
-        const rx = psRespProg < 0.5
-          ? sx + (w * 0.39 - sx) * (psRespProg * 2)
-          : w * 0.39 + (ix - w * 0.39) * ((psRespProg - 0.5) * 2);
-        const ry = psRespProg < 0.5
-          ? sy + (h * 0.50 - sy) * (psRespProg * 2)
-          : h * 0.50 + (iy - h * 0.50) * ((psRespProg - 0.5) * 2);
-
-        ctx.fillStyle = '#00f2fe';
-        ctx.beginPath(); ctx.arc(rx, ry, 5.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = '700 9px JetBrains Mono, monospace';
-        ctx.fillText('UNIT-01', rx + 8, ry + 3);
-
-        /* Red incident pin */
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath(); ctx.arc(ix, iy, 6.5, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+        if (Math.floor(now / 250) !== Math.floor((now - dt) / 250)) {
+          syncSentinelNavReadouts();
+        }
       }
 
+      function drawSentinelMaps(now) {
+        advanceSentinelResponders(now);
+
+        const screens = [
+          { canvas: cT1Map, isCommand: false, sat: false },
+          { canvas: cT3Map, isCommand: true,  sat: psSatMap }
+        ];
+
+        screens.forEach(({ canvas, isCommand, sat }) => {
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          const w = canvas.width, h = canvas.height;
+          drawMapBase(ctx, w, h, sat);
+
+          const ix = psIncident.x * w, iy = psIncident.y * h;
+          const pulse = (now * 0.0014) % 1;
+
+          /* Standby station markers on Command Console before escalation */
+          if (isCommand && !psEscalated) {
+            psUnits.forEach((u) => {
+              const ux = u.route[0].x * w, uy = u.route[0].y * h;
+              ctx.fillStyle = u.color;
+              ctx.beginPath(); ctx.arc(ux, uy, 4, 0, Math.PI * 2); ctx.fill();
+              ctx.font = '700 8px JetBrains Mono, monospace';
+              ctx.fillStyle = '#94a3b8';
+              ctx.textAlign = 'left';
+              ctx.fillText(u.id, ux + 7, uy + 3);
+            });
+            return;
+          }
+
+          /* Road-snapped responding unit routes (identical on BOTH Tier 1 and Tier 3) */
+          if (psEscalated) {
+            psUnits.forEach((u, idx) => {
+              ctx.strokeStyle = u.color;
+              ctx.lineWidth = idx === 0 ? 2.8 : 2.2;
+              ctx.setLineDash(idx === 0 ? [6, 4] : [4, 4]);
+              ctx.beginPath();
+              ctx.moveTo(u.route[0].x * w, u.route[0].y * h);
+              for (let i = 1; i < u.route.length; i++) {
+                ctx.lineTo(u.route[i].x * w, u.route[i].y * h);
+              }
+              ctx.stroke();
+              ctx.setLineDash([]);
+            });
+          }
+
+          /* Incident / Citizen GPS Pin */
+          const pinColor = psActive ? '#ef4444' : '#38bdf8';
+          ctx.strokeStyle = psActive
+            ? 'rgba(239, 68, 68,' + (0.85 - pulse * 0.75).toFixed(2) + ')'
+            : 'rgba(56, 189, 248,' + (0.65 - pulse * 0.55).toFixed(2) + ')';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(ix, iy, 7 + pulse * 22, 0, Math.PI * 2); ctx.stroke();
+
+          ctx.fillStyle = pinColor;
+          ctx.beginPath(); ctx.arc(ix, iy, 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; ctx.stroke();
+
+          ctx.font = '700 8px JetBrains Mono, monospace';
+          ctx.fillStyle = psActive ? '#fca5a5' : '#bae6fd';
+          ctx.textAlign = 'left';
+          ctx.fillText(isCommand ? 'SOS PIN' : 'YOU', ix + 8, iy + 3);
+
+          /* Live moving navigation chevrons for PNP-01 & EMS-02 (identical on BOTH screens) */
+          if (psEscalated) {
+            const flash = Math.floor(now / 180) % 2 === 0;
+            psUnits.forEach((u) => {
+              const ux = u.pos.x * w, uy = u.pos.y * h;
+              /* Subtle emergency light bar strobe halo while en route */
+              if (!u.arrived) {
+                ctx.fillStyle = flash ? 'rgba(56, 189, 248, 0.28)' : 'rgba(239, 68, 68, 0.28)';
+                ctx.beginPath(); ctx.arc(ux, uy, 11, 0, Math.PI * 2); ctx.fill();
+              }
+              drawNavArrow(ctx, ux, uy, u.pos.angle, u.color, '#070a12');
+              ctx.font = '700 8px JetBrains Mono, monospace';
+              ctx.fillStyle = u.color;
+              ctx.textAlign = 'left';
+              ctx.fillText(u.id, ux + 9, uy + 3);
+            });
+          }
+        });
+      }
       function advanceSharedAlistoGps(now) {
         const dt = aaLastNow ? Math.min(60, now - aaLastNow) : 16;
         aaLastNow = now;
@@ -2609,11 +2795,7 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
           if (activeSlide === 1) {
             drawWebRTC(cT2Av, psActive, psCam, now, false);
             drawWebRTC(cT3Av, psEscalated, psCam, now, true);
-            drawSentinelMap(now);
-            if (psActive && psT1Gps && Math.floor(now / 1200) !== Math.floor((now - 16) / 1200)) {
-              const jitter = (Math.sin(now * 0.002) * 0.0002).toFixed(4);
-              psT1Gps.innerHTML = 'BIOMETRIC: VERIFIED<br />GPS: ' + (15.1450 + Number(jitter)).toFixed(4) + ' N, 120.5887 E (&plusmn;5m)';
-            }
+            drawSentinelMaps(now);
           } else if (activeSlide === 2) {
             drawAlistoMaps(now);
           }
