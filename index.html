@@ -219,7 +219,7 @@
     .aa-animate .aa-ring-2 { animation: aaRipple 3s infinite ease-out 1.5s; }
     .aa-animate .aa-logotype { animation: aaBounceIn 0.9s ease-out 1.2s forwards; }
 
-    /* ---- 3-FRAME PEEK ARENA STAGE (TPSO2024 INSPIRED) ---- */
+    /* ---- 3-FRAME PEEK ARENA STAGE ---- */
     .stage-section { padding: 14px 0 68px; position: relative; }
     .stage-controls {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
@@ -238,14 +238,8 @@
     }
     .pill-dot { width: 8px; height: 8px; border-radius: 50%; }
 
-    .arena-viewport {
-      position: relative; width: 100%; overflow: hidden;
-      padding: 8px 0 18px;
-    }
-    .arena-track {
-      position: relative; max-width: 1520px; margin: 0 auto;
-      min-height: 605px;
-    }
+    .arena-viewport { position: relative; width: 100%; overflow: hidden; padding: 8px 0 18px; }
+    .arena-track { position: relative; max-width: 1520px; margin: 0 auto; min-height: 605px; }
     .browser-frame {
       position: absolute; top: 0; left: 50%;
       width: min(1020px, 92vw);
@@ -257,21 +251,10 @@
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, border-color 0.3s ease;
       will-change: transform, opacity;
     }
-    .browser-frame.is-active {
-      transform: translateX(-50%) scale(1);
-      opacity: 1; z-index: 20; filter: none;
-    }
-    .browser-frame.is-prev {
-      transform: translateX(-146%) scale(0.9);
-      opacity: 0.42; z-index: 10; filter: saturate(0.65); cursor: pointer;
-    }
-    .browser-frame.is-next {
-      transform: translateX(46%) scale(0.9);
-      opacity: 0.42; z-index: 10; filter: saturate(0.65); cursor: pointer;
-    }
-    .browser-frame.is-prev:hover, .browser-frame.is-next:hover {
-      opacity: 0.7; border-color: var(--sky);
-    }
+    .browser-frame.is-active { transform: translateX(-50%) scale(1); opacity: 1; z-index: 20; filter: none; }
+    .browser-frame.is-prev { transform: translateX(-146%) scale(0.9); opacity: 0.42; z-index: 10; filter: saturate(0.65); cursor: pointer; }
+    .browser-frame.is-next { transform: translateX(46%) scale(0.9); opacity: 0.42; z-index: 10; filter: saturate(0.65); cursor: pointer; }
+    .browser-frame.is-prev:hover, .browser-frame.is-next:hover { opacity: 0.7; border-color: var(--sky); }
     .browser-frame.is-prev .frame-body, .browser-frame.is-next .frame-body { pointer-events: none; }
 
     /* Browser Top Chrome */
@@ -301,10 +284,7 @@
 
     /* ---- ARENA INTERNAL LAYOUT ---- */
     .frame-body { padding: 18px; }
-    .arena-dash {
-      display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 16px;
-      min-height: 508px;
-    }
+    .arena-dash { display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 16px; min-height: 508px; }
     .dash-sidebar {
       background: rgba(15, 23, 42, 0.76); border: 1px solid var(--border);
       border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
@@ -322,10 +302,7 @@
       border: 1px solid transparent; transition: all 0.16s ease;
     }
     .side-btn:hover { background: rgba(30, 41, 59, 0.6); color: #fff; }
-    .side-btn.active {
-      color: #fff; background: rgba(2, 132, 199, 0.22);
-      border-color: rgba(56, 189, 248, 0.45);
-    }
+    .side-btn.active { color: #fff; background: rgba(2, 132, 199, 0.22); border-color: rgba(56, 189, 248, 0.45); }
     .side-foot {
       margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
       font-size: 0.74rem; color: var(--muted);
@@ -345,10 +322,7 @@
       font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
       letter-spacing: 0.1em; color: var(--sky); text-transform: uppercase; margin-bottom: 4px;
     }
-    .dash-banner h3 {
-      font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800; color: #fff;
-      margin-bottom: 5px;
-    }
+    .dash-banner h3 { font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 5px; }
     .dash-banner p { font-size: 0.84rem; color: #cbd5e1; max-width: 490px; }
 
     .dual-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -366,17 +340,12 @@
       background: rgba(30, 41, 59, 0.9); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    .kpi-strip {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-    }
-    .kpi-tile {
-      padding: 11px 12px; border-radius: 10px;
-      background: rgba(15, 23, 42, 0.86); border: 1px solid var(--border);
-    }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .kpi-tile { padding: 11px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.86); border: 1px solid var(--border); }
     .kpi-num { font-family: 'Orbitron', sans-serif; font-size: 1.02rem; font-weight: 800; color: #fff; }
     .kpi-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
 
-    /* ---- HYBRID PLATFORM WINDOWS (SENTINEL & ALISTO APP) ---- */
+    /* ---- PLATFORM SANDBOX WINDOWS ---- */
     .platform-header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
@@ -390,19 +359,8 @@
     .platform-logo-box svg { width: 100%; height: 100%; overflow: visible; }
     .platform-id h3 { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; color: #fff; }
     .platform-id p { font-size: 0.8rem; color: var(--muted); }
-
     .platform-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .mode-switch {
-      display: inline-flex; padding: 3px; border-radius: 9px;
-      background: #070a12; border: 1px solid var(--border);
-    }
-    .mode-btn {
-      padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; color: var(--muted);
-      transition: all 0.16s ease;
-    }
-    .mode-btn.active { background: #1e293b; color: #fff; }
 
-    /* Interactive Simulators */
     .sim-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
     .sim-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
     .sim-box {
@@ -465,26 +423,6 @@
     }
     .svc-pill.active { color: var(--amber); border-color: var(--amber); background: rgba(251, 191, 36, 0.1); }
 
-    /* Footage Mode Pane */
-    .video-pane { display: none; margin-bottom: 14px; }
-    .video-pane.active { display: block; }
-    .sim-pane.hidden { display: none; }
-    .video-stage {
-      position: relative; border-radius: 12px; overflow: hidden; min-height: 272px;
-      background: #070a12; border: 1px solid var(--border);
-      display: grid; place-items: center;
-    }
-    .video-stage video { width: 100%; max-height: 310px; object-fit: contain; display: block; }
-    .video-fallback {
-      display: none; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 28px 20px; gap: 10px; max-width: 480px;
-    }
-    .video-fallback.show { display: flex; }
-    .video-fallback code {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--cyan);
-      background: rgba(15, 23, 42, 0.9); padding: 4px 9px; border-radius: 6px;
-    }
-
     /* ---- SECTIONS BELOW STAGE ---- */
     section.band { padding: 58px 0; border-top: 1px solid rgba(148, 163, 184, 0.1); }
     .sec-head { max-width: 700px; margin-bottom: 28px; }
@@ -492,18 +430,12 @@
       font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700;
       letter-spacing: 0.12em; color: var(--sky); text-transform: uppercase; margin-bottom: 8px;
     }
-    .sec-head h2 {
-      font-family: 'Orbitron', sans-serif; font-size: clamp(1.35rem, 2.5vw, 2rem);
-      font-weight: 800; color: #fff; margin-bottom: 8px;
-    }
+    .sec-head h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.35rem, 2.5vw, 2rem); font-weight: 800; color: #fff; margin-bottom: 8px; }
     .sec-head p { color: var(--muted); font-size: 0.95rem; }
 
     /* Foundry Advantage Split */
     .vs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .vs-card {
-      padding: 24px; border-radius: var(--radius);
-      background: var(--bg-card); border: 1px solid var(--border);
-    }
+    .vs-card { padding: 24px; border-radius: var(--radius); background: var(--bg-card); border: 1px solid var(--border); }
     .vs-card.alisto {
       border-color: rgba(56, 189, 248, 0.42);
       background: radial-gradient(circle at top right, rgba(2, 132, 199, 0.16), transparent 55%), var(--bg-card);
@@ -529,10 +461,7 @@
       background: radial-gradient(circle at top left, rgba(0, 242, 254, 0.14), transparent 65%), var(--bg-card);
       box-shadow: 0 0 28px rgba(0, 242, 254, 0.14);
     }
-    .mission-tag {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
-      color: var(--amber); letter-spacing: 0.08em;
-    }
+    .mission-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--amber); letter-spacing: 0.08em; }
     .mission-card h3 { font-size: 0.98rem; font-weight: 700; color: #fff; }
     .mission-card p { font-size: 0.82rem; color: var(--muted); }
 
@@ -561,14 +490,8 @@
     }
     .copy-btn:hover { background: rgba(56, 189, 248, 0.28); }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border); padding: 30px 0 42px;
-      color: var(--muted); font-size: 0.82rem;
-    }
-    .footer-inner {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-    }
+    footer { border-top: 1px solid var(--border); padding: 30px 0 42px; color: var(--muted); font-size: 0.82rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .footer-links a:hover { color: var(--sky); }
 
@@ -582,7 +505,6 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* ---- RESPONSIVE ---- */
     @media (max-width: 1080px) {
       .hero-grid { grid-template-columns: 1fr; }
       .hud-cluster { display: none; }
@@ -591,9 +513,7 @@
     }
     @media (max-width: 820px) {
       .nav-links { display: none; }
-      .arena-dash, .sim-grid-3, .sim-grid-2, .dual-cards, .vs-grid, .mission-grid {
-        grid-template-columns: 1fr;
-      }
+      .arena-dash, .sim-grid-3, .sim-grid-2, .dual-cards, .vs-grid, .mission-grid { grid-template-columns: 1fr; }
       .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .arena-track { min-height: 0; }
       .browser-frame { position: relative; left: auto; width: 100%; transform: none !important; display: none; }
@@ -637,7 +557,6 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
-        <!-- Left HUD Cluster -->
         <aside class="hud-cluster" aria-label="Venture Status">
           <div class="hud-row">
             <div class="hud-label"><span>R&amp;D FUNDING</span><span class="hud-val emerald">100% SELF</span></div>
@@ -653,7 +572,6 @@
           </div>
         </aside>
 
-        <!-- Center Brand Emblem & Pitch -->
         <div>
           <div class="hero-badge">
             <span class="hero-dot"></span>
@@ -708,7 +626,6 @@
           </div>
         </div>
 
-        <!-- Right HUD Cluster -->
         <aside class="hud-cluster right" aria-label="Engineering Stack">
           <div class="hud-row">
             <div class="hud-label"><span class="hud-val">PRE-INCORP</span><span>ENTITY</span></div>
@@ -816,7 +733,7 @@
             </div>
           </article>
 
-          <!-- WINDOW 1: PROJECT SENTINEL (HYBRID SIM + FOOTAGE) -->
+          <!-- WINDOW 1: PROJECT SENTINEL (PLAYABLE SANDBOX) -->
           <article class="browser-frame is-next" data-frame="1">
             <div class="browser-chrome">
               <div class="chrome-dots"><span></span><span></span><span></span></div>
@@ -857,54 +774,33 @@
                   </div>
                 </div>
                 <div class="platform-controls">
-                  <div class="mode-switch" role="group" aria-label="Sentinel View Mode">
-                    <button class="mode-btn active" data-platform="sentinel" data-mode="sim">Interactive Sim</button>
-                    <button class="mode-btn" data-platform="sentinel" data-mode="video">Real Footage</button>
-                  </div>
+                  <span class="chrome-badge badge-cyan">INTERACTIVE EMULATION</span>
                   <a href="https://devprojectsentinel.github.io/Project-Sentinel/" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Live Portal &nearr;</a>
                 </div>
               </div>
 
-              <!-- SENTINEL INTERACTIVE SIM -->
-              <div class="sim-pane" id="sentinel-sim">
-                <div class="sim-grid-3">
-                  <div class="sim-box" id="ps-t1-box">
-                    <div class="sim-head"><span>TIER 1 &bull; CITIZEN BYOD</span><span class="sim-status" id="ps-t1-st">STANDBY</span></div>
-                    <p style="font-size:0.78rem;color:var(--muted);">Trigger a sandboxed alert to watch the 3-tier pipeline fire—zero real alarms sent.</p>
-                    <button class="sim-action-btn btn-red" id="ps-trigger-sos">Trigger Standard SOS</button>
-                    <button class="sim-action-btn btn-amber" id="ps-trigger-silent">Trigger Silent Duress</button>
-                    <button class="sim-action-btn btn-slate" id="ps-reset">Reset Simulation</button>
-                  </div>
-
-                  <div class="sim-box" id="ps-t2-box">
-                    <div class="sim-head"><span>TIER 2 &bull; GUARDHOUSE KIOSK</span><span class="sim-status" id="ps-t2-st">MONITORING</span></div>
-                    <div class="sim-log" id="ps-t2-log">Waiting for Tier 1 alert. 30s auto-escalation guard armed.</div>
-                    <button class="sim-action-btn btn-emerald" id="ps-dispatch-btn" disabled>Verify &amp; Dispatch to Station</button>
-                    <div style="font-size:0.72rem;color:var(--muted);margin-top:auto;">Includes hot-seat shift handover, remote cam toggle, and local audit capture.</div>
-                  </div>
-
-                  <div class="sim-box" id="ps-t3-box">
-                    <div class="sim-head"><span>TIER 3 &bull; STATION COMMAND</span><span class="sim-status" id="ps-t3-st">CLEAR</span></div>
-                    <div class="radar-map">
-                      <div class="radar-pin" id="ps-pin"></div>
-                    </div>
-                    <div class="sim-log" id="ps-t3-log">Strict escalation isolation active. Unverified alerts stay at Tier 2.</div>
-                  </div>
+              <div class="sim-grid-3">
+                <div class="sim-box" id="ps-t1-box">
+                  <div class="sim-head"><span>TIER 1 &bull; CITIZEN BYOD</span><span class="sim-status" id="ps-t1-st">STANDBY</span></div>
+                  <p style="font-size:0.78rem;color:var(--muted);">Trigger a sandboxed alert to watch the 3-tier pipeline fire—zero real alarms sent.</p>
+                  <button class="sim-action-btn btn-red" id="ps-trigger-sos">Trigger Standard SOS</button>
+                  <button class="sim-action-btn btn-amber" id="ps-trigger-silent">Trigger Silent Duress</button>
+                  <button class="sim-action-btn btn-slate" id="ps-reset">Reset Simulation</button>
                 </div>
-              </div>
 
-              <!-- SENTINEL FOOTAGE SLOT -->
-              <div class="video-pane" id="sentinel-video">
-                <div class="video-stage">
-                  <video id="sentinel-vid-el" muted loop playsinline preload="none">
-                    <source src="assets/media/sentinel-demo.webm" type="video/webm" />
-                    <source src="assets/media/sentinel-demo.mp4" type="video/mp4" />
-                  </video>
-                  <div class="video-fallback" id="sentinel-vid-fb">
-                    <span class="chrome-badge badge-red">FOOTAGE SLOT ARMED</span>
-                    <p style="font-size:0.86rem;color:#cbd5e1;">Drop a compressed 8&ndash;12s screen capture at <code>assets/media/sentinel-demo.mp4</code> and it auto-plays right inside this frame.</p>
-                    <button class="btn-ghost" data-platform="sentinel" data-mode="sim">Back to Interactive Sim</button>
+                <div class="sim-box" id="ps-t2-box">
+                  <div class="sim-head"><span>TIER 2 &bull; GUARDHOUSE KIOSK</span><span class="sim-status" id="ps-t2-st">MONITORING</span></div>
+                  <div class="sim-log" id="ps-t2-log">Waiting for Tier 1 alert. 30s auto-escalation guard armed.</div>
+                  <button class="sim-action-btn btn-emerald" id="ps-dispatch-btn" disabled>Verify &amp; Dispatch to Station</button>
+                  <div style="font-size:0.72rem;color:var(--muted);margin-top:auto;">Includes hot-seat shift handover, remote cam toggle, and local audit capture.</div>
+                </div>
+
+                <div class="sim-box" id="ps-t3-box">
+                  <div class="sim-head"><span>TIER 3 &bull; STATION COMMAND</span><span class="sim-status" id="ps-t3-st">CLEAR</span></div>
+                  <div class="radar-map">
+                    <div class="radar-pin" id="ps-pin"></div>
                   </div>
+                  <div class="sim-log" id="ps-t3-log">Strict escalation isolation active. Unverified alerts stay at Tier 2.</div>
                 </div>
               </div>
 
@@ -917,7 +813,7 @@
             </div>
           </article>
 
-          <!-- WINDOW 2: ALISTO APP (HYBRID SIM + FOOTAGE) -->
+          <!-- WINDOW 2: ALISTO APP (PLAYABLE SANDBOX) -->
           <article class="browser-frame is-prev" data-frame="2">
             <div class="browser-chrome">
               <div class="chrome-dots"><span></span><span></span><span></span></div>
@@ -941,52 +837,31 @@
                   </div>
                 </div>
                 <div class="platform-controls">
-                  <div class="mode-switch" role="group" aria-label="Alisto App View Mode">
-                    <button class="mode-btn active" data-platform="alisto" data-mode="sim">Interactive Sim</button>
-                    <button class="mode-btn" data-platform="alisto" data-mode="video">Real Footage</button>
-                  </div>
+                  <span class="chrome-badge badge-cyan">INTERACTIVE EMULATION</span>
                   <a href="https://alistonetworkph.github.io/AlistoApp/" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Live Portal &nearr;</a>
                 </div>
               </div>
 
-              <!-- ALISTO APP INTERACTIVE SIM -->
-              <div class="sim-pane" id="alisto-sim">
-                <div class="sim-grid-2">
-                  <div class="sim-box" id="aa-cust-box">
-                    <div class="sim-head"><span>CUSTOMER APK &bull; BOOKING FLOW</span><span class="sim-status" id="aa-cust-st">READY</span></div>
-                    <div class="service-pills" id="aa-svc-list">
-                      <button class="svc-pill active" data-svc="Aircon Cleaning" data-fare="850">Aircon Cleaning (PHP 850)</button>
-                      <button class="svc-pill" data-svc="Electrical Repair" data-fare="650">Electrical (PHP 650)</button>
-                      <button class="svc-pill" data-svc="Plumbing Fix" data-fare="700">Plumbing (PHP 700)</button>
-                    </div>
-                    <div class="sim-log" id="aa-cust-log">Idempotency key armed. Pick a service and place a test booking.</div>
-                    <div style="display:flex;gap:8px;margin-top:auto;">
-                      <button class="sim-action-btn btn-emerald" id="aa-book-btn">Place Booking</button>
-                      <button class="sim-action-btn btn-slate" id="aa-reset-btn" style="width:auto;padding:10px 14px;">Reset</button>
-                    </div>
+              <div class="sim-grid-2">
+                <div class="sim-box" id="aa-cust-box">
+                  <div class="sim-head"><span>CUSTOMER APK &bull; BOOKING FLOW</span><span class="sim-status" id="aa-cust-st">READY</span></div>
+                  <div class="service-pills" id="aa-svc-list">
+                    <button class="svc-pill active" data-svc="Aircon Cleaning" data-fare="850">Aircon Cleaning (PHP 850)</button>
+                    <button class="svc-pill" data-svc="Electrical Repair" data-fare="650">Electrical (PHP 650)</button>
+                    <button class="svc-pill" data-svc="Plumbing Fix" data-fare="700">Plumbing (PHP 700)</button>
                   </div>
-
-                  <div class="sim-box" id="aa-cont-box">
-                    <div class="sim-head"><span>CONTRACTOR APK + LEDGER</span><span class="sim-status ok" id="aa-cont-st">ONLINE &bull; AUTO</span></div>
-                    <div class="sim-log" id="aa-cont-log">Waiting for nearby OPEN_PENDING dispatch offers...</div>
-                    <button class="sim-action-btn btn-amber" id="aa-claim-btn" disabled>Claim Job (Atomic Lock)</button>
-                    <div class="sim-log" id="aa-ledger-log" style="color:var(--emerald);">Ledger status: PHP 0.00 net float drift (paired append-only rows).</div>
+                  <div class="sim-log" id="aa-cust-log">Idempotency key armed. Pick a service and place a test booking.</div>
+                  <div style="display:flex;gap:8px;margin-top:auto;">
+                    <button class="sim-action-btn btn-emerald" id="aa-book-btn">Place Booking</button>
+                    <button class="sim-action-btn btn-slate" id="aa-reset-btn" style="width:auto;padding:10px 14px;">Reset</button>
                   </div>
                 </div>
-              </div>
 
-              <!-- ALISTO APP FOOTAGE SLOT -->
-              <div class="video-pane" id="alisto-video">
-                <div class="video-stage">
-                  <video id="alisto-vid-el" muted loop playsinline preload="none">
-                    <source src="assets/media/alisto-demo.webm" type="video/webm" />
-                    <source src="assets/media/alisto-demo.mp4" type="video/mp4" />
-                  </video>
-                  <div class="video-fallback" id="alisto-vid-fb">
-                    <span class="chrome-badge badge-emerald">FOOTAGE SLOT ARMED</span>
-                    <p style="font-size:0.86rem;color:#cbd5e1;">Drop a compressed 8&ndash;12s screen capture at <code>assets/media/alisto-demo.mp4</code> and it auto-plays right inside this frame.</p>
-                    <button class="btn-ghost" data-platform="alisto" data-mode="sim">Back to Interactive Sim</button>
-                  </div>
+                <div class="sim-box" id="aa-cont-box">
+                  <div class="sim-head"><span>CONTRACTOR APK + LEDGER</span><span class="sim-status ok" id="aa-cont-st">ONLINE &bull; AUTO</span></div>
+                  <div class="sim-log" id="aa-cont-log">Waiting for nearby OPEN_PENDING dispatch offers...</div>
+                  <button class="sim-action-btn btn-amber" id="aa-claim-btn" disabled>Claim Job (Atomic Lock)</button>
+                  <div class="sim-log" id="aa-ledger-log" style="color:var(--emerald);">Ledger status: PHP 0.00 net float drift (paired append-only rows).</div>
                 </div>
               </div>
 
@@ -1159,7 +1034,6 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
       if (i !== activeSlide) setSlide(i);
     }));
 
-    /* Replay Alisto logo if scrolled into view while active */
     if ('IntersectionObserver' in window && aaLogoWrap) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach(e => {
@@ -1246,47 +1120,7 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
       document.getElementById('mission').scrollIntoView({ behavior: 'smooth' });
     });
 
-    /* ---- 3. HYBRID MODE SWITCHER (SIM vs REAL FOOTAGE) ---- */
-    function switchMode(platform, mode) {
-      document.querySelectorAll('.mode-btn[data-platform="' + platform + '"]').forEach(b => {
-        b.classList.toggle('active', b.dataset.mode === mode);
-      });
-      const simPane = document.getElementById(platform + '-sim');
-      const vidPane = document.getElementById(platform + '-video');
-      const vidEl = document.getElementById(platform + '-vid-el');
-      const fbEl = document.getElementById(platform + '-vid-fb');
-
-      if (mode === 'video') {
-        simPane.classList.add('hidden');
-        vidPane.classList.add('active');
-        fbEl.classList.remove('show');
-        vidEl.style.display = 'block';
-        vidEl.load();
-        const p = vidEl.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => {
-            vidEl.style.display = 'none';
-            fbEl.classList.add('show');
-          });
-        }
-      } else {
-        vidEl.pause();
-        vidPane.classList.remove('active');
-        simPane.classList.remove('hidden');
-      }
-    }
-
-    document.querySelectorAll('[data-platform][data-mode]').forEach(btn => {
-      btn.addEventListener('click', () => switchMode(btn.dataset.platform, btn.dataset.mode));
-    });
-
-    ['sentinel', 'alisto'].forEach(p => {
-      const v = document.getElementById(p + '-vid-el');
-      const fb = document.getElementById(p + '-vid-fb');
-      v.addEventListener('error', () => { v.style.display = 'none'; fb.classList.add('show'); }, true);
-    });
-
-    /* ---- 4. PROJECT SENTINEL 3-TIER SIMULATOR ---- */
+    /* ---- 3. PROJECT SENTINEL 3-TIER SIMULATOR ---- */
     let psTimer = null;
     let psSec = 30;
     const psT1Box = document.getElementById('ps-t1-box');
@@ -1349,7 +1183,7 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
     document.getElementById('ps-dispatch-btn').addEventListener('click', () => escalateToTier3('Guard Verified & Dispatched'));
     document.getElementById('ps-reset').addEventListener('click', resetSentinel);
 
-    /* ---- 5. ALISTO APP LIVE BOOKING & LEDGER SIMULATOR ---- */
+    /* ---- 4. ALISTO APP LIVE BOOKING & LEDGER SIMULATOR ---- */
     let selectedSvc = { name: 'Aircon Cleaning', fare: 850 };
     let openJobId = null;
     const svcPills = Array.from(document.querySelectorAll('.svc-pill'));
@@ -1407,7 +1241,7 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
 
     document.getElementById('aa-reset-btn').addEventListener('click', resetAlistoSim);
 
-    /* ---- 6. MISSION SELECTOR & DIRECT COMMS ---- */
+    /* ---- 5. MISSION SELECTOR & DIRECT COMMS ---- */
     const missions = {
       custom: {
         subject: 'Custom Software Inquiry — Alisto Network PH',
@@ -1445,7 +1279,6 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
     missionCards.forEach(c => c.addEventListener('click', () => selectMission(c.dataset.mission)));
     selectMission('custom');
 
-    /* One-tap Copy Buttons */
     document.querySelectorAll('.copy-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const val = btn.dataset.copy;
