@@ -551,6 +551,63 @@
     }
     @media (max-width: 900px) { .founder-card { grid-template-columns: 1fr; } }
 
+
+    /* ---- NAPKIN-TO-LAUNCHPAD BUILDER ---- */
+    .launchpad-grid {
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: stretch;
+    }
+    .lp-picker {
+      padding: 22px; border-radius: 16px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .lp-step-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.08em; color: var(--amber); margin-bottom: 8px; display: block;
+    }
+    .lp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .lp-chip {
+      padding: 8px 12px; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+      color: var(--muted); background: #0a101d; border: 1px solid var(--border);
+      transition: all 0.16s ease; text-align: left;
+    }
+    .lp-chip:hover { color: #fff; border-color: rgba(56, 189, 248, 0.45); }
+    .lp-chip.active {
+      color: #fff; background: rgba(2, 132, 199, 0.24);
+      border-color: var(--cyan); box-shadow: 0 0 18px rgba(0, 242, 254, 0.16);
+    }
+
+    .lp-readout {
+      padding: 22px; border-radius: 16px;
+      background:
+        radial-gradient(circle at top right, rgba(0, 242, 254, 0.14), transparent 60%),
+        #0c1324;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .lp-readout-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--sky);
+    }
+    .lp-readout h3 {
+      font-family: 'Orbitron', sans-serif; font-size: 1.12rem; color: #fff; line-height: 1.25;
+    }
+    .lp-readout p { font-size: 0.88rem; color: #cbd5e1; }
+    .lp-summary {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #e2e8f0;
+      background: #070a12; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .lp-summary div { display: flex; justify-content: space-between; gap: 10px; }
+    .lp-summary span:first-child { color: var(--muted); }
+    .lp-summary span:last-child { color: var(--emerald); text-align: right; }
+    .lp-note {
+      font-size: 0.78rem; color: var(--muted); margin-top: auto;
+    }
+    @media (max-width: 1080px) {
+      .launchpad-grid { grid-template-columns: 1fr; }
+    }
+
     footer { border-top: 1px solid var(--border); padding: 30px 0 42px; color: var(--muted); font-size: 0.82rem; }
     .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
@@ -608,6 +665,7 @@
         <a href="#arena">Live Demos</a>
         <a href="#how-we-work">How We Work</a>
         <a href="#founder">Founder</a>
+        <a href="#launchpad">Got an Idea?</a>
         <a href="#contact">Partner / Contact</a>
       </nav>
 
@@ -1007,6 +1065,70 @@
       </div>
     </section>
 
+
+    <!-- GOT A TECH-BACKED BUSINESS IDEA? -->
+    <section id="launchpad" class="band">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-eyebrow">GOT AN IDEA?</div>
+          <h2>Jumping Into a Tech-Backed Business? Bring Us the Napkin Sketch.</h2>
+          <p>Whether you have a fresh startup concept or a real-world business that outgrew group chats and notebooks, you do not need to figure out the software alone. Pick three boxes below and see how we can team up.</p>
+        </div>
+
+        <div class="launchpad-grid">
+          <div class="lp-picker" aria-label="Idea Blueprint Builder">
+            <div>
+              <span class="lp-step-label">01 &bull; WHERE ARE YOU STARTING?</span>
+              <div class="lp-chips" data-lp-group="stage">
+                <button class="lp-chip active" data-lp-val="Fresh idea on paper">Fresh idea on paper</button>
+                <button class="lp-chip" data-lp-val="Launching a tech-backed business">Launching a tech-backed business</button>
+                <button class="lp-chip" data-lp-val="Existing business outgrowing Excel">Existing business outgrowing Excel</button>
+                <button class="lp-chip" data-lp-val="Want to co-build and share upside">Want to co-build &amp; share upside</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="lp-step-label">02 &bull; WHAT IS THE TECH ENGINE?</span>
+              <div class="lp-chips" data-lp-group="engine">
+                <button class="lp-chip active" data-lp-val="Mobile App (Android / Field)">Mobile App (Android / Field)</button>
+                <button class="lp-chip" data-lp-val="Web Platform or Marketplace">Web Platform / Marketplace</button>
+                <button class="lp-chip" data-lp-val="Custom ERP, Comms, or Logistics">Custom ERP / Comms / Logistics</button>
+                <button class="lp-chip" data-lp-val="Not sure yet (architect it with me)">Not sure yet (figure it out with me)</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="lp-step-label">03 &bull; HOW SHOULD WE TEAM UP?</span>
+              <div class="lp-chips" data-lp-group="mode">
+                <button class="lp-chip active" data-lp-val="Client Build (Scoped Project)">Build it for us (Client)</button>
+                <button class="lp-chip" data-lp-val="Strategic Partnership">Build it with us (Partner)</button>
+                <button class="lp-chip" data-lp-val="Exploratory Call / Coffee First">Talk it through first</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="lp-readout" aria-label="Live Blueprint Readout">
+            <div class="lp-readout-head">
+              <span>LIVE BLUEPRINT READOUT</span>
+              <span class="chrome-badge badge-emerald" id="lp-fit-badge">GREAT FIT</span>
+            </div>
+            <h3 id="lp-headline">Turn That Napkin Sketch Into a Real v1.</h3>
+            <p id="lp-copy">We help you strip out unnecessary features, lock down a lean architecture, and ship a real working Android or web build you can put in front of actual customers.</p>
+
+            <div class="lp-summary">
+              <div><span>STARTING POINT</span><span id="lp-out-stage">Fresh idea on paper</span></div>
+              <div><span>TECH ENGINE</span><span id="lp-out-engine">Mobile App (Android / Field)</span></div>
+              <div><span>SETUP</span><span id="lp-out-mode">Client Build (Scoped Project)</span></div>
+            </div>
+
+            <div class="lp-note">No NDA drama or sales circus. Your idea stays strictly confidential and goes straight to DA Cortez.</div>
+
+            <button class="btn-primary" id="lp-send-btn">Load This Into Direct Contact &darr;</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT & PARTNERSHIPS -->
     <section id="contact" class="band">
       <div class="container">
@@ -1070,7 +1192,7 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
     <div class="container footer-inner">
       <div>
         <strong style="color:#fff;">Alisto Network PH</strong> &bull; Philippines<br />
-        <span>Independent software studio currently pre-incorporation and pre-registration. All R&amp;D to date is self-funded.</span>
+        <span>Independent software studio currently pre-incorporation and pre-registration. All R&amp;D to date is self-funded. Zero cookies. Zero trackers.</span>
       </div>
       <div class="footer-links">
         <a href="https://devprojectsentinel.github.io/Project-Sentinel/" target="_blank" rel="noopener noreferrer">Project Sentinel Portal</a>
@@ -1213,6 +1335,86 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
     buildBtns.forEach(b => b.addEventListener('click', () => renderBuild(b.dataset.build)));
     document.getElementById('f-cta').addEventListener('click', () => {
       selectMission('custom');
+
+    /* 5B. Interactive Napkin-to-Launchpad Idea Builder */
+    (() => {
+      const state = {
+        stage: 'Fresh idea on paper',
+        engine: 'Mobile App (Android / Field)',
+        mode: 'Client Build (Scoped Project)'
+      };
+
+      const headlineEl = document.getElementById('lp-headline');
+      const copyEl = document.getElementById('lp-copy');
+      const badgeEl = document.getElementById('lp-fit-badge');
+      const outStage = document.getElementById('lp-out-stage');
+      const outEngine = document.getElementById('lp-out-engine');
+      const outMode = document.getElementById('lp-out-mode');
+      const sendBtn = document.getElementById('lp-send-btn');
+      if (!headlineEl || !sendBtn) return;
+
+      function updateReadout() {
+        outStage.textContent = state.stage;
+        outEngine.textContent = state.engine;
+        outMode.textContent = state.mode;
+
+        if (state.mode === 'Strategic Partnership' || state.stage === 'Want to co-build and share upside') {
+          badgeEl.textContent = 'PARTNER TRACK';
+          headlineEl.textContent = "Let's Co-Architect a Real Venture.";
+          copyEl.textContent = "You bring industry muscle, distribution, or capital; we bring full-lifecycle systems architecture and battle-tested engineering. Let's put real math and working software behind it.";
+        } else if (state.stage === 'Existing business outgrowing Excel') {
+          badgeEl.textContent = 'OPS UPGRADE';
+          headlineEl.textContent = 'Retire the Broken Spreadsheets.';
+          copyEl.textContent = 'We map how your staff actually operates day-to-day, then replace manual chasing and scattered chat threads with one clean, awesome system your company owns outright.';
+        } else if (state.engine === 'Not sure yet (architect it with me)') {
+          badgeEl.textContent = 'ARCHITECTURE CALL';
+          headlineEl.textContent = 'Bring the Problem. We Will Map the Stack.';
+          copyEl.textContent = 'You do not need technical specs to start. Tell us the business model and bottlenecks, and we will lay out the leanest database, app, and rollout plan.';
+        } else {
+          badgeEl.textContent = 'BUILD READY';
+          headlineEl.textContent = 'Turn That Napkin Sketch Into a Real v1.';
+          copyEl.textContent = 'We strip out bloated agency overhead, design the full architecture upfront, and build an awesome working platform you can test with real users fast.';
+        }
+      }
+
+      document.querySelectorAll('[data-lp-group]').forEach(group => {
+        const key = group.dataset.lpGroup;
+        group.querySelectorAll('.lp-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('.lp-chip').forEach(x => x.classList.remove('active'));
+            btn.classList.add('active');
+            state[key] = btn.dataset.lpVal;
+            updateReadout();
+          });
+        });
+      });
+
+      sendBtn.addEventListener('click', () => {
+        const isPartner = (state.mode === 'Strategic Partnership' || state.stage === 'Want to co-build and share upside');
+        selectMission(isPartner ? 'partner' : 'custom');
+
+        const subject = (isPartner ? 'Tech Venture Partnership' : 'New Tech-Backed Idea') + ' - Alisto Network PH';
+        const body =
+          "Hi DA,\n\nI'd like to talk about a tech-backed business / software idea.\n\n" +
+          "Starting point: " + state.stage + "\n" +
+          "Tech engine: " + state.engine + "\n" +
+          "Preferred setup: " + state.mode + "\n\n" +
+          "Quick summary of the idea:\n\nBest time to call or chat:";
+
+        briefEl.textContent =
+          'SUBJECT: ' + subject +
+          '\nSTARTING POINT: ' + state.stage +
+          '\nENGINE: ' + state.engine +
+          '\nSETUP: ' + state.mode;
+        mailtoCta.href = 'mailto:AlistoNetworkPH@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        showToast('Blueprint loaded into Direct Contact');
+      });
+
+      updateReadout();
+    })();
+
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     });
 
