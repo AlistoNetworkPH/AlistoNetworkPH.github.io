@@ -1637,6 +1637,281 @@
       }
     }
 
+
+    /* ---- MAYORS & LGU HEADS DEMO INVITATION SECTION ---- */
+    section#lgu-demo {
+      background:
+        radial-gradient(ellipse at top center, rgba(239, 68, 68, 0.13), transparent 56%),
+        linear-gradient(180deg, #0e182d 0%, #091121 100%);
+    }
+    section#lgu-demo::before {
+      background: linear-gradient(90deg, transparent, rgba(248, 113, 113, 0.62), rgba(56, 189, 248, 0.55), transparent);
+    }
+    #lgu-demo .sec-eyebrow {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(248, 113, 113, 0.42);
+    }
+    /* Keep clean alternating rhythm with #how-we-work directly below */
+    section#how-we-work {
+      background: #060b16 !important;
+    }
+
+    .lgu-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.92fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .lgu-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .lgu-card {
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: rgba(7, 12, 24, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lgu-card-sentinel {
+      border-color: rgba(248, 113, 113, 0.42);
+      background:
+        radial-gradient(circle at top right, rgba(239, 68, 68, 0.14), transparent 58%),
+        rgba(8, 13, 25, 0.92);
+    }
+    .lgu-card-alisto {
+      border-color: rgba(52, 211, 153, 0.34);
+      background:
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.12), transparent 58%),
+        rgba(8, 13, 25, 0.9);
+    }
+    .lgu-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lgu-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .lgu-tag-red {
+      color: #fecaca;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+    }
+    .lgu-tag-emerald {
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+    }
+    .lgu-zero-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .lgu-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+    .lgu-card p {
+      font-size: 0.87rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .lgu-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+    .lgu-points li {
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.45;
+    }
+    .lgu-points li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--sky);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+    .lgu-card-sentinel .lgu-points li::before { color: #f87171; }
+    .lgu-card-alisto .lgu-points li::before { color: #34d399; }
+    .lgu-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .lgu-jump-btn {
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.36);
+      transition: all 0.16s ease;
+    }
+    .lgu-jump-btn:hover {
+      border-color: var(--sky);
+      background: rgba(2, 132, 199, 0.28);
+    }
+
+    .lgu-desk {
+      padding: 22px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 60%),
+        #0b1326;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lgu-desk-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--sky);
+    }
+    .lgu-desk h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.08rem;
+      color: #ffffff;
+      line-height: 1.28;
+    }
+    .lgu-desk-copy {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .lgu-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lgu-field label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+    }
+    .lgu-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .lgu-chip {
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: #070c18;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+    }
+    .lgu-chip:hover {
+      color: #ffffff;
+      border-color: rgba(56, 189, 248, 0.6);
+    }
+    .lgu-chip.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.48), rgba(56, 189, 248, 0.24));
+      border-color: #f87171;
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.65), 0 0 18px rgba(239, 68, 68, 0.22);
+    }
+    .lgu-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #070a12;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.84rem;
+    }
+    .lgu-input:focus {
+      outline: none;
+      border-color: var(--sky);
+    }
+    .lgu-desk-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .lgu-desk-subrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lgu-desk-subrow a {
+      flex: 1 1 130px;
+      text-align: center;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+    }
+    .lgu-desk-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 960px) {
+      .lgu-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .lgu-card, .lgu-desk { padding: 16px; }
+      .lgu-chip { flex: 1 1 calc(50% - 7px); font-size: 0.74rem; padding: 8px 9px; }
+    }
+    @media (max-width: 420px) {
+      .lgu-chip { flex: 1 1 100%; }
+    }
+    @media (max-height: 520px) and (orientation: landscape) {
+      .lgu-grid { grid-template-columns: 1.05fr 0.95fr; gap: 14px; }
+      .lgu-card, .lgu-desk { padding: 14px; gap: 10px; }
+    }
+
   </style>
 </head>
 <body>
@@ -2153,6 +2428,96 @@
     </section>
 
     <!-- HOW WE WORK -->
+        <!-- MAYORS & LGU HEADS LIVE DEMO INVITATION -->
+    <section id="lgu-demo" class="band">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-eyebrow">FOR MAYORS, GOVERNORS &amp; LGU HEADS</div>
+          <h2>Invite Us for a Live Briefing in Your Municipality or City.</h2>
+          <p>Skip the 50-slide sales pitch. We bring working Android units, live command consoles, and real-time dispatch straight to your Mayor's Office, DRRMO, PNP, BFP, EMS, or Barangay command team—on-site or online.</p>
+        </div>
+
+        <div class="lgu-grid">
+          <div class="lgu-pillars">
+            <article class="lgu-card lgu-card-sentinel">
+              <div class="lgu-card-top">
+                <span class="lgu-tag lgu-tag-red">FLAGSHIP &bull; PROJECT SENTINEL</span>
+                <span class="lgu-zero-pill">PHP 0.00 PUBLIC AGENCY SOFTWARE</span>
+              </div>
+              <h3>Autonomous Emergency Rescue Dispatch Built for Philippine LGUs</h3>
+              <p>Connects local schools, subdivisions, condominiums, malls, and vetted community stakeholders straight to your municipal PNP, BFP, EMS, DRRMO, and Barangay response desks—without waiting on congested voice relays.</p>
+              <ul class="lgu-points">
+                <li><strong>PHP 0.00 Software Licensing for Public Units:</strong> Local responders and public schools receive full software access at zero licensing cost (agencies simply provide their own standard station PC / compliant Android hardware).</li>
+                <li><strong>Optional Zero-Cost 30-Day Pilot MOU:</strong> Test live reliability inside your actual dispatch stations before making any long-term commitment.</li>
+                <li><strong>On-Premise Privacy Control (RA 10173 Aligned):</strong> Incident audio and video audit recordings stay strictly on your local responder station PCs—not on third-party cloud storage.</li>
+              </ul>
+              <div class="lgu-card-actions">
+                <button type="button" class="lgu-jump-btn" id="lgu-try-sentinel">Try Live Project Sentinel Demo &uarr;</button>
+              </div>
+            </article>
+
+            <article class="lgu-card lgu-card-alisto">
+              <div class="lgu-card-top">
+                <span class="lgu-tag lgu-tag-emerald">LOCAL LIVELIHOOD &bull; ALISTO APP</span>
+                <span class="lgu-zero-pill">COMMUNITY-FIRST ROLLOUT</span>
+              </div>
+              <h3>Hyperlocal Skills &amp; Services Enablement for Your Constituents</h3>
+              <p>Pair public safety credibility with direct household income. Alisto App equips local technicians, skilled tradespeople, and neighborhood contractors with live GPS dispatch built for regional cities and municipalities.</p>
+              <ul class="lgu-points">
+                <li><strong>Direct Livelihood Impact:</strong> Helps vetted informal workers and local trades get discovered and booked inside your jurisdiction with zero disruptive ad wars.</li>
+                <li><strong>Built to Complement Project Sentinel:</strong> One unified technical studio supporting both civic emergency response and everyday local livelihood.</li>
+              </ul>
+              <div class="lgu-card-actions">
+                <button type="button" class="lgu-jump-btn" id="lgu-try-alisto">Preview Alisto App Live Demo &uarr;</button>
+              </div>
+            </article>
+          </div>
+
+          <aside class="lgu-desk" aria-label="Official LGU Demo Request">
+            <div class="lgu-desk-head">
+              <span>OFFICIAL LGU DEMO DESK</span>
+              <span class="chrome-badge badge-emerald">OPEN FOR BRIEFINGS</span>
+            </div>
+            <h3>Schedule a Live Walkthrough for Your Office</h3>
+            <p class="lgu-desk-copy">Pick your preferred briefing setup below. Your invitation goes directly to DA Cortez (Founder &amp; Chief Systems Architect) for coordination with your office or DRRMO.</p>
+
+            <div class="lgu-field">
+              <label>01 &bull; PREFERRED BRIEFING FORMAT</label>
+              <div class="lgu-chips" data-lgu-group="format">
+                <button type="button" class="lgu-chip active" data-lgu-val="On-Site Live Hardware Demo" aria-pressed="true">On-Site Hardware Demo</button>
+                <button type="button" class="lgu-chip" data-lgu-val="Online Video Briefing" aria-pressed="false">Online Video Briefing</button>
+                <button type="button" class="lgu-chip" data-lgu-val="Zero-Cost 30-Day Pilot MOU" aria-pressed="false">30-Day Pilot MOU</button>
+              </div>
+            </div>
+
+            <div class="lgu-field">
+              <label>02 &bull; PRODUCTS TO DEMONSTRATE</label>
+              <div class="lgu-chips" data-lgu-group="focus">
+                <button type="button" class="lgu-chip active" data-lgu-val="Project Sentinel (Emergency Dispatch)" aria-pressed="true">Project Sentinel (Priority)</button>
+                <button type="button" class="lgu-chip" data-lgu-val="Project Sentinel + Alisto App (Full LGU Suite)" aria-pressed="false">Sentinel + Alisto Suite</button>
+                <button type="button" class="lgu-chip" data-lgu-val="Alisto App (Local Livelihood)" aria-pressed="false">Alisto App Only</button>
+              </div>
+            </div>
+
+            <div class="lgu-field">
+              <label for="lgu-office-input">03 &bull; YOUR OFFICE &amp; MUNICIPALITY / CITY (OPTIONAL)</label>
+              <input type="text" id="lgu-office-input" class="lgu-input" placeholder="e.g., Office of the Mayor / MDRRMO — Municipality of ..." autocomplete="off" />
+            </div>
+
+            <div class="lgu-desk-actions">
+              <button type="button" class="btn-primary" id="lgu-load-contact">Load LGU Demo Request Into Direct Contact &darr;</button>
+              <div class="lgu-desk-subrow">
+                <a id="lgu-direct-email" href="mailto:AlistoNetworkPH@gmail.com" class="btn-ghost">Open Pre-Filled Email</a>
+                <a href="tel:+639491940357" class="btn-ghost">Call / SMS Office Line</a>
+              </div>
+            </div>
+
+            <div class="lgu-desk-note">Direct coordination with Mayors, Vice Mayors, Administrators, Sanggunian, DRRMO, PNP, BFP, EMS, and Barangay leaders. Zero software license fee for public safety responders.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <section id="how-we-work" class="band">
       <div class="container">
         <div class="sec-head">
@@ -4059,6 +4424,103 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
           }
         });
       });
+    })();
+
+
+    /* 12. Mayors & LGU Heads Demo Invitation Controller */
+    (() => {
+      const sec = document.getElementById('lgu-demo');
+      if (!sec) return;
+
+      const officeInput = document.getElementById('lgu-office-input');
+      const loadContactBtn = document.getElementById('lgu-load-contact');
+      const directEmailLink = document.getElementById('lgu-direct-email');
+      const trySentinelBtn = document.getElementById('lgu-try-sentinel');
+      const tryAlistoBtn = document.getElementById('lgu-try-alisto');
+
+      const state = {
+        format: 'On-Site Live Hardware Demo',
+        focus: 'Project Sentinel (Emergency Dispatch)'
+      };
+
+      function buildLguMail() {
+        const office = (officeInput && officeInput.value.trim())
+          ? officeInput.value.trim()
+          : '[Office of the Mayor / DRRMO / Municipality or City Name]';
+        const subject = 'Official LGU Demo Request: ' + state.focus + ' - Alisto Network PH';
+        const body =
+          'Hi DA Cortez / Alisto Network PH Team,\n\n' +
+          'We would like to request a live product demonstration for our LGU leadership and response units.\n\n' +
+          'Office / LGU: ' + office + '\n' +
+          'Preferred Format: ' + state.format + '\n' +
+          'Products to Demonstrate: ' + state.focus + '\n\n' +
+          'Preferred Date(s) & Point of Contact:\n\n' +
+          'Thank you.';
+        return { office, subject, body };
+      }
+
+      function syncDirectMail() {
+        if (!directEmailLink) return;
+        const { subject, body } = buildLguMail();
+        directEmailLink.href =
+          'mailto:AlistoNetworkPH@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+
+      sec.addEventListener('click', (e) => {
+        const chip = e.target.closest('.lgu-chip');
+        if (!chip) return;
+        const group = chip.closest('[data-lgu-group]');
+        if (!group) return;
+        const key = group.getAttribute('data-lgu-group');
+
+        group.querySelectorAll('.lgu-chip').forEach(btn => {
+          const on = btn === chip;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        state[key] = chip.getAttribute('data-lgu-val') || chip.textContent.trim();
+        syncDirectMail();
+      });
+
+      if (officeInput) officeInput.addEventListener('input', syncDirectMail);
+
+      function jumpToSlide(slideIdx) {
+        const pill = document.querySelector('.stage-pill[data-slide="' + slideIdx + '"]');
+        if (pill) pill.click();
+        const arena = document.getElementById('arena');
+        if (arena) arena.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      if (trySentinelBtn) trySentinelBtn.addEventListener('click', () => jumpToSlide(1));
+      if (tryAlistoBtn) tryAlistoBtn.addEventListener('click', () => jumpToSlide(2));
+
+      if (loadContactBtn) {
+        loadContactBtn.addEventListener('click', () => {
+          const isAlistoOnly = state.focus.indexOf('Alisto App (Local') === 0;
+          if (typeof selectMission === 'function') {
+            selectMission(isAlistoOnly ? 'alisto' : 'sentinel');
+          }
+          const { office, subject, body } = buildLguMail();
+          const briefNode = document.getElementById('comms-brief');
+          const mailNode = document.getElementById('mailto-cta');
+          if (briefNode) {
+            briefNode.textContent =
+              'SUBJECT: ' + subject +
+              '\nOFFICE / LGU: ' + office +
+              '\nFORMAT: ' + state.format +
+              '\nFOCUS: ' + state.focus;
+          }
+          if (mailNode) {
+            mailNode.href =
+              'mailto:AlistoNetworkPH@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          }
+          const contactSec = document.getElementById('contact');
+          if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
+          if (typeof showToast === 'function') showToast('LGU demo request loaded into Direct Contact');
+        });
+      }
+
+      syncDirectMail();
     })();
 
   })();
