@@ -1912,12 +1912,102 @@
       .lgu-card, .lgu-desk { padding: 14px; gap: 10px; }
     }
 
+
+    /* ---- ALISTO UNIFIED ECOSYSTEM BAR (SHARED ACROSS HQ / SENTINEL / ALISTO APP) ---- */
+    .eco-bar {
+      background: rgba(4, 7, 15, 0.94);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .eco-bar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 6px 0;
+    }
+    .eco-label {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--muted); white-space: nowrap;
+    }
+    .eco-links {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .eco-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em;
+      color: #cbd5e1; background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      text-decoration: none; white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .eco-link:hover {
+      color: #ffffff; border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(15, 23, 42, 0.96);
+    }
+    .eco-dot {
+      width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0;
+    }
+    .eco-link.is-active[data-eco="hq"] {
+      color: #ffffff;
+      background: rgba(2, 132, 199, 0.28);
+      border-color: rgba(56, 189, 248, 0.72);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+    }
+    .eco-link.is-active[data-eco="sentinel"] {
+      color: #ffffff;
+      background: rgba(220, 38, 38, 0.28);
+      border-color: rgba(248, 113, 113, 0.72);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.22);
+    }
+    .eco-link.is-active[data-eco="alisto"] {
+      color: #ffffff;
+      background: rgba(5, 150, 105, 0.28);
+      border-color: rgba(52, 211, 153, 0.72);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
+    }
+    .nav-links { gap: 20px; }
+
+    @media (max-width: 760px) {
+      .eco-label { display: none; }
+      .eco-bar-inner { padding: 6px 0; }
+      .eco-links {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .eco-link {
+        padding: 5px 4px; font-size: 0.64rem; gap: 4px;
+        overflow: hidden; text-overflow: ellipsis;
+      }
+    }
+    @media (max-height: 520px) and (orientation: landscape) {
+      .eco-bar-inner { padding: 4px 0; }
+      .eco-link { padding: 3px 8px; font-size: 0.65rem; }
+      .mobile-nav-inner { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    }
+
   </style>
 </head>
 <body>
 
   <!-- TOP BAR -->
   <header class="topbar">
+    <div class="eco-bar" role="region" aria-label="Alisto Network PH Ecosystem">
+      <div class="container eco-bar-inner">
+        <span class="eco-label">ALISTO ECOSYSTEM</span>
+        <nav class="eco-links" aria-label="Ecosystem Portals">
+          <a href="https://alistonetworkph.github.io/" class="eco-link is-active" data-eco="hq" aria-current="page">
+            <span class="eco-dot" style="background:#38bdf8;"></span>Alisto Network PH
+          </a>
+          <a href="https://devprojectsentinel.github.io/Project-Sentinel/" class="eco-link" data-eco="sentinel">
+            <span class="eco-dot" style="background:#f87171;"></span>Project Sentinel
+          </a>
+          <a href="https://alistonetworkph.github.io/AlistoApp/" class="eco-link" data-eco="alisto">
+            <span class="eco-dot" style="background:#34d399;"></span>Alisto App
+          </a>
+        </nav>
+      </div>
+    </div>
     <div class="container topbar-inner">
       <a href="#top" class="nav-brand" aria-label="Alisto Network PH Home">
         <svg width="34" height="38" viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1938,6 +2028,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#arena">Live Demos</a>
+        <a href="#lgu-demo">LGU Demos</a>
         <a href="#how-we-work">How We Work</a>
         <a href="#founder">Founder</a>
         <a href="#launchpad">Got an Idea?</a>
@@ -1954,6 +2045,7 @@
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
       <div class="container mobile-nav-inner">
         <a href="#arena">Live Demos</a>
+        <a href="#lgu-demo">LGU Demos</a>
         <a href="#how-we-work">How We Work</a>
         <a href="#founder">Founder</a>
         <a href="#launchpad">Got an Idea?</a>
