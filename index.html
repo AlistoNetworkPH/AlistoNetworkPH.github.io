@@ -639,6 +639,116 @@
     }
     .caffeine-val { color: var(--amber); }
 
+
+    /* ---- PRIVATE BUSINESS MATH DOSSIER CALLOUT & GATE MODAL ---- */
+    .dossier-box {
+      margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+      background:
+        radial-gradient(circle at top right, rgba(251, 191, 36, 0.12), transparent 60%),
+        rgba(7, 10, 18, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .dossier-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.06em; color: var(--amber);
+    }
+    .dossier-box p {
+      font-size: 0.84rem; color: #cbd5e1; margin: 0; line-height: 1.5;
+    }
+    .dossier-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .dossier-subnote {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(3, 6, 14, 0.82);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: min(580px, 100%);
+      max-height: 90vh; overflow-y: auto;
+      background: #0b1222;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 40px rgba(2, 132, 199, 0.16);
+      display: flex; flex-direction: column; gap: 13px;
+    }
+    .modal-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .modal-kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.08em; color: var(--amber); margin-bottom: 4px;
+    }
+    .modal-top h3 {
+      font-family: 'Orbitron', sans-serif; font-size: 1.06rem; color: #fff; line-height: 1.25;
+    }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+      color: #cbd5e1; font-size: 1.15rem; line-height: 1;
+      display: grid; place-items: center;
+    }
+    .modal-close:hover { border-color: var(--sky); color: #fff; }
+    .modal-lead { font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; }
+    .modal-rules {
+      list-style: none; display: flex; flex-direction: column; gap: 7px;
+      padding: 11px 13px; border-radius: 10px;
+      background: rgba(7, 10, 18, 0.86); border: 1px solid var(--border);
+      font-size: 0.76rem; color: #cbd5e1;
+    }
+    .modal-rules li strong { color: #fff; }
+    .modal-field { display: flex; flex-direction: column; gap: 6px; }
+    .modal-field label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; font-weight: 700;
+      letter-spacing: 0.05em; color: var(--sky);
+    }
+    .modal-input, .modal-textarea {
+      width: 100%; padding: 9px 12px; border-radius: 9px;
+      background: #070a12; border: 1px solid var(--border); color: #fff;
+      font: inherit; font-size: 0.83rem;
+    }
+    .modal-textarea { resize: vertical; min-height: 60px; line-height: 1.45; }
+    .modal-input:focus, .modal-textarea:focus { outline: none; border-color: var(--sky); }
+    .modal-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .modal-chip {
+      padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 600;
+      color: var(--muted); background: #070a12; border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .modal-chip:hover { color: #fff; border-color: rgba(56, 189, 248, 0.45); }
+    .modal-chip.active {
+      color: #fff; background: rgba(2, 132, 199, 0.24); border-color: var(--cyan);
+    }
+    .modal-check {
+      display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(251, 191, 36, 0.06); border: 1px solid rgba(251, 191, 36, 0.28);
+      font-size: 0.76rem; color: #e2e8f0; line-height: 1.45;
+    }
+    .modal-check input {
+      margin-top: 3px; width: 16px; height: 16px; accent-color: #38bdf8; flex-shrink: 0;
+    }
+    .modal-cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .modal-cta-row .btn-primary, .modal-cta-row .btn-ghost {
+      flex: 1 1 150px; padding: 10px 12px; font-size: 0.8rem;
+    }
+    .is-locked { opacity: 0.42; pointer-events: none; filter: grayscale(0.4); }
+    @media (max-width: 600px) {
+      .modal-panel { padding: 16px; }
+      .dossier-actions { flex-direction: column; align-items: stretch; }
+      .dossier-actions .btn-ghost { width: 100%; }
+    }
+
     .toast {
       position: fixed; bottom: 20px; right: 20px; z-index: 90;
       padding: 10px 16px; border-radius: 10px;
@@ -1584,6 +1694,18 @@
               <span class="founder-spec">Schema to APK &amp; EXE</span>
               <span class="founder-spec">Zero Committee Bloat</span>
             </div>
+
+            <div class="dossier-box">
+              <div class="dossier-head">
+                <span>BUSINESS MATH RECEIPTS</span>
+                <span>21-PAGE PRIVATE DOSSIER</span>
+              </div>
+              <p>Still convinced this is just a techie daydream with zero grasp of business math? Fair enough. We brought receipts: a 21-page pre-incorporation model with PFRS 15 accrual bridges, conservative OPEX ceilings, CREATE Act tax cliffs, and 3-year stress tests built to survive an actual CPA's red pen.</p>
+              <div class="dossier-actions">
+                <button type="button" class="btn-ghost" id="open-dossier-btn" style="border-color: rgba(251, 191, 36, 0.45); color: #fde68a;">Ask for the Private Math Dossier &rarr;</button>
+                <span class="dossier-subnote">Private 1-on-1 release &bull; Never posted publicly</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1731,6 +1853,59 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       </div>
     </div>
   </footer>
+
+  <!-- PRIVATE DOSSIER CONFIRMATION & DISCLAIMER MODAL -->
+  <div class="modal-backdrop" id="dossier-modal" role="dialog" aria-modal="true" aria-labelledby="dossier-modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <div class="modal-kicker">PRIVATE PRE-INCORPORATION RELEASE</div>
+          <h3 id="dossier-modal-title">Hold On. This One Is Normally Behind Closed Doors.</h3>
+        </div>
+        <button type="button" class="modal-close" id="close-dossier-btn" aria-label="Close disclaimer">&times;</button>
+      </div>
+
+      <p class="modal-lead">Our 21-page Co-Incorporation Memorandum is kept strictly for private, one-on-one discussions and is never hosted as a public download. Since you went looking for the numbers, introduce yourself below, tell us how we can help, and confirm the ground rules to unlock a direct request to DA Cortez.</p>
+
+      <ul class="modal-rules">
+        <li><strong>1. Self-Initiated Private Review:</strong> Requested directly by you for private discussion only, not a public offering, prospectus, or solicitation under RA 8799 (Securities Regulation Code).</li>
+        <li><strong>2. Commercial Targets, Not Guarantees:</strong> Models minimum marketing targets, OPEX ceilings, and tax brackets; no funds are solicited here and no returns are promised.</li>
+        <li><strong>3. Strictly Confidential:</strong> Shared for your personal review (and your legal, tax, or CPA advisors) only, not for public posting or third-party forwarding.</li>
+      </ul>
+
+      <div class="modal-field">
+        <label for="dossier-sender">1. INTRODUCE YOURSELF (NAME, ROLE &amp; COMPANY / BACKGROUND)</label>
+        <input type="text" id="dossier-sender" class="modal-input" placeholder="e.g., Juan Dela Cruz — Operations Lead at XYZ Logistics / CPA" autocomplete="off" />
+      </div>
+
+      <div class="modal-field">
+        <label>2. HOW CAN WE HELP YOU? (PICK ANY THAT FIT)</label>
+        <div class="modal-chips" id="dossier-topics">
+          <button type="button" class="modal-chip active" data-topic="Tech-Enablement">Tech-Enablement</button>
+          <button type="button" class="modal-chip" data-topic="Strategic Partnership">Strategic Partnership</button>
+          <button type="button" class="modal-chip" data-topic="Co-Incorporation">Co-Incorporation</button>
+          <button type="button" class="modal-chip" data-topic="Custom Software / ERP">Custom Software / ERP</button>
+          <button type="button" class="modal-chip" data-topic="Pilot / Rollout">Pilot / Rollout</button>
+        </div>
+      </div>
+
+      <div class="modal-field">
+        <label for="dossier-note">3. WHAT ARE YOU WORKING ON OR LOOKING TO EXPLORE? (OPTIONAL)</label>
+        <textarea id="dossier-note" class="modal-textarea" rows="2" placeholder="Quick note on your business, idea, tech-enablement need, or partnership angle..."></textarea>
+      </div>
+
+      <label class="modal-check">
+        <input type="checkbox" id="dossier-agree" />
+        <span>I confirm I am requesting this confidential memorandum on my own initiative for private review, and I understand it is not a public solicitation or offer of securities.</span>
+      </label>
+
+      <div class="modal-cta-row">
+        <a id="dossier-mailto" href="#" class="btn-primary is-locked" aria-disabled="true">Open Private Request Email</a>
+        <button type="button" id="dossier-copy-btn" class="btn-ghost is-locked" disabled>Copy Request Text</button>
+        <a id="dossier-sms" href="sms:+639491940357" class="btn-ghost is-locked" aria-disabled="true">Text DA</a>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -3091,6 +3266,110 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
           }
         }, { passive: true });
       }
+    })();
+
+
+    /* 9. Private Business Math Dossier Gate (Door 1: Intro + How We Can Help + Non-Solicitation Gate) */
+    (() => {
+      const openBtn = document.getElementById('open-dossier-btn');
+      const modal = document.getElementById('dossier-modal');
+      const closeBtn = document.getElementById('close-dossier-btn');
+      const agreeBox = document.getElementById('dossier-agree');
+      const senderInput = document.getElementById('dossier-sender');
+      const noteInput = document.getElementById('dossier-note');
+      const topicChips = Array.from(document.querySelectorAll('#dossier-topics .modal-chip'));
+      const mailtoLink = document.getElementById('dossier-mailto');
+      const copyBtn = document.getElementById('dossier-copy-btn');
+      const smsLink = document.getElementById('dossier-sms');
+      if (!openBtn || !modal || !agreeBox) return;
+
+      function getSelectedTopics() {
+        const picked = topicChips.filter(c => c.classList.contains('active')).map(c => c.dataset.topic);
+        return picked.length ? picked.join(', ') : 'Tech-Enablement / Strategic Partnership';
+      }
+
+      function buildRequestPayload() {
+        const who = (senderInput && senderInput.value.trim())
+          ? senderInput.value.trim()
+          : '[Please introduce yourself: Name, Role, Company / Background]';
+        const topics = getSelectedTopics();
+        const note = (noteInput && noteInput.value.trim())
+          ? noteInput.value.trim()
+          : '[Let us know what you are building, exploring, or how Alisto Network PH can help]';
+
+        const subject = 'Private Request: 21-Page Business Math Dossier (' + topics + ') - Alisto Network PH';
+        const body =
+          'Hi DA,\n\n' +
+          'I am requesting a private, one-on-one copy of the Alisto Network PH Confidential Co-Incorporation Memorandum on my own initiative after checking out your site.\n\n' +
+          'Quick Intro: ' + who + '\n' +
+          'How You Can Help / Interest: ' + topics + '\n' +
+          'What We Are Working On / Exploring: ' + note + '\n\n' +
+          'I confirm this inquiry is self-initiated, strictly confidential, and not a public solicitation or offer of securities.\n\n' +
+          'Best way / time to connect:';
+        return { subject, body };
+      }
+
+      function syncGate() {
+        const ok = agreeBox.checked;
+        const { subject, body } = buildRequestPayload();
+        mailtoLink.href = ok
+          ? 'mailto:AlistoNetworkPH@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+          : '#';
+        mailtoLink.classList.toggle('is-locked', !ok);
+        mailtoLink.setAttribute('aria-disabled', ok ? 'false' : 'true');
+
+        copyBtn.disabled = !ok;
+        copyBtn.classList.toggle('is-locked', !ok);
+
+        smsLink.classList.toggle('is-locked', !ok);
+        smsLink.setAttribute('aria-disabled', ok ? 'false' : 'true');
+      }
+
+      function openModal() {
+        modal.hidden = false;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        syncGate();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.hidden = true;
+        document.body.style.overflow = '';
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+
+      topicChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chip.classList.toggle('active');
+          syncGate();
+        });
+      });
+      agreeBox.addEventListener('change', syncGate);
+      if (senderInput) senderInput.addEventListener('input', syncGate);
+      if (noteInput) noteInput.addEventListener('input', syncGate);
+
+      copyBtn.addEventListener('click', async () => {
+        if (!agreeBox.checked) return;
+        const { subject, body } = buildRequestPayload();
+        const full = 'To: AlistoNetworkPH@gmail.com\nSubject: ' + subject + '\n\n' + body;
+        try {
+          await navigator.clipboard.writeText(full);
+          showToast('Private request copied to clipboard');
+        } catch (_) {
+          showToast('Email: AlistoNetworkPH@gmail.com');
+        }
+      });
+
+      syncGate();
     })();
 
   })();
