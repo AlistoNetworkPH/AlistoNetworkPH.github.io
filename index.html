@@ -663,6 +663,171 @@
       .browser-frame.is-active { display: block; opacity: 1; }
     }
 
+
+    /* ---- REALISTIC DEVICE SCREEN EMULATIONS ---- */
+    .dev-grid-3 {
+      display: grid; grid-template-columns: 0.9fr 1.05fr 1.05fr; gap: 12px; margin-bottom: 14px;
+    }
+    .dev-grid-2 {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px;
+    }
+    .device-shell {
+      background: #060b16;
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      padding: 8px;
+      display: flex; flex-direction: column;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 12px 28px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .device-shell.alert-red { border-color: rgba(239, 68, 68, 0.8); box-shadow: 0 0 26px rgba(239, 68, 68, 0.22); }
+    .device-shell.alert-cyan { border-color: rgba(56, 189, 248, 0.8); box-shadow: 0 0 26px rgba(56, 189, 248, 0.2); }
+    .device-shell.alert-emerald { border-color: rgba(52, 211, 153, 0.8); box-shadow: 0 0 26px rgba(52, 211, 153, 0.2); }
+
+    .device-screen {
+      position: relative;
+      background: #08101e;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      overflow: hidden;
+      display: flex; flex-direction: column; flex: 1;
+      min-height: 332px;
+    }
+    .dev-statusbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 10px;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; color: #cbd5e1;
+    }
+    .dev-appbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px;
+      background: rgba(11, 18, 34, 0.95);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700; color: var(--sky);
+    }
+    .dev-body {
+      padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: 1;
+    }
+
+    /* Tier 1 Blackout Overlay */
+    .blackout-veil {
+      position: absolute; inset: 0; z-index: 8;
+      background: rgba(2, 4, 9, 0.94);
+      display: none; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 16px 12px; text-align: center;
+    }
+    .blackout-veil.active { display: flex; }
+    .blackout-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; color: #fca5a5;
+      border: 1px dashed rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.1);
+      padding: 5px 9px; border-radius: 8px;
+    }
+    .blackout-hint {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: #64748b; line-height: 1.45;
+    }
+
+    /* Live Canvas Viewports (WebRTC & GPS Maps) */
+    .av-viewport {
+      position: relative; border-radius: 9px; overflow: hidden;
+      background: #040811; border: 1px solid rgba(56, 189, 248, 0.22);
+      height: 146px;
+    }
+    .av-viewport.mini { height: 74px; }
+    .av-viewport canvas { width: 100%; height: 100%; display: block; }
+    .av-overlay-top {
+      position: absolute; top: 6px; left: 6px; right: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      pointer-events: none;
+    }
+    .av-chip {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
+      padding: 2px 6px; border-radius: 5px;
+      background: rgba(7, 10, 18, 0.82); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .av-chip.rec { color: #fca5a5; border-color: rgba(239, 68, 68, 0.55); }
+    .av-chip.live-gps { color: var(--emerald); border-color: rgba(52, 211, 153, 0.45); }
+
+    .map-viewport {
+      position: relative; border-radius: 9px; overflow: hidden;
+      background: #070e1b; border: 1px solid rgba(56, 189, 248, 0.22);
+      height: 152px;
+    }
+    .map-viewport.tall { height: 176px; }
+    .map-viewport canvas { width: 100%; height: 100%; display: block; }
+    .map-overlay-btn {
+      position: absolute; top: 6px; right: 6px; z-index: 4;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
+      padding: 3px 7px; border-radius: 6px;
+      background: rgba(7, 10, 18, 0.86); color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .map-overlay-btn:hover { background: rgba(15, 23, 42, 0.96); }
+    .map-eta-pill {
+      position: absolute; left: 6px; bottom: 6px; z-index: 4;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 6px;
+      background: rgba(7, 10, 18, 0.88); color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+
+    /* Compact Device Control Rows */
+    .dev-btn-row { display: flex; gap: 6px; }
+    .dev-btn-row .sim-action-btn { padding: 8px 9px; font-size: 0.72rem; }
+    .dev-meta {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #cbd5e1;
+      background: rgba(7, 10, 18, 0.84); border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 7px; padding: 6px 8px; line-height: 1.4;
+    }
+    .dev-meta.emerald { color: var(--emerald); border-color: rgba(52, 211, 153, 0.25); }
+
+    /* Alisto App Heads-Up Offer Card Inside Contractor Drive HUD */
+    .hud-offer-card {
+      position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 6;
+      background: rgba(10, 16, 29, 0.95);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      border-radius: 10px; padding: 9px 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+      display: none; flex-direction: column; gap: 6px;
+    }
+    .hud-offer-card.show { display: flex; }
+    .hud-offer-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; color: var(--amber); font-weight: 700;
+    }
+    .hud-offer-title { font-size: 0.78rem; font-weight: 700; color: #fff; }
+
+    .online-pill {
+      padding: 3px 8px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; font-weight: 700;
+      background: rgba(52, 211, 153, 0.18); color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+    .online-pill.offline {
+      background: rgba(148, 163, 184, 0.15); color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+    .sched-row { display: flex; gap: 6px; }
+    .sched-pill {
+      flex: 1; padding: 5px 8px; border-radius: 7px; font-size: 0.7rem; font-weight: 700;
+      background: #0b1220; border: 1px solid var(--border); color: var(--muted);
+    }
+    .sched-pill.active { color: var(--sky); border-color: var(--sky); background: rgba(56, 189, 248, 0.12); }
+
+    @media (max-width: 820px) {
+      .dev-grid-3, .dev-grid-2 { grid-template-columns: 1fr; }
+      .device-screen { min-height: 0; }
+    }
+    @media (max-height: 520px) and (orientation: landscape) {
+      .dev-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .dev-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .device-screen { min-height: 270px; }
+      .av-viewport { height: 112px; }
+      .map-viewport { height: 116px; }
+      .map-viewport.tall { height: 136px; }
+    }
+
     /* ---- MOBILE NAV DRAWER & COMPACT HUD ---- */
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .nav-toggle {
@@ -1148,31 +1313,90 @@
                 </div>
               </div>
 
-              <div class="sim-grid-3">
-                <div class="sim-box" id="ps-t1-box">
-                  <div class="sim-head"><span>TIER 1 &bull; CITIZEN BYOD</span><span class="sim-status" id="ps-t1-st">STANDBY</span></div>
-                  <p style="font-size:0.78rem;color:var(--muted);">Fire a fake alert below to watch how all 3 tiers react. No real alarms are triggered.</p>
-                  <button class="sim-action-btn btn-red" id="ps-trigger-sos">Trigger Standard SOS</button>
-                  <button class="sim-action-btn btn-amber" id="ps-trigger-silent">Trigger Silent Duress</button>
-                  <button class="sim-action-btn btn-slate" id="ps-reset">Reset Demo</button>
-                </div>
-
-                <div class="sim-box" id="ps-t2-box">
-                  <div class="sim-head"><span>TIER 2 &bull; GUARDHOUSE KIOSK</span><span class="sim-status" id="ps-t2-st">MONITORING</span></div>
-                  <div class="sim-log" id="ps-t2-log">Waiting for a Tier 1 alert. 30-second auto-escalation timer is armed.</div>
-                  <button class="sim-action-btn btn-emerald" id="ps-dispatch-btn" disabled>Verify &amp; Dispatch to Station</button>
-                  <div style="font-size:0.72rem;color:var(--muted);margin-top:auto;">Built with hot-seat shift handover, remote camera switch, and local audit capture.</div>
-                </div>
-
-                <div class="sim-box" id="ps-t3-box">
-                  <div class="sim-head"><span>TIER 3 &bull; STATION COMMAND</span><span class="sim-status" id="ps-t3-st">CLEAR</span></div>
-                  <div class="radar-map">
-                    <div class="radar-pin" id="ps-pin"></div>
+              <div class="dev-grid-3">
+                <!-- TIER 1: CITIZEN BYOD ANDROID PHONE -->
+                <div class="device-shell" id="ps-t1-box">
+                  <div class="device-screen" id="ps-phone-screen">
+                    <div class="dev-statusbar">
+                      <span id="ps-t1-clock">10:18 PHT</span>
+                      <span>5G &bull; GPS</span>
+                    </div>
+                    <div class="dev-appbar">
+                      <span>TIER 1 &bull; BYOD</span>
+                      <span class="sim-status" id="ps-t1-st">ARMED</span>
+                    </div>
+                    <div class="dev-body">
+                      <div class="dev-meta" id="ps-t1-gps">BIOMETRIC: VERIFIED<br />GPS: 15.1450 N, 120.5887 E (&plusmn;6m)</div>
+                      <p style="font-size:0.73rem;color:var(--muted);">Trigger a sandboxed alert to open live WebRTC &amp; GPS across the guardhouse and station screens.</p>
+                      <button class="sim-action-btn btn-red" id="ps-trigger-sos">Slide / Trigger Standard SOS</button>
+                      <button class="sim-action-btn btn-amber" id="ps-trigger-silent">Trigger Silent Duress (Blackout)</button>
+                      <button class="sim-action-btn btn-slate" id="ps-reset" style="margin-top:auto;">Reset Demo</button>
+                    </div>
+                    <div class="blackout-veil" id="ps-blackout-overlay">
+                      <span class="blackout-badge">SILENT DURESS BLACKOUT (1% DIM)</span>
+                      <div class="blackout-hint">Screen appears completely off to bystanders.<br />Covert WebRTC A/V + GPS active.<br />No citizen camera buttons exposed.</div>
+                      <button class="sim-action-btn btn-slate" id="ps-wake-reset">Exit Demo Blackout</button>
+                    </div>
                   </div>
-                  <div class="sim-log" id="ps-t3-log">Station view stays clean until Tier 2 verifies or the 30s timer runs out.</div>
+                </div>
+
+                <!-- TIER 2: GUARDHOUSE GATEKEEPER TABLET KIOSK -->
+                <div class="device-shell" id="ps-t2-box">
+                  <div class="device-screen">
+                    <div class="dev-statusbar">
+                      <span>KIOSK &bull; BOUND ONLINE</span>
+                      <span class="sim-status" id="ps-t2-st">STANDBY</span>
+                    </div>
+                    <div class="dev-appbar">
+                      <span>TIER 2 &bull; WEBRTC TRIAGE</span>
+                      <span id="ps-t2-cam-label" style="color:var(--amber);">CAM: REAR</span>
+                    </div>
+                    <div class="dev-body">
+                      <div class="av-viewport">
+                        <canvas id="ps-t2-webrtc" width="320" height="180" aria-label="Simulated WebRTC camera stream"></canvas>
+                        <div class="av-overlay-top">
+                          <span class="av-chip rec" id="ps-t2-av-tag">STANDBY</span>
+                          <span class="av-chip" id="ps-t2-audio-tag">PCM IDLE</span>
+                        </div>
+                      </div>
+                      <div class="dev-btn-row">
+                        <button class="sim-action-btn btn-slate" id="ps-t2-cam-btn" disabled>Switch Cam</button>
+                        <button class="sim-action-btn btn-slate" id="ps-t2-hold-btn" disabled>+60s Hold</button>
+                      </div>
+                      <button class="sim-action-btn btn-emerald" id="ps-dispatch-btn" disabled>Send Directive &amp; Dispatch</button>
+                      <div class="dev-meta" id="ps-t2-log">Standby clock active. 30s auto-escalation armed.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TIER 3: STATION COMMAND CONSOLE (GPS MAP + SYNCED WEBRTC) -->
+                <div class="device-shell" id="ps-t3-box">
+                  <div class="device-screen">
+                    <div class="dev-statusbar">
+                      <span>STATION COMMAND</span>
+                      <span class="sim-status" id="ps-t3-st">ISOLATED</span>
+                    </div>
+                    <div class="dev-appbar">
+                      <span>TIER 3 &bull; LIVE MAP + A/V</span>
+                      <button type="button" class="copy-btn" id="ps-t3-cam-btn" disabled style="padding:2px 7px;font-size:0.62rem;">Cam</button>
+                    </div>
+                    <div class="dev-body">
+                      <div class="map-viewport">
+                        <canvas id="ps-t3-map" width="340" height="190" aria-label="Simulated Station Command GPS map"></canvas>
+                        <button type="button" class="map-overlay-btn" id="ps-t3-map-toggle">Street</button>
+                        <span class="map-eta-pill" id="ps-t3-coords">AOR CLEAR</span>
+                      </div>
+                      <div class="av-viewport mini">
+                        <canvas id="ps-t3-webrtc" width="320" height="90" aria-label="Synced WebRTC feed on Station Command"></canvas>
+                        <div class="av-overlay-top">
+                          <span class="av-chip" id="ps-t3-av-tag">NO ESCALATION</span>
+                        </div>
+                      </div>
+                      <div class="dev-meta" id="ps-t3-log">Strict isolation: stays clean until Tier 2 dispatches or 30s timer expires.</div>
+                    </div>
+                  </div>
                 </div>
               </div>
-
               <div class="kpi-strip">
                 <div class="kpi-tile"><div class="kpi-num">3 Tiers</div><div class="kpi-lbl">BYOD &rarr; Kiosk &rarr; Command</div></div>
                 <div class="kpi-tile"><div class="kpi-num">PHP 0.00</div><div class="kpi-lbl">Cost to Public Units</div></div>
@@ -1211,29 +1435,71 @@
                 </div>
               </div>
 
-              <div class="sim-grid-2">
-                <div class="sim-box" id="aa-cust-box">
-                  <div class="sim-head"><span>CUSTOMER APK &bull; BOOKING</span><span class="sim-status" id="aa-cust-st">READY</span></div>
-                  <div class="service-pills" id="aa-svc-list">
-                    <button class="svc-pill active" data-svc="Aircon Cleaning" data-fare="850">Aircon Cleaning (PHP 850)</button>
-                    <button class="svc-pill" data-svc="Electrical Repair" data-fare="650">Electrical (PHP 650)</button>
-                    <button class="svc-pill" data-svc="Plumbing Fix" data-fare="700">Plumbing (PHP 700)</button>
-                  </div>
-                  <div class="sim-log" id="aa-cust-log">Pick a service and place a test booking. Double-tap guard is active.</div>
-                  <div style="display:flex;gap:8px;margin-top:auto;">
-                    <button class="sim-action-btn btn-emerald" id="aa-book-btn">Place Booking</button>
-                    <button class="sim-action-btn btn-slate" id="aa-reset-btn" style="width:auto;padding:10px 14px;">Reset</button>
+              <div class="dev-grid-2">
+                <!-- CUSTOMER ANDROID APK SCREEN -->
+                <div class="device-shell" id="aa-cust-box">
+                  <div class="device-screen">
+                    <div class="dev-statusbar">
+                      <span>ALISTO CUSTOMER APK</span>
+                      <span class="sim-status" id="aa-cust-st">READY</span>
+                    </div>
+                    <div class="dev-body">
+                      <div class="map-viewport tall">
+                        <canvas id="aa-cust-map" width="440" height="220" aria-label="Simulated Alisto Customer live map"></canvas>
+                        <button type="button" class="map-overlay-btn" id="aa-cust-layer">OSM Dark</button>
+                        <span class="map-eta-pill" id="aa-cust-eta">3 Verified Pros Nearby</span>
+                      </div>
+
+                      <div class="sched-row">
+                        <button type="button" class="sched-pill active" id="aa-sched-now">Book Now</button>
+                        <button type="button" class="sched-pill" id="aa-sched-later">Schedule Later</button>
+                      </div>
+
+                      <div class="service-pills" id="aa-svc-list">
+                        <button class="svc-pill active" data-svc="Aircon Cleaning" data-fare="850">Aircon (PHP 850)</button>
+                        <button class="svc-pill" data-svc="Electrical Repair" data-fare="650">Electrical (PHP 650)</button>
+                        <button class="svc-pill" data-svc="Plumbing Fix" data-fare="700">Plumbing (PHP 700)</button>
+                      </div>
+
+                      <div class="dev-btn-row">
+                        <button class="sim-action-btn btn-emerald" id="aa-book-btn" style="flex:1;">Place Booking</button>
+                        <button class="sim-action-btn btn-slate" id="aa-reset-btn" style="width:auto;padding:8px 12px;">Reset</button>
+                      </div>
+                      <div class="dev-meta" id="aa-cust-log">Pickup pinned at Angeles City. Double-tap idempotency guard armed.</div>
+                    </div>
                   </div>
                 </div>
 
-                <div class="sim-box" id="aa-cont-box">
-                  <div class="sim-head"><span>CONTRACTOR APK + LEDGER</span><span class="sim-status ok" id="aa-cont-st">ONLINE &bull; AUTO</span></div>
-                  <div class="sim-log" id="aa-cont-log">Waiting for nearby open bookings...</div>
-                  <button class="sim-action-btn btn-amber" id="aa-claim-btn" disabled>Claim Job (Single-Winner Lock)</button>
-                  <div class="sim-log" id="aa-ledger-log" style="color:var(--emerald);">Ledger check: PHP 0.00 drift (paired append-only entries).</div>
+                <!-- CONTRACTOR ANDROID APK DRIVE HUD + LEDGER -->
+                <div class="device-shell" id="aa-cont-box">
+                  <div class="device-screen">
+                    <div class="dev-statusbar">
+                      <span>ALISTO CONTRACTOR HUD</span>
+                      <button type="button" class="online-pill" id="aa-online-pill">ONLINE &bull; AUTO</button>
+                    </div>
+                    <div class="dev-body">
+                      <div class="map-viewport tall">
+                        <canvas id="aa-cont-map" width="440" height="220" aria-label="Simulated Contractor Drive HUD map"></canvas>
+                        <span class="av-chip live-gps" id="aa-hb-label" style="position:absolute;top:6px;left:6px;z-index:4;">HB 30s &bull; GPS LOCK</span>
+                        <div class="hud-offer-card" id="aa-offer-card">
+                          <div class="hud-offer-top">
+                            <span>INCOMING OPEN_PENDING OFFER</span>
+                            <span id="aa-offer-dist">1.4 km away</span>
+                          </div>
+                          <div class="hud-offer-title" id="aa-offer-title">Aircon Cleaning &bull; PHP 850</div>
+                          <div class="dev-btn-row">
+                            <button class="sim-action-btn btn-amber" id="aa-claim-btn" style="flex:1;">Claim (Atomic Lock)</button>
+                            <button class="sim-action-btn btn-slate" id="aa-reject-btn" style="width:auto;padding:8px 12px;">Skip</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="dev-meta" id="aa-cont-log">Drive HUD active. Waiting for nearby open jobs within pickup radius...</div>
+                      <div class="dev-meta emerald" id="aa-ledger-log">WALLET LEDGER: PHP 0.00 net float drift (paired append-only rows).</div>
+                    </div>
+                  </div>
                 </div>
               </div>
-
               <div class="kpi-strip">
                 <div class="kpi-tile"><div class="kpi-num">2 APKs</div><div class="kpi-lbl">Customer + Contractor</div></div>
                 <div class="kpi-tile"><div class="kpi-num">API 36</div><div class="kpi-lbl">R8-Hardened Kotlin</div></div>
@@ -1673,126 +1939,575 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     });
 
-    /* 3. Project Sentinel 3-tier demo */
-    let psTimer = null;
-    let psSec = 30;
-    const psT1Box = document.getElementById('ps-t1-box');
-    const psT2Box = document.getElementById('ps-t2-box');
-    const psT3Box = document.getElementById('ps-t3-box');
-    const psT1St = document.getElementById('ps-t1-st');
-    const psT2St = document.getElementById('ps-t2-st');
-    const psT3St = document.getElementById('ps-t3-st');
-    const psT2Log = document.getElementById('ps-t2-log');
-    const psT3Log = document.getElementById('ps-t3-log');
-    const psDispatchBtn = document.getElementById('ps-dispatch-btn');
-    const psPin = document.getElementById('ps-pin');
+    /* 3 & 4. Realistic Device Screen Emulations (WebRTC Streams + Live GPS Maps) */
+    (() => {
+      /* Shared PHT clock for Tier 1 phone status bar */
+      const t1Clock = document.getElementById('ps-t1-clock');
+      function updatePhtClock() {
+        if (!t1Clock) return;
+        try {
+          const s = new Intl.DateTimeFormat('en-PH', {
+            timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hour12: false
+          }).format(new Date());
+          t1Clock.textContent = s + ' PHT';
+        } catch (_) {}
+      }
+      updatePhtClock();
+      setInterval(updatePhtClock, 15000);
 
-    function resetSentinel() {
-      clearInterval(psTimer);
-      psSec = 30;
-      [psT1Box, psT2Box, psT3Box].forEach(el => el.classList.remove('alert-red', 'alert-cyan', 'alert-emerald'));
-      psT1St.textContent = 'STANDBY'; psT1St.className = 'sim-status';
-      psT2St.textContent = 'MONITORING'; psT2St.className = 'sim-status';
-      psT3St.textContent = 'CLEAR'; psT3St.className = 'sim-status';
-      psT2Log.textContent = 'Waiting for a Tier 1 alert. 30-second auto-escalation timer is armed.';
-      psT3Log.textContent = 'Station view stays clean until Tier 2 verifies or the 30s timer runs out.';
-      psDispatchBtn.disabled = true;
-      psPin.classList.remove('active');
-    }
+      /* ---- PROJECT SENTINEL SCREEN CONTROLLER ---- */
+      let psTimer = null;
+      let psSec = 30;
+      let psActive = false;
+      let psEscalated = false;
+      let psSilent = false;
+      let psCam = 'rear'; /* 'rear' | 'front' */
+      let psSatMap = false;
+      let psRespProg = 0;
 
-    function escalateToTier3(reason) {
-      clearInterval(psTimer);
-      psDispatchBtn.disabled = true;
-      psT2Box.classList.remove('alert-red');
-      psT2Box.classList.add('alert-cyan');
-      psT2St.textContent = 'ESCALATED'; psT2St.className = 'sim-status ok';
-      psT3Box.classList.add('alert-red');
-      psT3St.textContent = 'DISPATCH ACTIVE'; psT3St.className = 'sim-status live';
-      psPin.classList.add('active');
-      psT3Log.textContent = reason + ' -> Pin dropped on Station Command map. Nearest PNP/EMS unit alerted (PHP 0.00 public cost).';
-    }
+      const psT1Box = document.getElementById('ps-t1-box');
+      const psT2Box = document.getElementById('ps-t2-box');
+      const psT3Box = document.getElementById('ps-t3-box');
+      const psT1St = document.getElementById('ps-t1-st');
+      const psT2St = document.getElementById('ps-t2-st');
+      const psT3St = document.getElementById('ps-t3-st');
+      const psT1Gps = document.getElementById('ps-t1-gps');
+      const psBlackout = document.getElementById('ps-blackout-overlay');
+      const psT2CamLbl = document.getElementById('ps-t2-cam-label');
+      const psT2AvTag = document.getElementById('ps-t2-av-tag');
+      const psT2AudioTag = document.getElementById('ps-t2-audio-tag');
+      const psT2CamBtn = document.getElementById('ps-t2-cam-btn');
+      const psT2HoldBtn = document.getElementById('ps-t2-hold-btn');
+      const psDispatchBtn = document.getElementById('ps-dispatch-btn');
+      const psT2Log = document.getElementById('ps-t2-log');
+      const psT3CamBtn = document.getElementById('ps-t3-cam-btn');
+      const psT3MapToggle = document.getElementById('ps-t3-map-toggle');
+      const psT3Coords = document.getElementById('ps-t3-coords');
+      const psT3AvTag = document.getElementById('ps-t3-av-tag');
+      const psT3Log = document.getElementById('ps-t3-log');
 
-    function triggerSentinel(modeLabel) {
-      resetSentinel();
-      psT1Box.classList.add('alert-red');
-      psT1St.textContent = modeLabel; psT1St.className = 'sim-status live';
-      psT2Box.classList.add('alert-red');
-      psT2St.textContent = 'TRIAGE 30s'; psT2St.className = 'sim-status live';
-      psDispatchBtn.disabled = false;
-      psT2Log.textContent = 'INCOMING ' + modeLabel + ' -> Live A/V feed active on Guardhouse Kiosk. Auto-escalating in 30s unless cleared.';
-      psT3Log.textContent = 'Isolated: Tier 3 stays clean until Tier 2 dispatches or the 30s timer expires.';
-      psTimer = setInterval(() => {
-        psSec -= 1;
-        if (psSec <= 0) {
-          escalateToTier3('30s Auto-Escalation Triggered');
+      const cT2Av = document.getElementById('ps-t2-webrtc');
+      const cT3Av = document.getElementById('ps-t3-webrtc');
+      const cT3Map = document.getElementById('ps-t3-map');
+
+      function updateCamUI() {
+        const lbl = psCam === 'rear' ? 'CAM: REAR' : 'CAM: FRONT';
+        psT2CamLbl.textContent = lbl;
+        psT2CamBtn.textContent = psCam === 'rear' ? 'Switch to Front' : 'Switch to Rear';
+        psT3CamBtn.textContent = psCam === 'rear' ? 'Cam: Rear' : 'Cam: Front';
+      }
+
+      function toggleRemoteCam() {
+        if (!psActive) return;
+        psCam = psCam === 'rear' ? 'front' : 'rear';
+        updateCamUI();
+        psT2Log.textContent = 'Remote track swapped seamlessly -> ' + psCam.toUpperCase() + ' camera (zero audio drop).';
+      }
+
+      function resetSentinel() {
+        clearInterval(psTimer);
+        psSec = 30;
+        psActive = false;
+        psEscalated = false;
+        psSilent = false;
+        psCam = 'rear';
+        psRespProg = 0;
+        [psT1Box, psT2Box, psT3Box].forEach(el => el.classList.remove('alert-red', 'alert-cyan', 'alert-emerald'));
+        psBlackout.classList.remove('active');
+        psT1St.textContent = 'ARMED'; psT1St.className = 'sim-status';
+        psT2St.textContent = 'STANDBY'; psT2St.className = 'sim-status';
+        psT3St.textContent = 'ISOLATED'; psT3St.className = 'sim-status';
+        psT2AvTag.textContent = 'STANDBY';
+        psT2AudioTag.textContent = 'PCM IDLE';
+        psT3AvTag.textContent = 'NO ESCALATION';
+        psT3Coords.textContent = 'AOR CLEAR';
+        psT2Log.textContent = 'Standby clock active. 30s auto-escalation armed.';
+        psT3Log.textContent = 'Strict isolation: stays clean until Tier 2 dispatches or 30s timer expires.';
+        psT2CamBtn.disabled = true;
+        psT2HoldBtn.disabled = true;
+        psDispatchBtn.disabled = true;
+        psT3CamBtn.disabled = true;
+        updateCamUI();
+      }
+
+      function escalateToTier3(reason) {
+        clearInterval(psTimer);
+        psEscalated = true;
+        psRespProg = 0.02;
+        psDispatchBtn.disabled = true;
+        psT2HoldBtn.disabled = true;
+        psT3CamBtn.disabled = false;
+        psT2Box.classList.remove('alert-red');
+        psT2Box.classList.add('alert-cyan');
+        psT2St.textContent = 'ESCALATED'; psT2St.className = 'sim-status ok';
+        psT3Box.classList.add('alert-red');
+        psT3St.textContent = 'DISPATCH ACTIVE'; psT3St.className = 'sim-status live';
+        psT3AvTag.textContent = 'LIVE WEBRTC SYNC';
+        psT3Coords.textContent = '15.1450 N, 120.5887 E (±6m)';
+        psT3Log.textContent = reason + ' -> Incident pin + live WebRTC synced. Nearest PNP/EMS en route (PHP 0.00 cost).';
+      }
+
+      function triggerSentinel(isSilent) {
+        resetSentinel();
+        psActive = true;
+        psSilent = isSilent;
+        psT1Box.classList.add('alert-red');
+        psT1St.textContent = isSilent ? 'SILENT DURESS' : 'STANDARD SOS';
+        psT1St.className = 'sim-status live';
+        if (isSilent) psBlackout.classList.add('active');
+
+        psT2Box.classList.add('alert-red');
+        psT2St.textContent = 'TRIAGE 30s'; psT2St.className = 'sim-status live';
+        psT2AvTag.textContent = 'REC • WEBRTC 720p';
+        psT2AudioTag.textContent = 'PCM LIVE';
+        psT2CamBtn.disabled = false;
+        psT2HoldBtn.disabled = false;
+        psDispatchBtn.disabled = false;
+        psT2Log.textContent = (isSilent ? 'COVERT DURESS' : 'SOS ALERT') + ' -> Live WebRTC + GPS streaming. Switch cam or hold +60s.';
+        psT3Log.textContent = 'Isolated: Tier 3 remains clean until Tier 2 verifies or 30s timer runs out.';
+
+        psTimer = setInterval(() => {
+          psSec -= 1;
+          if (psSec <= 0) {
+            escalateToTier3('30s Auto-Escalation Triggered');
+          } else {
+            psT2St.textContent = 'TRIAGE ' + psSec + 's';
+          }
+        }, 1000);
+      }
+
+      document.getElementById('ps-trigger-sos').addEventListener('click', () => triggerSentinel(false));
+      document.getElementById('ps-trigger-silent').addEventListener('click', () => triggerSentinel(true));
+      document.getElementById('ps-reset').addEventListener('click', resetSentinel);
+      document.getElementById('ps-wake-reset').addEventListener('click', resetSentinel);
+      psT2CamBtn.addEventListener('click', toggleRemoteCam);
+      psT3CamBtn.addEventListener('click', toggleRemoteCam);
+      psT2HoldBtn.addEventListener('click', () => {
+        if (!psActive || psEscalated) return;
+        psSec += 60;
+        psT2St.textContent = 'HOLD ' + psSec + 's';
+        psT2Log.textContent = 'Tactical Hold +60s granted while guard verifies live A/V feed.';
+      });
+      psDispatchBtn.addEventListener('click', () => escalateToTier3('Guard Verified & Dispatched'));
+      psT3MapToggle.addEventListener('click', () => {
+        psSatMap = !psSatMap;
+        psT3MapToggle.textContent = psSatMap ? 'Satellite' : 'Street';
+      });
+
+      /* ---- ALISTO APP SCREEN CONTROLLER ---- */
+      let aaSvc = { name: 'Aircon Cleaning', fare: 850 };
+      let aaSched = 'NOW';
+      let aaOnline = true;
+      let aaState = 'IDLE'; /* 'IDLE' | 'OFFER' | 'CLAIMED' */
+      let aaJobId = null;
+      let aaSatLayer = false;
+      let aaApproach = 0;
+
+      const aaCustBox = document.getElementById('aa-cust-box');
+      const aaContBox = document.getElementById('aa-cont-box');
+      const aaCustSt = document.getElementById('aa-cust-st');
+      const aaCustEta = document.getElementById('aa-cust-eta');
+      const aaCustLog = document.getElementById('aa-cust-log');
+      const aaContLog = document.getElementById('aa-cont-log');
+      const aaLedgerLog = document.getElementById('aa-ledger-log');
+      const aaBookBtn = document.getElementById('aa-book-btn');
+      const aaOnlinePill = document.getElementById('aa-online-pill');
+      const aaHbLabel = document.getElementById('aa-hb-label');
+      const aaOfferCard = document.getElementById('aa-offer-card');
+      const aaOfferTitle = document.getElementById('aa-offer-title');
+      const aaCustLayerBtn = document.getElementById('aa-cust-layer');
+      const aaSchedNow = document.getElementById('aa-sched-now');
+      const aaSchedLater = document.getElementById('aa-sched-later');
+
+      const cCustMap = document.getElementById('aa-cust-map');
+      const cContMap = document.getElementById('aa-cont-map');
+
+      document.querySelectorAll('#aa-svc-list .svc-pill').forEach(p => {
+        p.addEventListener('click', () => {
+          document.querySelectorAll('#aa-svc-list .svc-pill').forEach(x => x.classList.remove('active'));
+          p.classList.add('active');
+          aaSvc = { name: p.dataset.svc, fare: Number(p.dataset.fare) };
+        });
+      });
+
+      aaSchedNow.addEventListener('click', () => {
+        aaSched = 'NOW';
+        aaSchedNow.classList.add('active');
+        aaSchedLater.classList.remove('active');
+      });
+      aaSchedLater.addEventListener('click', () => {
+        aaSched = 'SCHEDULED';
+        aaSchedLater.classList.add('active');
+        aaSchedNow.classList.remove('active');
+      });
+
+      aaCustLayerBtn.addEventListener('click', () => {
+        aaSatLayer = !aaSatLayer;
+        aaCustLayerBtn.textContent = aaSatLayer ? 'Satellite' : 'OSM Dark';
+      });
+
+      function resetAlistoSim() {
+        aaState = 'IDLE';
+        aaJobId = null;
+        aaApproach = 0;
+        aaCustBox.classList.remove('alert-emerald');
+        aaContBox.classList.remove('alert-emerald');
+        aaCustSt.textContent = 'READY'; aaCustSt.className = 'sim-status';
+        aaCustEta.textContent = aaOnline ? '3 Verified Pros Nearby' : '2 Verified Pros Nearby';
+        aaCustLog.textContent = 'Pickup pinned at Angeles City. Double-tap idempotency guard armed.';
+        aaContLog.textContent = aaOnline
+          ? 'Drive HUD active. Waiting for nearby open jobs within pickup radius...'
+          : 'Contractor OFFLINE. Tap the top status pill to go back online.';
+        aaLedgerLog.textContent = 'WALLET LEDGER: PHP 0.00 net float drift (paired append-only rows).';
+        aaBookBtn.disabled = false;
+        aaOfferCard.classList.remove('show');
+      }
+
+      aaOnlinePill.addEventListener('click', () => {
+        aaOnline = !aaOnline;
+        aaOnlinePill.textContent = aaOnline ? 'ONLINE • AUTO' : 'OFFLINE';
+        aaOnlinePill.classList.toggle('offline', !aaOnline);
+        aaHbLabel.textContent = aaOnline ? 'HB 30s • GPS LOCK' : 'PRESENCE OFFLINE';
+        if (!aaOnline && aaState === 'OFFER') {
+          aaOfferCard.classList.remove('show');
+          aaContLog.textContent = 'Went offline cleanly -> open offer released back to pool.';
+        } else if (aaOnline && aaState === 'OFFER') {
+          aaOfferCard.classList.add('show');
+          aaContLog.textContent = 'Auto-sweep matched waiting OPEN_PENDING job ' + aaJobId + '.';
         } else {
-          psT2St.textContent = 'TRIAGE ' + psSec + 's';
+          aaContLog.textContent = aaOnline ? 'Online & auto-sweeping nearby open bookings.' : 'Presence set OFFLINE (zero ghost offers).';
         }
-      }, 1000);
-    }
+      });
 
-    document.getElementById('ps-trigger-sos').addEventListener('click', () => triggerSentinel('STANDARD SOS'));
-    document.getElementById('ps-trigger-silent').addEventListener('click', () => triggerSentinel('SILENT DURESS'));
-    document.getElementById('ps-dispatch-btn').addEventListener('click', () => escalateToTier3('Guard Verified & Dispatched'));
-    document.getElementById('ps-reset').addEventListener('click', resetSentinel);
+      aaBookBtn.addEventListener('click', () => {
+        aaJobId = 'BK-' + Math.floor(1000 + Math.random() * 9000);
+        aaState = 'OFFER';
+        aaApproach = 0;
+        aaBookBtn.disabled = true;
+        aaCustBox.classList.add('alert-emerald');
+        aaCustSt.textContent = aaSched === 'NOW' ? 'OPEN_PENDING' : 'SCHEDULED';
+        aaCustSt.className = 'sim-status ok';
+        aaCustEta.textContent = 'Broadcasting ' + aaJobId + '...';
+        aaCustLog.textContent = aaJobId + ' placed (' + aaSvc.name + ' / PHP ' + aaSvc.fare + '). Waiting for contractor lock...';
 
-    /* 4. Alisto App booking & ledger demo */
-    let selectedSvc = { name: 'Aircon Cleaning', fare: 850 };
-    let openJobId = null;
-    const svcPills = Array.from(document.querySelectorAll('.svc-pill'));
-    const aaCustBox = document.getElementById('aa-cust-box');
-    const aaContBox = document.getElementById('aa-cont-box');
-    const aaCustSt = document.getElementById('aa-cust-st');
-    const aaContSt = document.getElementById('aa-cont-st');
-    const aaCustLog = document.getElementById('aa-cust-log');
-    const aaContLog = document.getElementById('aa-cont-log');
-    const aaLedgerLog = document.getElementById('aa-ledger-log');
-    const aaBookBtn = document.getElementById('aa-book-btn');
-    const aaClaimBtn = document.getElementById('aa-claim-btn');
+        aaOfferTitle.textContent = aaSvc.name + ' • PHP ' + aaSvc.fare + (aaSched === 'SCHEDULED' ? ' (Scheduled)' : '');
+        if (aaOnline) {
+          aaContBox.classList.add('alert-emerald');
+          aaOfferCard.classList.add('show');
+          aaContLog.textContent = 'Heads-up offer ' + aaJobId + ' popped on Drive HUD. Tap Claim to lock.';
+        } else {
+          aaContLog.textContent = aaJobId + ' is waiting in OPEN_PENDING. Tap OFFLINE -> ONLINE above to catch it via auto-sweep.';
+        }
+      });
 
-    svcPills.forEach(p => p.addEventListener('click', () => {
-      svcPills.forEach(x => x.classList.remove('active'));
-      p.classList.add('active');
-      selectedSvc = { name: p.dataset.svc, fare: Number(p.dataset.fare) };
-    }));
+      document.getElementById('aa-claim-btn').addEventListener('click', () => {
+        if (aaState !== 'OFFER') return;
+        aaState = 'CLAIMED';
+        aaApproach = 0.04;
+        aaOfferCard.classList.remove('show');
+        const fee = Math.round(aaSvc.fare * 0.1);
+        aaCustSt.textContent = 'EN ROUTE';
+        aaCustEta.textContent = 'Contractor #042 • 5 min away';
+        aaCustLog.textContent = aaJobId + ' claimed! Tracking Contractor #042 live toward pickup pin.';
+        aaContLog.textContent = aaJobId + ' locked exclusively (atomic winner). Stale cards purged for other riders.';
+        aaLedgerLog.textContent = 'LEDGER: -PHP ' + fee + ' / +PHP ' + fee + ' paired rows (Net Drift: PHP 0.00).';
+      });
 
-    function resetAlistoSim() {
-      openJobId = null;
-      aaCustBox.classList.remove('alert-emerald');
-      aaContBox.classList.remove('alert-emerald');
-      aaCustSt.textContent = 'READY'; aaCustSt.className = 'sim-status';
-      aaContSt.textContent = 'ONLINE • AUTO'; aaContSt.className = 'sim-status ok';
-      aaCustLog.textContent = 'Pick a service and place a test booking. Double-tap guard is active.';
-      aaContLog.textContent = 'Waiting for nearby open bookings...';
-      aaLedgerLog.textContent = 'Ledger check: PHP 0.00 drift (paired append-only entries).';
-      aaBookBtn.disabled = false;
-      aaClaimBtn.disabled = true;
-    }
+      document.getElementById('aa-reject-btn').addEventListener('click', () => {
+        aaOfferCard.classList.remove('show');
+        aaContLog.textContent = 'Offer skipped. Job stays OPEN_PENDING for the next nearby contractor.';
+      });
+      document.getElementById('aa-reset-btn').addEventListener('click', resetAlistoSim);
 
-    aaBookBtn.addEventListener('click', () => {
-      openJobId = 'BK-' + Math.floor(1000 + Math.random() * 9000);
-      aaBookBtn.disabled = true;
-      aaClaimBtn.disabled = false;
-      aaCustBox.classList.add('alert-emerald');
-      aaCustSt.textContent = 'OPEN_PENDING'; aaCustSt.className = 'sim-status ok';
-      aaCustLog.textContent = openJobId + ' placed (' + selectedSvc.name + ' / PHP ' + selectedSvc.fare + '). Sending to nearby online contractors...';
-      aaContBox.classList.add('alert-emerald');
-      aaContSt.textContent = 'OFFER RECEIVED'; aaContSt.className = 'sim-status live';
-      aaContLog.textContent = 'NEW JOB ' + openJobId + ': ' + selectedSvc.name + ' (PHP ' + selectedSvc.fare + '). Tap Claim to lock it.';
-    });
+      /* ---- PROCEDURAL CANVAS RENDERERS (WEBRTC STREAMS + LIVE MAPS) ---- */
+      function drawWebRTC(canvas, isLive, camMode, now, compact) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
 
-    aaClaimBtn.addEventListener('click', () => {
-      if (!openJobId) return;
-      aaClaimBtn.disabled = true;
-      const fee = Math.round(selectedSvc.fare * 0.1);
-      aaContSt.textContent = 'ASSIGNED'; aaContSt.className = 'sim-status ok';
-      aaCustSt.textContent = 'CONTRACTOR EN ROUTE';
-      aaContLog.textContent = openJobId + ' locked exclusively to Contractor #042. Stale offers cleared for other riders.';
-      aaCustLog.textContent = openJobId + ' confirmed. Live ETA active on Customer map.';
-      aaLedgerLog.textContent = 'LEDGER POSTED: -PHP ' + fee + ' / +PHP ' + fee + ' (Net Drift: PHP 0.00).';
-    });
+        if (!isLive) {
+          ctx.fillStyle = '#050a14';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+          ctx.lineWidth = 1;
+          for (let x = 24; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+          for (let y = 20; y < h; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+          ctx.fillStyle = '#64748b';
+          ctx.font = '700 ' + (compact ? '10px' : '12px') + ' JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(compact ? 'AWAITING ESCALATION' : 'STANDBY • WEBRTC CHANNEL READY', w / 2, h / 2 + 4);
+          return;
+        }
 
-    document.getElementById('aa-reset-btn').addEventListener('click', resetAlistoSim);
+        const swayX = Math.sin(now * 0.0022) * 5;
+        const swayY = Math.cos(now * 0.0031) * 2.5;
+
+        if (camMode === 'rear') {
+          /* Simulated rear camera: low-light outdoor street / perimeter view */
+          const sky = ctx.createLinearGradient(0, 0, 0, h);
+          sky.addColorStop(0, '#0a1628');
+          sky.addColorStop(0.55, '#11223a');
+          sky.addColorStop(1, '#09111f');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, w, h);
+
+          /* Perspective road + streetlights */
+          const vx = w * 0.52 + swayX, vy = h * 0.48 + swayY;
+          ctx.fillStyle = '#182438';
+          ctx.beginPath();
+          ctx.moveTo(w * 0.14 + swayX, h); ctx.lineTo(vx - 18, vy);
+          ctx.lineTo(vx + 18, vy); ctx.lineTo(w * 0.90 + swayX, h);
+          ctx.closePath(); ctx.fill();
+
+          /* Buildings silhouette */
+          ctx.fillStyle = '#0d192c';
+          ctx.fillRect(10 + swayX, h * 0.18, w * 0.25, h * 0.38);
+          ctx.fillRect(w * 0.68 + swayX, h * 0.14, w * 0.28, h * 0.42);
+          /* Warm streetlight glow */
+          const glow = ctx.createRadialGradient(w * 0.72 + swayX, h * 0.34, 2, w * 0.72 + swayX, h * 0.34, 34);
+          glow.addColorStop(0, 'rgba(251, 191, 36, 0.85)');
+          glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(w * 0.72 + swayX, h * 0.34, 34, 0, Math.PI * 2); ctx.fill();
+
+          /* Center road dashes */
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([8, 8]);
+          ctx.beginPath(); ctx.moveTo(vx, vy + 4); ctx.lineTo(w * 0.52 + swayX, h); ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          /* Simulated front camera: close-up caller silhouette + soft backlit frame */
+          const bg = ctx.createRadialGradient(w * 0.5, h * 0.4, 10, w * 0.5, h * 0.5, w * 0.65);
+          bg.addColorStop(0, '#1e3a5f');
+          bg.addColorStop(1, '#08101e');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.fillStyle = '#0f1c30';
+          ctx.beginPath();
+          ctx.arc(w * 0.5 + swayX * 0.6, h * 0.42 + swayY * 0.6, compact ? 16 : 24, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(w * 0.5 + swayX * 0.6, h * 0.92 + swayY * 0.5, compact ? 34 : 52, compact ? 24 : 38, 0, Math.PI, 0);
+          ctx.fill();
+        }
+
+        /* Subtle CCTV scanlines */
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+        for (let y = 0; y < h; y += 4) ctx.fillRect(0, y, w, 1);
+
+        /* Live PCM audio bars bottom-right */
+        const barCount = compact ? 6 : 10;
+        for (let i = 0; i < barCount; i++) {
+          const amp = (Math.sin(now * 0.014 + i * 1.3) * 0.5 + 0.5) * (compact ? 14 : 22) + 4;
+          ctx.fillStyle = i > barCount - 3 ? '#fbbf24' : '#34d399';
+          ctx.fillRect(w - 10 - i * 6, h - 8 - amp, 3.5, amp);
+        }
+
+        /* Blinking REC dot bottom-left */
+        if (Math.floor(now / 500) % 2 === 0) {
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.arc(12, h - 12, 4, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = 'rgba(241, 245, 249, 0.85)';
+        ctx.font = '600 9px JetBrains Mono, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText((camMode === 'rear' ? 'REAR' : 'FRONT') + ' • 24FPS', 21, h - 9);
+      }
+
+      function drawMapBase(ctx, w, h, satMode) {
+        ctx.fillStyle = satMode ? '#0f1c18' : '#081121';
+        ctx.fillRect(0, 0, w, h);
+
+        /* City blocks / terrain patches */
+        ctx.fillStyle = satMode ? 'rgba(34, 62, 44, 0.45)' : 'rgba(15, 29, 52, 0.72)';
+        ctx.fillRect(18, 16, 84, 52);
+        ctx.fillRect(128, 22, 92, 46);
+        ctx.fillRect(244, 18, 120, 62);
+        ctx.fillRect(34, 92, 108, 66);
+        ctx.fillRect(172, 104, 118, 64);
+
+        /* Major & secondary roads */
+        ctx.strokeStyle = satMode ? 'rgba(203, 213, 225, 0.25)' : 'rgba(56, 189, 248, 0.22)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.44); ctx.lineTo(w, h * 0.36);
+        ctx.moveTo(w * 0.34, 0); ctx.lineTo(w * 0.42, h);
+        ctx.moveTo(w * 0.70, 0); ctx.lineTo(w * 0.64, h);
+        ctx.stroke();
+
+        ctx.strokeStyle = satMode ? 'rgba(148, 163, 184, 0.14)' : 'rgba(56, 189, 248, 0.11)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.76); ctx.lineTo(w, h * 0.70);
+        ctx.moveTo(w * 0.15, 0); ctx.lineTo(w * 0.20, h);
+        ctx.stroke();
+      }
+
+      function drawSentinelMap(now) {
+        if (!cT3Map) return;
+        const ctx = cT3Map.getContext('2d');
+        const w = cT3Map.width, h = cT3Map.height;
+        drawMapBase(ctx, w, h, psSatMap);
+
+        const ix = w * 0.56, iy = h * 0.46;
+        if (!psEscalated) {
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
+          ctx.beginPath(); ctx.arc(w * 0.26, h * 0.70, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '600 9px JetBrains Mono, monospace';
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillText('STATION HQ', w * 0.26 + 8, h * 0.70 + 3);
+          return;
+        }
+
+        /* Pulsing incident accuracy ring + pin */
+        const pulse = (now * 0.0014) % 1;
+        ctx.strokeStyle = 'rgba(239, 68, 68,' + (0.85 - pulse * 0.75).toFixed(2) + ')';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(ix, iy, 8 + pulse * 26, 0, Math.PI * 2); ctx.stroke();
+
+        /* Route line from Station HQ to incident */
+        const sx = w * 0.22, sy = h * 0.78;
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(w * 0.39, h * 0.50); ctx.lineTo(ix, iy); ctx.stroke();
+        ctx.setLineDash([]);
+
+        /* Moving PNP/EMS responder marker */
+        psRespProg = Math.min(0.92, psRespProg + 0.0016);
+        const rx = psRespProg < 0.5
+          ? sx + (w * 0.39 - sx) * (psRespProg * 2)
+          : w * 0.39 + (ix - w * 0.39) * ((psRespProg - 0.5) * 2);
+        const ry = psRespProg < 0.5
+          ? sy + (h * 0.50 - sy) * (psRespProg * 2)
+          : h * 0.50 + (iy - h * 0.50) * ((psRespProg - 0.5) * 2);
+
+        ctx.fillStyle = '#00f2fe';
+        ctx.beginPath(); ctx.arc(rx, ry, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 9px JetBrains Mono, monospace';
+        ctx.fillText('UNIT-01', rx + 8, ry + 3);
+
+        /* Red incident pin */
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.arc(ix, iy, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+
+      function drawAlistoMaps(now) {
+        if (!cCustMap || !cContMap) return;
+        const cCtx = cCustMap.getContext('2d');
+        const cw = cCustMap.width, ch = cCustMap.height;
+        drawMapBase(cCtx, cw, ch, aaSatLayer);
+
+        const px = cw * 0.54, py = ch * 0.46;
+        /* Pickup beacon */
+        const pulse = (now * 0.0012) % 1;
+        cCtx.strokeStyle = 'rgba(251, 191, 36,' + (0.8 - pulse * 0.7).toFixed(2) + ')';
+        cCtx.lineWidth = 2;
+        cCtx.beginPath(); cCtx.arc(px, py, 8 + pulse * 24, 0, Math.PI * 2); cCtx.stroke();
+
+        if (aaState === 'CLAIMED') {
+          aaApproach = Math.min(0.88, aaApproach + 0.0015);
+          const sx = cw * 0.18, sy = ch * 0.78;
+          const mx = cw * 0.40, my = ch * 0.42;
+          cCtx.strokeStyle = '#34d399';
+          cCtx.lineWidth = 3;
+          cCtx.beginPath(); cCtx.moveTo(sx, sy); cCtx.lineTo(mx, my); cCtx.lineTo(px, py); cCtx.stroke();
+
+          const rx = aaApproach < 0.5
+            ? sx + (mx - sx) * (aaApproach * 2)
+            : mx + (px - mx) * ((aaApproach - 0.5) * 2);
+          const ry = aaApproach < 0.5
+            ? sy + (my - sy) * (aaApproach * 2)
+            : my + (py - my) * ((aaApproach - 0.5) * 2);
+
+          cCtx.fillStyle = '#34d399';
+          cCtx.beginPath(); cCtx.arc(rx, ry, 6.5, 0, Math.PI * 2); cCtx.fill();
+          cCtx.strokeStyle = '#051610'; cCtx.lineWidth = 2; cCtx.stroke();
+
+          const mins = Math.max(1, Math.round(5 - aaApproach * 4));
+          aaCustEta.textContent = 'Contractor #042 • ' + mins + ' min away';
+        } else {
+          /* Roaming nearby contractor dots */
+          const pros = [
+            [cw * 0.24 + Math.sin(now * 0.001) * 8, ch * 0.32],
+            [cw * 0.76, ch * 0.64 + Math.cos(now * 0.0013) * 7],
+            [cw * 0.30, ch * 0.74 + Math.sin(now * 0.0011) * 6]
+          ];
+          pros.forEach(([x, y]) => {
+            cCtx.fillStyle = '#34d399';
+            cCtx.beginPath(); cCtx.arc(x, y, 4.5, 0, Math.PI * 2); cCtx.fill();
+          });
+        }
+
+        /* Customer Pin */
+        cCtx.fillStyle = '#fbbf24';
+        cCtx.beginPath(); cCtx.arc(px, py, 6.5, 0, Math.PI * 2); cCtx.fill();
+        cCtx.strokeStyle = '#070a12'; cCtx.lineWidth = 2; cCtx.stroke();
+
+        /* Contractor Drive HUD Map */
+        const dCtx = cContMap.getContext('2d');
+        const dw = cContMap.width, dh = cContMap.height;
+        drawMapBase(dCtx, dw, dh, false);
+
+        /* Pickup radius ring around contractor */
+        const cx = dw * 0.44, cy = dh * 0.58;
+        dCtx.strokeStyle = aaOnline ? 'rgba(52, 211, 153, 0.28)' : 'rgba(148, 163, 184, 0.18)';
+        dCtx.fillStyle = aaOnline ? 'rgba(52, 211, 153, 0.07)' : 'rgba(148, 163, 184, 0.04)';
+        dCtx.lineWidth = 1.5;
+        dCtx.beginPath(); dCtx.arc(cx, cy, 62, 0, Math.PI * 2); dCtx.fill(); dCtx.stroke();
+
+        if (aaState === 'CLAIMED') {
+          const tx = dw * 0.74, ty = dh * 0.30;
+          dCtx.strokeStyle = '#fbbf24';
+          dCtx.lineWidth = 3;
+          dCtx.setLineDash([7, 5]);
+          dCtx.beginPath(); dCtx.moveTo(cx, cy); dCtx.lineTo(dw * 0.56, dh * 0.36); dCtx.lineTo(tx, ty); dCtx.stroke();
+          dCtx.setLineDash([]);
+          dCtx.fillStyle = '#fbbf24';
+          dCtx.beginPath(); dCtx.arc(tx, ty, 6, 0, Math.PI * 2); dCtx.fill();
+        }
+
+        /* Contractor navigation chevron */
+        dCtx.save();
+        dCtx.translate(cx, cy);
+        dCtx.fillStyle = aaOnline ? '#38bdf8' : '#64748b';
+        dCtx.beginPath(); dCtx.moveTo(0, -10); dCtx.lineTo(8, 8); dCtx.lineTo(0, 4); dCtx.lineTo(-8, 8); dCtx.closePath();
+        dCtx.fill();
+        dCtx.restore();
+      }
+
+      /* Single rAF loop that only renders the currently active slide while visible */
+      let arenaVisible = true;
+      if ('IntersectionObserver' in window) {
+        const ioVis = new IntersectionObserver((entries) => {
+          entries.forEach(e => { arenaVisible = e.isIntersecting; });
+        }, { threshold: 0.05 });
+        ioVis.observe(document.getElementById('arena'));
+      }
+
+      function tickScreens(now) {
+        if (arenaVisible) {
+          if (activeSlide === 1) {
+            drawWebRTC(cT2Av, psActive, psCam, now, false);
+            drawWebRTC(cT3Av, psEscalated, psCam, now, true);
+            drawSentinelMap(now);
+            if (psActive && psT1Gps && Math.floor(now / 1200) !== Math.floor((now - 16) / 1200)) {
+              const jitter = (Math.sin(now * 0.002) * 0.0002).toFixed(4);
+              psT1Gps.innerHTML = 'BIOMETRIC: VERIFIED<br />GPS: ' + (15.1450 + Number(jitter)).toFixed(4) + ' N, 120.5887 E (&plusmn;5m)';
+            }
+          } else if (activeSlide === 2) {
+            drawAlistoMaps(now);
+          }
+        }
+        requestAnimationFrame(tickScreens);
+      }
+      requestAnimationFrame(tickScreens);
+    })();
 
     /* 5. Contact switcher + copy buttons */
     const missions = {
