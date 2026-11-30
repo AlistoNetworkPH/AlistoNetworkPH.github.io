@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Alisto Network PH | Software &amp; Platform Engineering</title>
   <meta name="description" content="Alisto Network PH builds custom ERPs, internal company communication tools, logistics systems, and awesome software in the Philippines. Two live platforms already shipped on self-funded R&amp;D." />
   <link rel="canonical" href="https://alistonetworkph.github.io/" />
@@ -662,6 +662,198 @@
       .browser-frame { position: relative; left: auto; width: 100%; transform: none !important; display: none; }
       .browser-frame.is-active { display: block; opacity: 1; }
     }
+
+    /* ---- MOBILE NAV DRAWER & COMPACT HUD ---- */
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-toggle {
+      display: none; width: 40px; height: 40px; border-radius: 10px;
+      border: 1px solid var(--border); background: rgba(15, 23, 42, 0.85);
+      align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+      flex-shrink: 0;
+    }
+    .nav-toggle span {
+      display: block; width: 18px; height: 2px; border-radius: 2px;
+      background: #e2e8f0; transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-nav {
+      border-top: 1px solid var(--border);
+      background: rgba(7, 10, 18, 0.96);
+    }
+    .mobile-nav-inner {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px; padding: 12px 0 14px;
+    }
+    .mobile-nav-inner a {
+      padding: 10px 12px; border-radius: 9px; font-size: 0.86rem; font-weight: 600;
+      color: #e2e8f0; background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+      text-align: center;
+    }
+    .mobile-nav-inner a:hover, .mobile-nav-inner a:active {
+      border-color: var(--sky); color: #fff;
+    }
+
+    .mobile-hud {
+      display: none; margin: 18px auto 0; max-width: 560px;
+      grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-align: left;
+    }
+
+    /* Safe-area support for notched phones (especially landscape) */
+    @supports (padding: max(0px)) {
+      .topbar, main, footer {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+      footer { padding-bottom: max(36px, env(safe-area-inset-bottom)); }
+    }
+
+    /* Tablet & Mobile (<= 1080px): reveal compact mobile telemetry */
+    @media (max-width: 1080px) {
+      .mobile-hud { display: grid; }
+    }
+
+    /* Switch 3-frame peek stage to zero-clip flow layout on phones/tablets AND mobile landscape */
+    @media (max-width: 960px), (max-height: 540px) and (orientation: landscape) {
+      .nav-links { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .arena-viewport { overflow: visible; padding: 4px 0 12px; }
+      .arena-track {
+        min-height: 0 !important;
+        width: min(1020px, 92vw);
+        margin: 0 auto;
+      }
+      .browser-frame {
+        position: relative; top: auto; left: auto; width: 100%;
+        transform: none !important; opacity: 1 !important; filter: none !important;
+        display: none;
+      }
+      .browser-frame.is-active { display: block; }
+      .arena-dash { min-height: 0; }
+    }
+
+    /* Mobile Portrait & Narrow Screens (<= 760px) */
+    @media (max-width: 760px) {
+      .container { width: min(1240px, 94vw); }
+      .topbar-inner { padding: 10px 0; gap: 10px; }
+      .nav-cta { padding: 8px 12px; font-size: 0.78rem; }
+
+      .hero { padding: 26px 0 18px; }
+      .hero-badge {
+        font-size: 0.64rem; padding: 6px 12px; border-radius: 12px;
+        line-height: 1.4; max-width: 100%;
+      }
+      .hero-logo-wrap { max-width: 330px; margin-bottom: 10px; }
+      .hero h1 { font-size: clamp(1.42rem, 6.4vw, 2rem); }
+      .hero-sub { font-size: 0.9rem; margin-bottom: 18px; }
+      .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; max-width: 360px; margin: 0 auto; }
+      .hero-actions a { width: 100%; padding: 12px 16px; }
+
+      .stage-section { padding: 8px 0 46px; }
+      .stage-controls { gap: 6px; margin-bottom: 14px; }
+      .stage-pill { padding: 8px 12px; font-size: 0.76rem; flex: 1 1 auto; justify-content: center; }
+
+      .browser-chrome { padding: 9px 12px; gap: 8px; }
+      .chrome-url { font-size: 0.65rem; padding: 3px 8px; }
+      .chrome-badge { font-size: 0.62rem; padding: 3px 7px; white-space: nowrap; }
+      .frame-body { padding: 12px; }
+
+      /* Turn Custom Systems sidebar into a compact 2x2 selector grid on mobile */
+      .dash-sidebar {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px; padding: 10px;
+      }
+      .sidebar-brand, .side-foot { grid-column: 1 / -1; }
+      .sidebar-brand { padding-bottom: 8px; margin-bottom: 0; }
+      .side-btn { padding: 9px 10px; font-size: 0.76rem; background: rgba(7, 10, 18, 0.55); border-color: var(--border); }
+      .side-foot { margin-top: 2px; padding-top: 8px; font-size: 0.7rem; }
+
+      .dash-banner { flex-direction: column; align-items: stretch; padding: 14px; gap: 12px; }
+      .dash-banner h3 { font-size: 1.05rem; }
+      .dash-banner .btn-primary { width: 100%; }
+
+      .platform-header { flex-direction: column; align-items: stretch; gap: 10px; padding-bottom: 12px; }
+      .platform-logo-box { width: 48px; height: 48px; }
+      .platform-id h3 { font-size: 1rem; }
+      .platform-controls { justify-content: space-between; }
+      .platform-controls .btn-primary { flex: 1; }
+
+      .sim-box { min-height: 0; padding: 12px; }
+      .radar-map { min-height: 96px; }
+      .kpi-tile { padding: 9px 10px; }
+      .kpi-num { font-size: 0.92rem; }
+
+      section.band { padding: 40px 0; }
+      .sec-head { margin-bottom: 20px; }
+      .vs-card, .lp-picker, .lp-readout, .comms-desk, .founder-card { padding: 16px; }
+      .lp-chip { font-size: 0.78rem; padding: 8px 10px; flex: 1 1 calc(50% - 8px); }
+      .lp-summary div { flex-direction: column; gap: 2px; }
+      .lp-summary span:last-child { text-align: left; }
+
+      .contact-row { flex-wrap: wrap; gap: 8px; font-size: 0.8rem; }
+      .copy-btn { padding: 6px 12px; }
+      .comms-brief { font-size: 0.72rem; overflow-wrap: anywhere; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .caffeine-pill { font-size: 0.64rem; padding: 6px 10px; flex-wrap: wrap; line-height: 1.35; }
+      .toast { left: 14px; right: 14px; bottom: 14px; text-align: center; }
+    }
+
+    /* Extra-narrow Portrait Phones (<= 400px) */
+    @media (max-width: 400px) {
+      .nav-brand-text { font-size: 0.82rem; }
+      .nav-brand-sub { font-size: 0.6rem; letter-spacing: 0.2em; }
+      .chrome-dots { display: none; }
+      .mobile-nav-inner { grid-template-columns: 1fr; }
+      .lp-chip { flex: 1 1 100%; }
+    }
+
+    /* Mobile Landscape Optimization (wide, short viewport e.g. 667x375 up to 932x430) */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .topbar { position: relative; }
+      .topbar-inner { padding: 8px 0; }
+      .mobile-nav-inner { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 0 10px; }
+      .mobile-nav-inner a { padding: 7px 6px; font-size: 0.74rem; }
+
+      .hero { padding: 16px 0 14px; }
+      .hero-badge { margin-bottom: 8px; font-size: 0.65rem; }
+      .hero-logo-wrap { max-width: 300px; margin-bottom: 6px; }
+      .hero h1 { font-size: clamp(1.35rem, 3.4vw, 1.85rem); margin-bottom: 8px; }
+      .hero-sub { font-size: 0.86rem; margin-bottom: 14px; }
+      .hero-actions { flex-direction: row; justify-content: center; max-width: none; }
+      .hero-actions a { width: auto; padding: 9px 14px; font-size: 0.82rem; }
+
+      .mobile-hud {
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+        max-width: 100%; margin-top: 14px;
+      }
+
+      .stage-section { padding: 6px 0 34px; }
+      .stage-controls { margin-bottom: 12px; }
+      .stage-pill { padding: 7px 12px; font-size: 0.78rem; flex: 0 1 auto; }
+
+      /* Keep landscape spacious with 2-column internal grids instead of tall 1-column stacks */
+      .arena-dash { grid-template-columns: 175px minmax(0, 1fr); gap: 12px; }
+      .dash-sidebar { display: flex; flex-direction: column; padding: 10px; }
+      .dash-banner { flex-direction: row; align-items: center; padding: 12px 14px; }
+      .dash-banner .btn-primary { width: auto; }
+      .dual-cards, .sim-grid-2, .vs-grid, .mission-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sim-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sim-box { min-height: 210px; padding: 11px; gap: 8px; }
+      .kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+      /* Founder sprite + bio side-by-side in landscape so both fit in viewport */
+      .founder-card { grid-template-columns: 270px minmax(0, 1fr); gap: 18px; padding: 16px; }
+      .founder-bio p { font-size: 0.86rem; margin-bottom: 8px; }
+
+      .launchpad-grid, .mission-layout { grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
+      section.band { padding: 34px 0; }
+      .toast { left: auto; right: 16px; bottom: 12px; max-width: 420px; }
+    }
+
   </style>
 </head>
 <body>
@@ -694,8 +886,22 @@
         <a href="#contact">Partner / Contact</a>
       </nav>
 
-      <a href="#contact" class="btn-primary">Talk to Us</a>
+      <div class="nav-actions">
+        <a href="#contact" class="btn-primary nav-cta">Talk to Us</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#arena">Live Demos</a>
+        <a href="#how-we-work">How We Work</a>
+        <a href="#founder">Founder</a>
+        <a href="#launchpad">Got an Idea?</a>
+        <a href="#contact">Partner / Contact</a>
+      </div>
+    </nav>
   </header>
 
   <!-- HERO + FLANKING HUD -->
@@ -768,6 +974,24 @@
           <div class="hero-actions">
             <a href="#arena" class="btn-primary">Try the Interactive Demos</a>
             <a href="#contact" class="btn-ghost">Partner or Request a Build</a>
+          </div>
+          <div class="mobile-hud" aria-label="Studio Quick Stats">
+            <div class="hud-row">
+              <div class="hud-label"><span>R&amp;D</span><span class="hud-val emerald">100% SELF</span></div>
+              <div class="hud-bars"><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span></div>
+            </div>
+            <div class="hud-row">
+              <div class="hud-label"><span>LIVE</span><span class="hud-val">02 &bull; #3 WIP</span></div>
+              <div class="hud-bars"><span class="hud-bar on"></span><span class="hud-bar on"></span><span class="hud-bar half-wip"></span><span class="hud-bar"></span></div>
+            </div>
+            <div class="hud-row">
+              <div class="hud-label"><span>STATUS</span><span class="hud-val amber">PRE-INCORP</span></div>
+              <div class="hud-bars"><span class="hud-bar amber"></span><span class="hud-bar amber"></span><span class="hud-bar"></span><span class="hud-bar"></span></div>
+            </div>
+            <div class="hud-row">
+              <div class="hud-label"><span>BASE</span><span class="hud-val emerald">PH</span></div>
+              <div class="hud-bars"><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span></div>
+            </div>
           </div>
         </div>
 
@@ -1789,6 +2013,70 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         pill.classList.toggle('wired', lv.wired);
         showToast(lv.msg);
       });
+    })();
+
+
+    /* 8. Mobile Navigation Drawer + Touch Swipe + Dynamic Arena Height */
+    (() => {
+      const toggle = document.getElementById('nav-toggle');
+      const mNav = document.getElementById('mobile-nav');
+      if (toggle && mNav) {
+        function closeNav() {
+          toggle.setAttribute('aria-expanded', 'false');
+          mNav.hidden = true;
+        }
+        toggle.addEventListener('click', () => {
+          const open = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+          mNav.hidden = open;
+        });
+        mNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 960 && window.innerHeight > 540) closeNav();
+        });
+      }
+
+      /* Keep desktop 3-frame track tall enough for active window without clipping */
+      const track = document.querySelector('.arena-track');
+      const viewport = document.querySelector('.arena-viewport');
+      function syncArenaHeight() {
+        if (!track) return;
+        const isFlow = window.matchMedia('(max-width: 960px), (max-height: 540px) and (orientation: landscape)').matches;
+        if (isFlow) {
+          track.style.minHeight = '';
+          return;
+        }
+        const active = track.querySelector('.browser-frame.is-active');
+        if (active) {
+          track.style.minHeight = (active.offsetHeight + 16) + 'px';
+        }
+      }
+      window.addEventListener('resize', syncArenaHeight);
+      window.addEventListener('orientationchange', () => setTimeout(syncArenaHeight, 140));
+      document.querySelectorAll('.stage-pill, [data-build], .browser-frame').forEach(el => {
+        el.addEventListener('click', () => setTimeout(syncArenaHeight, 60));
+      });
+      setTimeout(syncArenaHeight, 120);
+
+      /* Horizontal touch swipe between the 3 showcase windows on mobile */
+      if (viewport) {
+        let touchX = 0;
+        let touchY = 0;
+        viewport.addEventListener('touchstart', (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          touchX = e.touches[0].clientX;
+          touchY = e.touches[0].clientY;
+        }, { passive: true });
+        viewport.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - touchX;
+          const dy = e.changedTouches[0].clientY - touchY;
+          if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            setSlide(activeSlide + (dx < 0 ? 1 : -1));
+            setTimeout(syncArenaHeight, 60);
+          }
+        }, { passive: true });
+      }
     })();
 
   })();
