@@ -1233,6 +1233,280 @@
       box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.75), 0 0 22px rgba(0, 242, 254, 0.28) !important;
     }
 
+
+    /* ---- MOBILE UX & SECTION CLARITY OVERHAUL ---- */
+    section.stage-section,
+    section.band {
+      position: relative;
+      border-top: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    section.stage-section::before,
+    section.band::before {
+      content: "";
+      position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      width: min(680px, 86%); height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), transparent);
+      pointer-events: none;
+    }
+    section#arena {
+      background:
+        radial-gradient(ellipse at top center, rgba(2, 132, 199, 0.14), transparent 58%),
+        #060b16;
+      padding-top: 28px;
+      padding-bottom: 48px;
+    }
+    section#how-we-work,
+    section#launchpad {
+      background: linear-gradient(180deg, #0d1628 0%, #091120 100%);
+    }
+    section#founder {
+      background:
+        radial-gradient(ellipse at top center, rgba(251, 191, 36, 0.08), transparent 52%),
+        #050912;
+    }
+    section#founder::before {
+      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.55), transparent);
+    }
+    section#contact {
+      background:
+        radial-gradient(ellipse at top center, rgba(16, 185, 129, 0.1), transparent 52%),
+        #050912;
+    }
+    section#contact::before {
+      background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.55), transparent);
+    }
+
+    .sec-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      margin-bottom: 12px;
+    }
+    #founder .sec-eyebrow {
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.36);
+    }
+    #contact .sec-eyebrow {
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.36);
+    }
+
+    /* High-visibility Platform Switcher Dock (What We Build / Project Sentinel / Alisto App) */
+    .stage-switcher-shell {
+      width: min(860px, 94vw);
+      margin: 0 auto 18px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(9, 15, 29, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), 0 0 26px rgba(2, 132, 199, 0.14);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .stage-switcher-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 0 2px;
+    }
+    .stage-switcher-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.08em; color: #e2e8f0;
+    }
+    .switcher-pulse {
+      width: 8px; height: 8px; border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      flex-shrink: 0;
+    }
+    .switcher-count {
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #ffffff; font-size: 0.68rem;
+    }
+    .stage-nav-btns { display: inline-flex; gap: 6px; }
+    .stage-arrow-btn {
+      padding: 5px 11px; border-radius: 8px; cursor: pointer;
+      background: #101b33; border: 1px solid rgba(148, 163, 184, 0.34);
+      color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .stage-arrow-btn:hover {
+      border-color: var(--sky); background: rgba(2, 132, 199, 0.28); color: #fff;
+    }
+
+    .stage-switcher-shell .stage-controls {
+      margin: 0 !important;
+      width: 100%;
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .stage-switcher-shell .stage-pill {
+      width: 100%;
+      justify-content: center;
+      padding: 11px 12px !important;
+      border-radius: 11px !important;
+      background: #0f1a30 !important;
+      border: 1px solid rgba(148, 163, 184, 0.34) !important;
+      color: #e2e8f0 !important;
+      font-weight: 700 !important;
+      font-size: 0.82rem !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: all 0.16s ease;
+    }
+    .stage-switcher-shell .stage-pill:hover {
+      border-color: rgba(56, 189, 248, 0.65) !important;
+      color: #ffffff !important;
+      background: #142340 !important;
+    }
+    .stage-switcher-shell .stage-pill.active[data-slide="0"] {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.56), rgba(56, 189, 248, 0.24)) !important;
+      border-color: #38bdf8 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.7), 0 0 22px rgba(0, 242, 254, 0.26) !important;
+    }
+    .stage-switcher-shell .stage-pill.active[data-slide="1"] {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.52), rgba(239, 68, 68, 0.22)) !important;
+      border-color: #f87171 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.7), 0 0 22px rgba(239, 68, 68, 0.26) !important;
+    }
+    .stage-switcher-shell .stage-pill.active[data-slide="2"] {
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.54), rgba(16, 185, 129, 0.22)) !important;
+      border-color: #34d399 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.7), 0 0 22px rgba(16, 185, 129, 0.26) !important;
+    }
+
+    /* High-visibility "What We Build" 4-option selector */
+    .build-tabs-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--amber); margin-bottom: 8px;
+    }
+    .build-tabs-grid {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .build-tabs-grid .side-btn {
+      width: 100%;
+      background: #0f1a30 !important;
+      border: 1px solid rgba(148, 163, 184, 0.34) !important;
+      color: #e2e8f0 !important;
+      font-weight: 700 !important;
+      padding: 11px 12px !important;
+      border-radius: 10px !important;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .build-tabs-grid .side-btn:hover {
+      border-color: rgba(56, 189, 248, 0.65) !important;
+      color: #ffffff !important;
+    }
+    .build-tabs-grid .side-btn.active {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.56), rgba(56, 189, 248, 0.26)) !important;
+      border-color: #38bdf8 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.72), 0 0 20px rgba(0, 242, 254, 0.24) !important;
+    }
+
+    /* ---- MOBILE PORTRAIT CLARITY & DE-CLUTTER (<= 760px) ---- */
+    @media (max-width: 760px) {
+      section.band { padding: 48px 0 !important; }
+      section#arena { padding: 24px 0 44px !important; }
+      .sec-head { margin-bottom: 22px !important; }
+      .sec-head h2 { font-size: 1.38rem !important; line-height: 1.24; }
+      .sec-head p { font-size: 0.88rem !important; line-height: 1.55; }
+
+      .stage-switcher-shell {
+        width: 94vw; padding: 10px; border-radius: 14px; margin-bottom: 14px;
+      }
+      .stage-switcher-label { font-size: 0.64rem; gap: 6px; }
+      .stage-arrow-btn { padding: 5px 9px; font-size: 0.68rem; }
+      .stage-switcher-shell .stage-controls { gap: 6px; }
+      .stage-switcher-shell .stage-pill {
+        padding: 10px 6px !important;
+        font-size: 0.73rem !important;
+        line-height: 1.2;
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+      }
+
+      /* 2x2 unmistakable button grid for What We Build options */
+      .build-tabs-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      .build-tabs-grid .side-btn {
+        font-size: 0.76rem !important;
+        padding: 10px 10px !important;
+        text-align: left;
+      }
+
+      /* Cleaner frame chrome & calmer card spacing */
+      .chrome-dots { display: none !important; }
+      .browser-chrome { padding: 10px 12px !important; gap: 8px; }
+      .vs-grid { gap: 14px !important; }
+      .vs-card, .lp-picker, .lp-readout, .comms-desk, .founder-card {
+        border-color: rgba(148, 163, 184, 0.24);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      }
+      .mission-grid { gap: 12px !important; }
+      .mission-card { padding: 16px !important; }
+    }
+
+    @media (max-width: 400px) {
+      .stage-switcher-shell .stage-pill { font-size: 0.68rem !important; padding: 9px 4px !important; }
+      .build-tabs-grid .side-btn { font-size: 0.72rem !important; padding: 9px 8px !important; }
+    }
+
+    /* ---- MOBILE LANDSCAPE CLARITY & ANTI-SQUISH (short wide phones) ---- */
+    @media (max-height: 520px) and (orientation: landscape) {
+      section.band { padding: 38px 0 !important; }
+      section#arena { padding: 18px 0 36px !important; }
+
+      .stage-switcher-shell {
+        width: min(920px, 94vw);
+        padding: 8px 10px;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .stage-switcher-shell .stage-pill {
+        flex-direction: row;
+        padding: 8px 10px !important;
+        font-size: 0.76rem !important;
+      }
+
+      /* 4-across crisp horizontal tab bar for What We Build on landscape phones */
+      .build-tabs-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+      }
+      .build-tabs-grid .side-btn {
+        font-size: 0.72rem !important;
+        padding: 8px 9px !important;
+      }
+
+      /* Prevent 3 cramped phone columns in Sentinel demo: 2-up top + wide command console bottom */
+      .dev-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      .dev-grid-3 > :last-child {
+        grid-column: 1 / -1;
+      }
+      .device-screen { min-height: 240px !important; }
+      .chrome-dots { display: none !important; }
+      .founder-card { grid-template-columns: 0.9fr 1.1fr !important; gap: 16px !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1394,7 +1668,19 @@
     <!-- 3-WINDOW SHOWCASE STAGE -->
     <section id="arena" class="stage-section">
       <div class="container">
-        <div class="stage-controls" role="tablist" aria-label="Platform Switcher">
+        <div class="stage-switcher-shell">
+          <div class="stage-switcher-head">
+            <div class="stage-switcher-label">
+              <span class="switcher-pulse" aria-hidden="true"></span>
+              <span>LIVE DEMOS &bull; TAP TO SWITCH</span>
+              <span class="switcher-count" id="stage-counter">1 / 3</span>
+            </div>
+            <div class="stage-nav-btns">
+              <button type="button" class="stage-arrow-btn" id="stage-prev" aria-label="Previous showcase">&lsaquo; Prev</button>
+              <button type="button" class="stage-arrow-btn" id="stage-next" aria-label="Next showcase">Next &rsaquo;</button>
+            </div>
+          </div>
+          <div class="stage-controls" role="tablist" aria-label="Platform Switcher">
           <button class="stage-pill active" data-slide="0" role="tab" aria-selected="true">
             <span class="pill-dot" style="background: var(--cyan);"></span>
             01 &bull; What We Build
@@ -1407,6 +1693,7 @@
             <span class="pill-dot" style="background: var(--emerald);"></span>
             03 &bull; Alisto App (Live)
           </button>
+        </div>
         </div>
       </div>
 
@@ -1429,11 +1716,14 @@
                       <div class="sidebar-sub">Pick a build type</div>
                     </div>
                   </div>
-                  <button class="side-btn active" data-build="erp">Custom ERP <span>&rsaquo;</span></button>
+                  <div class="build-tabs-label">PICK A SOLUTION TO PREVIEW (4)</div>
+              <div class="build-tabs-grid">
+<button class="side-btn active" data-build="erp">Custom ERP <span>&rsaquo;</span></button>
                   <button class="side-btn" data-build="comms">Company Comms <span>&rsaquo;</span></button>
                   <button class="side-btn" data-build="logistics">Logistics &amp; Fleet <span>&rsaquo;</span></button>
                   <button class="side-btn" data-build="awesome">Awesome Platforms <span>&rsaquo;</span></button>
-                  <div class="side-foot">
+              </div>
+<div class="side-foot">
                     <strong>Direct Engineering</strong>
                     Architected by DA Cortez with a handpicked specialist team. No middlemen.
                   </div>
@@ -3491,6 +3781,45 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       });
 
       syncGate();
+    })();
+
+
+    /* 10. Platform Switcher Prev/Next Buttons & Live Counter Sync */
+    (() => {
+      const pills = Array.from(document.querySelectorAll('.stage-pill'));
+      const prevBtn = document.getElementById('stage-prev');
+      const nextBtn = document.getElementById('stage-next');
+      const counterEl = document.getElementById('stage-counter');
+      if (!pills.length) return;
+
+      function currentIndex() {
+        const active = pills.find(p => p.classList.contains('active'));
+        return active ? Number(active.dataset.slide || 0) : 0;
+      }
+
+      function syncCounter() {
+        if (counterEl) counterEl.textContent = (currentIndex() + 1) + ' / ' + pills.length;
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          const target = (currentIndex() - 1 + pills.length) % pills.length;
+          pills[target].click();
+          syncCounter();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          const target = (currentIndex() + 1) % pills.length;
+          pills[target].click();
+          syncCounter();
+        });
+      }
+
+      /* Keep counter synced across pill clicks, frame clicks, and mobile touch swipes */
+      const obs = new MutationObserver(syncCounter);
+      pills.forEach(p => obs.observe(p, { attributes: true, attributeFilter: ['class'] }));
+      syncCounter();
     })();
 
   })();
