@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alisto Network PH — Software Foundry &amp; Venture Studio</title>
-  <meta name="description" content="Alisto Network PH is a Philippine software and platform engineering studio building custom ERPs, internal communications, logistics systems, and live civic-commercial platforms—100% self-funded and built before the paperwork." />
+  <title>Alisto Network PH | Software &amp; Platform Engineering</title>
+  <meta name="description" content="Alisto Network PH builds custom ERPs, internal company communication tools, logistics systems, and awesome software in the Philippines. Two live platforms already shipped on self-funded R&amp;D." />
   <link rel="canonical" href="https://alistonetworkph.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Alisto Network PH — Built Before the Paperwork" />
-  <meta property="og:description" content="Custom ERPs, company communications, logistics engines, and two production-ready platforms already live in the wild. Seeking strategic partners and enterprise clients." />
+  <meta property="og:title" content="Alisto Network PH | Shipped First. Paperwork Later." />
+  <meta property="og:description" content="Custom ERPs, company communications, logistics engines, and two live platforms already built on self-funded R&amp;D. Open for strategic partnerships and custom builds." />
   <meta property="og:url" content="https://alistonetworkph.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#070a12" />
@@ -21,7 +21,7 @@
     "email": "AlistoNetworkPH@gmail.com",
     "telephone": "+63-949-194-0357",
     "areaServed": "PH",
-    "description": "Independent Philippine software foundry and venture studio (pre-incorporation) specializing in custom ERP, internal communications, logistics systems, Project Sentinel, and Alisto App."
+    "description": "Independent Philippine software and platform engineering studio (pre-incorporation) building custom ERPs, internal communications, logistics tools, Project Sentinel, and Alisto App."
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -66,11 +66,11 @@
 
     .container { width: min(1240px, 92vw); margin: 0 auto; }
 
-    /* ---- FLOATING NAV ---- */
+    /* ---- TOP BAR ---- */
     .topbar {
       position: sticky; top: 0; z-index: 60;
       backdrop-filter: blur(14px);
-      background: rgba(7, 10, 18, 0.76);
+      background: rgba(7, 10, 18, 0.78);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
@@ -93,51 +93,60 @@
       padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.86rem;
       color: #06101c;
       background: linear-gradient(135deg, var(--cyan), var(--sky));
-      box-shadow: 0 0 24px rgba(0, 242, 254, 0.28);
+      box-shadow: 0 0 24px rgba(0, 242, 254, 0.26);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 32px rgba(0, 242, 254, 0.45); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 32px rgba(0, 242, 254, 0.42); }
     .btn-ghost {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.86rem;
-      color: var(--text); background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border);
+      color: var(--text); background: rgba(15, 23, 42, 0.82); border: 1px solid var(--border);
       transition: border-color 0.18s ease, background 0.18s ease;
     }
     .btn-ghost:hover { border-color: var(--border-hi); background: rgba(30, 41, 59, 0.9); }
 
-    /* ---- HERO WITH FLANKING TELEMETRY HUD ---- */
+    /* ---- HERO & FLANKING HUD ---- */
     .hero { padding: 42px 0 28px; text-align: center; position: relative; }
     .hero-grid {
-      display: grid; grid-template-columns: 220px minmax(0, 1fr) 220px;
+      display: grid; grid-template-columns: 230px minmax(0, 1fr) 230px;
       align-items: center; gap: 20px;
     }
     .hud-cluster {
       display: flex; flex-direction: column; gap: 10px; text-align: left;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--muted);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; color: var(--muted);
     }
     .hud-cluster.right { text-align: right; }
     .hud-row {
-      display: flex; flex-direction: column; gap: 4px;
+      display: flex; flex-direction: column; gap: 5px;
       padding: 8px 10px; border-radius: 8px;
-      background: rgba(12, 18, 32, 0.62); border: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(12, 18, 32, 0.64); border: 1px solid rgba(148, 163, 184, 0.12);
     }
-    .hud-label { display: flex; justify-content: space-between; gap: 8px; letter-spacing: 0.06em; }
+    .hud-label { display: flex; justify-content: space-between; gap: 8px; letter-spacing: 0.05em; }
     .hud-val { color: var(--sky); font-weight: 700; }
     .hud-val.amber { color: var(--amber); }
     .hud-val.emerald { color: var(--emerald); }
     .hud-bars { display: flex; gap: 4px; height: 4px; }
     .hud-cluster.right .hud-bars { justify-content: flex-end; }
     .hud-bar { height: 100%; border-radius: 2px; background: rgba(148, 163, 184, 0.22); flex: 1; }
-    .hud-bar.on { background: var(--sky); box-shadow: 0 0 8px rgba(56, 189, 248, 0.6); }
+    .hud-bar.on { background: var(--sky); box-shadow: 0 0 8px rgba(56, 189, 248, 0.55); }
     .hud-bar.amber { background: var(--amber); box-shadow: 0 0 8px rgba(251, 191, 36, 0.5); }
     .hud-bar.emerald { background: var(--emerald); box-shadow: 0 0 8px rgba(52, 211, 153, 0.5); }
+    @keyframes wipBlink {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    /* Half-filled bar for the 2.5 platform build meter */
+    .hud-bar.half-wip {
+      background: linear-gradient(90deg, var(--amber) 0% 50%, rgba(148, 163, 184, 0.22) 50% 100%);
+      animation: wipBlink 1.8s infinite ease-in-out;
+    }
 
     .hero-logo-wrap { max-width: 480px; margin: 0 auto 12px; }
     .hero-logo-wrap svg { width: 100%; height: auto; display: block; }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.07em;
       color: var(--amber); background: rgba(251, 191, 36, 0.09); border: 1px solid rgba(251, 191, 36, 0.28);
     }
     .hero-dot {
@@ -146,14 +155,14 @@
     }
     .hero h1 {
       font-family: 'Orbitron', sans-serif; font-weight: 900;
-      font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+      font-size: clamp(1.7rem, 3.5vw, 2.75rem);
       line-height: 1.12; letter-spacing: 0.02em; margin-bottom: 12px;
       background: linear-gradient(180deg, #ffffff 15%, #93c5fd 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero-sub {
-      max-width: 680px; margin: 0 auto 22px; color: var(--muted);
-      font-size: clamp(0.95rem, 1.4vw, 1.06rem);
+      max-width: 660px; margin: 0 auto 22px; color: var(--muted);
+      font-size: clamp(0.95rem, 1.35vw, 1.04rem);
     }
     .hero-sub strong { color: #e2e8f0; }
     .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -194,7 +203,7 @@
     .ps-wave-2 { animation: psWaveExpand 1.8s infinite cubic-bezier(0.1, 0.7, 0.1, 1) 0.6s; }
     .ps-reticle { animation: psReticleSpin 12s linear infinite; }
 
-    /* ---- ALISTO APP LOGO ANIMATIONS (TRIGGERED VIA .aa-animate) ---- */
+    /* ---- ALISTO APP LOGO ANIMATIONS (TRIGGERED ON REVEAL) ---- */
     @keyframes aaDraw { to { stroke-dashoffset: 0; } }
     @keyframes aaRipple {
       0% { transform: scale(0.12); opacity: 0.95; }
@@ -219,7 +228,7 @@
     .aa-animate .aa-ring-2 { animation: aaRipple 3s infinite ease-out 1.5s; }
     .aa-animate .aa-logotype { animation: aaBounceIn 0.9s ease-out 1.2s forwards; }
 
-    /* ---- 3-FRAME PEEK ARENA STAGE ---- */
+    /* ---- 3-WINDOW SHOWCASE STAGE ---- */
     .stage-section { padding: 14px 0 68px; position: relative; }
     .stage-controls {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
@@ -239,7 +248,7 @@
     .pill-dot { width: 8px; height: 8px; border-radius: 50%; }
 
     .arena-viewport { position: relative; width: 100%; overflow: hidden; padding: 8px 0 18px; }
-    .arena-track { position: relative; max-width: 1520px; margin: 0 auto; min-height: 605px; }
+    .arena-track { position: relative; max-width: 1520px; margin: 0 auto; min-height: 600px; }
     .browser-frame {
       position: absolute; top: 0; left: 50%;
       width: min(1020px, 92vw);
@@ -254,10 +263,9 @@
     .browser-frame.is-active { transform: translateX(-50%) scale(1); opacity: 1; z-index: 20; filter: none; }
     .browser-frame.is-prev { transform: translateX(-146%) scale(0.9); opacity: 0.42; z-index: 10; filter: saturate(0.65); cursor: pointer; }
     .browser-frame.is-next { transform: translateX(46%) scale(0.9); opacity: 0.42; z-index: 10; filter: saturate(0.65); cursor: pointer; }
-    .browser-frame.is-prev:hover, .browser-frame.is-next:hover { opacity: 0.7; border-color: var(--sky); }
+    .browser-frame.is-prev:hover, .browser-frame.is-next:hover { opacity: 0.72; border-color: var(--sky); }
     .browser-frame.is-prev .frame-body, .browser-frame.is-next .frame-body { pointer-events: none; }
 
-    /* Browser Top Chrome */
     .browser-chrome {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 11px 16px; background: #0e1627; border-bottom: 1px solid var(--border);
@@ -282,9 +290,9 @@
     .badge-red { color: #fca5a5; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); }
     .badge-emerald { color: var(--emerald); background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.32); }
 
-    /* ---- ARENA INTERNAL LAYOUT ---- */
+    /* ---- WINDOW INTERNAL LAYOUT ---- */
     .frame-body { padding: 18px; }
-    .arena-dash { display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 16px; min-height: 508px; }
+    .arena-dash { display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 16px; min-height: 500px; }
     .dash-sidebar {
       background: rgba(15, 23, 42, 0.76); border: 1px solid var(--border);
       border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
@@ -322,7 +330,7 @@
       font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
       letter-spacing: 0.1em; color: var(--sky); text-transform: uppercase; margin-bottom: 4px;
     }
-    .dash-banner h3 { font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 5px; }
+    .dash-banner h3 { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 800; color: #fff; margin-bottom: 5px; }
     .dash-banner p { font-size: 0.84rem; color: #cbd5e1; max-width: 490px; }
 
     .dual-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -342,10 +350,10 @@
 
     .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     .kpi-tile { padding: 11px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.86); border: 1px solid var(--border); }
-    .kpi-num { font-family: 'Orbitron', sans-serif; font-size: 1.02rem; font-weight: 800; color: #fff; }
+    .kpi-num { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 800; color: #fff; }
     .kpi-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
 
-    /* ---- PLATFORM SANDBOX WINDOWS ---- */
+    /* ---- PLATFORM SANDBOXES ---- */
     .platform-header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
@@ -366,7 +374,7 @@
     .sim-box {
       padding: 14px; border-radius: 12px;
       background: rgba(15, 23, 42, 0.82); border: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 10px; min-height: 272px;
+      display: flex; flex-direction: column; gap: 10px; min-height: 270px;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .sim-box.alert-red { border-color: rgba(239, 68, 68, 0.75); box-shadow: 0 0 24px rgba(239, 68, 68, 0.18); }
@@ -423,31 +431,29 @@
     }
     .svc-pill.active { color: var(--amber); border-color: var(--amber); background: rgba(251, 191, 36, 0.1); }
 
-    /* ---- SECTIONS BELOW STAGE ---- */
-    section.band { padding: 58px 0; border-top: 1px solid rgba(148, 163, 184, 0.1); }
-    .sec-head { max-width: 700px; margin-bottom: 28px; }
+    /* ---- LOWER SECTIONS ---- */
+    section.band { padding: 56px 0; border-top: 1px solid rgba(148, 163, 184, 0.1); }
+    .sec-head { max-width: 700px; margin-bottom: 26px; }
     .sec-eyebrow {
       font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700;
       letter-spacing: 0.12em; color: var(--sky); text-transform: uppercase; margin-bottom: 8px;
     }
-    .sec-head h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.35rem, 2.5vw, 2rem); font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .sec-head h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.35rem, 2.4vw, 1.95rem); font-weight: 800; color: #fff; margin-bottom: 8px; }
     .sec-head p { color: var(--muted); font-size: 0.95rem; }
 
-    /* Foundry Advantage Split */
     .vs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .vs-card { padding: 24px; border-radius: var(--radius); background: var(--bg-card); border: 1px solid var(--border); }
     .vs-card.alisto {
       border-color: rgba(56, 189, 248, 0.42);
       background: radial-gradient(circle at top right, rgba(2, 132, 199, 0.16), transparent 55%), var(--bg-card);
     }
-    .vs-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.04rem; margin-bottom: 14px; }
+    .vs-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.02rem; margin-bottom: 14px; }
     .vs-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; color: #cbd5e1; }
     .vs-list li { display: flex; gap: 10px; align-items: flex-start; }
     .vs-mark { font-family: 'JetBrains Mono', monospace; font-weight: 700; flex-shrink: 0; }
     .vs-mark.bad { color: #f87171; }
     .vs-mark.good { color: var(--emerald); }
 
-    /* Mission Selector + Direct Comms Desk */
     .mission-layout { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: start; }
     .mission-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .mission-card {
@@ -523,7 +529,7 @@
 </head>
 <body>
 
-  <!-- FLOATING NAV -->
+  <!-- TOP BAR -->
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="nav-brand" aria-label="Alisto Network PH Home">
@@ -544,30 +550,30 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#arena">Live Arena</a>
-        <a href="#foundry">How We Build</a>
-        <a href="#mission">Partnerships</a>
+        <a href="#arena">Live Demos</a>
+        <a href="#how-we-work">How We Work</a>
+        <a href="#contact">Partner / Contact</a>
       </nav>
 
-      <a href="#mission" class="btn-primary">Start a Conversation</a>
+      <a href="#contact" class="btn-primary">Talk to Us</a>
     </div>
   </header>
 
-  <!-- HERO + FLANKING TELEMETRY -->
+  <!-- HERO + FLANKING HUD -->
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
-        <aside class="hud-cluster" aria-label="Venture Status">
+        <aside class="hud-cluster" aria-label="Build Status">
           <div class="hud-row">
             <div class="hud-label"><span>R&amp;D FUNDING</span><span class="hud-val emerald">100% SELF</span></div>
             <div class="hud-bars"><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span></div>
           </div>
           <div class="hud-row">
-            <div class="hud-label"><span>LIVE PLATFORMS</span><span class="hud-val">02 SHIPPED</span></div>
-            <div class="hud-bars"><span class="hud-bar on"></span><span class="hud-bar on"></span><span class="hud-bar on"></span><span class="hud-bar"></span></div>
+            <div class="hud-label"><span>LIVE PLATFORMS</span><span class="hud-val">02 SHIPPED &bull; #3 WIP</span></div>
+            <div class="hud-bars"><span class="hud-bar on"></span><span class="hud-bar on"></span><span class="hud-bar half-wip"></span><span class="hud-bar"></span></div>
           </div>
           <div class="hud-row">
-            <div class="hud-label"><span>VAPORWARE</span><span class="hud-val amber">0.00%</span></div>
+            <div class="hud-label"><span>PITCH-DECK FLUFF</span><span class="hud-val amber">0.00%</span></div>
             <div class="hud-bars"><span class="hud-bar"></span><span class="hud-bar"></span><span class="hud-bar"></span><span class="hud-bar"></span></div>
           </div>
         </aside>
@@ -575,7 +581,7 @@
         <div>
           <div class="hero-badge">
             <span class="hero-dot"></span>
-            PRE-INCORPORATION &bull; SELF-FUNDED R&amp;D &bull; SEEKING STRATEGIC PARTNERS
+            PRE-INCORPORATION &bull; SELF-FUNDED R&amp;D &bull; OPEN TO STRATEGIC PARTNERS
           </div>
 
           <div class="hero-logo-wrap">
@@ -616,40 +622,40 @@
             </svg>
           </div>
 
-          <h1>BUILT BEFORE THE PAPERWORK.</h1>
+          <h1>SHIPPED FIRST. PAPERWORK LATER.</h1>
           <p class="hero-sub">
-            We engineer <strong>custom ERPs, company communication tools, logistics platforms, and bespoke software</strong>—without the 12-layer agency circus. Two production platforms are already live; now we're opening doors for strategic partners and enterprise builds.
+            We design and build <strong>custom ERPs, internal company comms, logistics systems, and awesome software</strong> from scratch. Two production platforms are already live on self-funded R&amp;D, and we are now open for strategic partnerships and custom builds.
           </p>
           <div class="hero-actions">
-            <a href="#arena" class="btn-primary">Test-Drive the Live Arena</a>
-            <a href="#mission" class="btn-ghost">Partner or Commission a Build</a>
+            <a href="#arena" class="btn-primary">Try the Interactive Demos</a>
+            <a href="#contact" class="btn-ghost">Partner or Request a Build</a>
           </div>
         </div>
 
-        <aside class="hud-cluster right" aria-label="Engineering Stack">
+        <aside class="hud-cluster right" aria-label="Company Info">
           <div class="hud-row">
-            <div class="hud-label"><span class="hud-val">PRE-INCORP</span><span>ENTITY</span></div>
+            <div class="hud-label"><span class="hud-val">PRE-INCORP</span><span>STATUS</span></div>
             <div class="hud-bars"><span class="hud-bar amber"></span><span class="hud-bar amber"></span><span class="hud-bar"></span><span class="hud-bar"></span></div>
           </div>
           <div class="hud-row">
-            <div class="hud-label"><span class="hud-val">CUSTOM ERP / OPS</span><span>FOCUS</span></div>
+            <div class="hud-label"><span class="hud-val">ERP / COMMS / OPS</span><span>FOCUS</span></div>
             <div class="hud-bars"><span class="hud-bar on"></span><span class="hud-bar on"></span><span class="hud-bar on"></span><span class="hud-bar on"></span></div>
           </div>
           <div class="hud-row">
-            <div class="hud-label"><span class="hud-val emerald">CENTRAL LUZON, PH</span><span>BASE</span></div>
-            <div class="hud-bars"><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar"></span></div>
+            <div class="hud-label"><span class="hud-val emerald">PH</span><span>BASE</span></div>
+            <div class="hud-bars"><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span><span class="hud-bar emerald"></span></div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- 3-FRAME PEEK ARENA STAGE -->
+    <!-- 3-WINDOW SHOWCASE STAGE -->
     <section id="arena" class="stage-section">
       <div class="container">
-        <div class="stage-controls" role="tablist" aria-label="Platform Showcase Switcher">
+        <div class="stage-controls" role="tablist" aria-label="Platform Switcher">
           <button class="stage-pill active" data-slide="0" role="tab" aria-selected="true">
             <span class="pill-dot" style="background: var(--cyan);"></span>
-            01 &bull; Custom Software Foundry
+            01 &bull; What We Build
           </button>
           <button class="stage-pill" data-slide="1" role="tab" aria-selected="false">
             <span class="pill-dot" style="background: var(--red);"></span>
@@ -665,75 +671,75 @@
       <div class="arena-viewport">
         <div class="arena-track">
 
-          <!-- WINDOW 0: CUSTOM SOFTWARE FOUNDRY -->
+          <!-- WINDOW 0: CUSTOM SOFTWARE BUILDS -->
           <article class="browser-frame is-active" data-frame="0">
             <div class="browser-chrome">
               <div class="chrome-dots"><span></span><span></span><span></span></div>
-              <div class="chrome-url">alistonetworkph.github.io / custom-software-foundry</div>
-              <span class="chrome-badge badge-cyan">INTERACTIVE SPEC</span>
+              <div class="chrome-url">alistonetworkph.github.io / custom-builds</div>
+              <span class="chrome-badge badge-cyan">INTERACTIVE PREVIEW</span>
             </div>
             <div class="frame-body">
               <div class="arena-dash">
                 <div class="dash-sidebar">
                   <div class="sidebar-brand">
                     <div>
-                      <div class="sidebar-title">Software Foundry</div>
-                      <div class="sidebar-sub">Pick a system to preview</div>
+                      <div class="sidebar-title">Custom Systems</div>
+                      <div class="sidebar-sub">Pick a build type</div>
                     </div>
                   </div>
-                  <button class="side-btn active" data-foundry="erp">Custom ERP <span>&rsaquo;</span></button>
-                  <button class="side-btn" data-foundry="comms">Company Comms <span>&rsaquo;</span></button>
-                  <button class="side-btn" data-foundry="logistics">Logistics &amp; Fleet <span>&rsaquo;</span></button>
-                  <button class="side-btn" data-foundry="bespoke">Bespoke Platforms <span>&rsaquo;</span></button>
+                  <button class="side-btn active" data-build="erp">Custom ERP <span>&rsaquo;</span></button>
+                  <button class="side-btn" data-build="comms">Company Comms <span>&rsaquo;</span></button>
+                  <button class="side-btn" data-build="logistics">Logistics &amp; Fleet <span>&rsaquo;</span></button>
+                  <button class="side-btn" data-build="awesome">Awesome Platforms <span>&rsaquo;</span></button>
                   <div class="side-foot">
-                    <strong>Principal-Led Cell</strong>
-                    Architected directly by DA Cortez + handpicked specialists. Zero junior bait-and-switch.
+                    <strong>Direct Engineering</strong>
+                    Architected by DA Cortez with a handpicked specialist team. No middlemen.
                   </div>
                 </div>
 
                 <div class="dash-main">
                   <div class="dash-banner">
                     <div>
-                      <div class="dash-kicker" id="f-kicker">CUSTOM ENTERPRISE RESOURCE PLANNING</div>
-                      <h3 id="f-title">ERP Built Around How You Actually Work</h3>
-                      <p id="f-desc">Stop duct-taping five overpriced subscriptions together. We architect unified inventory, billing, payroll-ready ledgers, and role-locked approvals tailored to Philippine operations.</p>
+                      <div class="dash-kicker" id="f-kicker">CUSTOM ERP</div>
+                      <h3 id="f-title">ERP Built Around Your Actual Ops</h3>
+                      <p id="f-desc">Inventory, billing, purchasing, and role-based approvals shaped around how your company actually runs instead of forcing your team into rigid templates.</p>
                     </div>
-                    <button class="btn-primary" id="f-cta" style="flex-shrink:0;">Scope This Build</button>
+                    <button class="btn-primary" id="f-cta" style="flex-shrink:0;">Discuss This Build</button>
                   </div>
 
                   <div class="dual-cards">
                     <div class="module-card">
-                      <h4 id="f-c1-title">Core Operational Modules</h4>
-                      <p id="f-c1-desc">Multi-branch stock control, automated purchase orders, supplier ledgers, and real-time P&amp;L dashboards without spreadsheet chaos.</p>
+                      <h4 id="f-c1-title">Daily Operations</h4>
+                      <p id="f-c1-desc">Multi-branch stock tracking, purchase orders, supplier balances, and clean financial reports without chasing broken spreadsheets.</p>
                       <div class="tag-row" id="f-c1-tags">
-                        <span class="mini-tag">Inventory + COGS</span>
-                        <span class="mini-tag">Role-Locked Approvals</span>
+                        <span class="mini-tag">Inventory</span>
+                        <span class="mini-tag">Approvals</span>
                         <span class="mini-tag">Audit Exports</span>
                       </div>
                     </div>
                     <div class="module-card">
-                      <h4 id="f-c2-title">Security &amp; Deployment Posture</h4>
-                      <p id="f-c2-desc">Row-level access isolation, hardened web/Android clients, automated backups, and lean hosting that doesn't burn cash while idle.</p>
+                      <h4 id="f-c2-title">Built to Stay Fast &amp; Lean</h4>
+                      <p id="f-c2-desc">Role-isolated data access, native Android or web interfaces, automated backups, and lean cloud hosting that does not bleed cash.</p>
                       <div class="tag-row" id="f-c2-tags">
-                        <span class="mini-tag">Zero-Leak Builds</span>
-                        <span class="mini-tag">Native Android + Web</span>
+                        <span class="mini-tag">Web + Android</span>
+                        <span class="mini-tag">Role Isolation</span>
                         <span class="mini-tag">Low OpEx</span>
                       </div>
                     </div>
                   </div>
 
                   <div class="kpi-strip">
-                    <div class="kpi-tile"><div class="kpi-num" id="f-k1">100%</div><div class="kpi-lbl" id="f-l1">Tailored Workflow</div></div>
-                    <div class="kpi-tile"><div class="kpi-num" id="f-k2">0</div><div class="kpi-lbl" id="f-l2">Per-Seat SaaS Tax</div></div>
-                    <div class="kpi-tile"><div class="kpi-num" id="f-k3">24/7</div><div class="kpi-lbl" id="f-l3">Cloud-Static Uptime</div></div>
-                    <div class="kpi-tile"><div class="kpi-num" id="f-k4">Direct</div><div class="kpi-lbl" id="f-l4">To Chief Architect</div></div>
+                    <div class="kpi-tile"><div class="kpi-num" id="f-k1">100%</div><div class="kpi-lbl" id="f-l1">Custom Fit</div></div>
+                    <div class="kpi-tile"><div class="kpi-num" id="f-k2">0</div><div class="kpi-lbl" id="f-l2">Per-Seat Fees</div></div>
+                    <div class="kpi-tile"><div class="kpi-num" id="f-k3">24/7</div><div class="kpi-lbl" id="f-l3">Cloud Uptime</div></div>
+                    <div class="kpi-tile"><div class="kpi-num" id="f-k4">Direct</div><div class="kpi-lbl" id="f-l4">Architect Access</div></div>
                   </div>
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- WINDOW 1: PROJECT SENTINEL (PLAYABLE SANDBOX) -->
+          <!-- WINDOW 1: PROJECT SENTINEL -->
           <article class="browser-frame is-next" data-frame="1">
             <div class="browser-chrome">
               <div class="chrome-dots"><span></span><span></span><span></span></div>
@@ -770,11 +776,11 @@
                   </div>
                   <div>
                     <h3>Project Sentinel</h3>
-                    <p>3-tier autonomous emergency rescue dispatch &bull; PHP 0.00 cost to public responders</p>
+                    <p>3-tier emergency rescue dispatch &bull; PHP 0.00 cost to public responders</p>
                   </div>
                 </div>
                 <div class="platform-controls">
-                  <span class="chrome-badge badge-cyan">INTERACTIVE EMULATION</span>
+                  <span class="chrome-badge badge-cyan">PLAYABLE EMULATION</span>
                   <a href="https://devprojectsentinel.github.io/Project-Sentinel/" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Live Portal &nearr;</a>
                 </div>
               </div>
@@ -782,17 +788,17 @@
               <div class="sim-grid-3">
                 <div class="sim-box" id="ps-t1-box">
                   <div class="sim-head"><span>TIER 1 &bull; CITIZEN BYOD</span><span class="sim-status" id="ps-t1-st">STANDBY</span></div>
-                  <p style="font-size:0.78rem;color:var(--muted);">Trigger a sandboxed alert to watch the 3-tier pipeline fire—zero real alarms sent.</p>
+                  <p style="font-size:0.78rem;color:var(--muted);">Fire a fake alert below to watch how all 3 tiers react. No real alarms are triggered.</p>
                   <button class="sim-action-btn btn-red" id="ps-trigger-sos">Trigger Standard SOS</button>
                   <button class="sim-action-btn btn-amber" id="ps-trigger-silent">Trigger Silent Duress</button>
-                  <button class="sim-action-btn btn-slate" id="ps-reset">Reset Simulation</button>
+                  <button class="sim-action-btn btn-slate" id="ps-reset">Reset Demo</button>
                 </div>
 
                 <div class="sim-box" id="ps-t2-box">
                   <div class="sim-head"><span>TIER 2 &bull; GUARDHOUSE KIOSK</span><span class="sim-status" id="ps-t2-st">MONITORING</span></div>
-                  <div class="sim-log" id="ps-t2-log">Waiting for Tier 1 alert. 30s auto-escalation guard armed.</div>
+                  <div class="sim-log" id="ps-t2-log">Waiting for a Tier 1 alert. 30-second auto-escalation timer is armed.</div>
                   <button class="sim-action-btn btn-emerald" id="ps-dispatch-btn" disabled>Verify &amp; Dispatch to Station</button>
-                  <div style="font-size:0.72rem;color:var(--muted);margin-top:auto;">Includes hot-seat shift handover, remote cam toggle, and local audit capture.</div>
+                  <div style="font-size:0.72rem;color:var(--muted);margin-top:auto;">Built with hot-seat shift handover, remote camera switch, and local audit capture.</div>
                 </div>
 
                 <div class="sim-box" id="ps-t3-box">
@@ -800,20 +806,20 @@
                   <div class="radar-map">
                     <div class="radar-pin" id="ps-pin"></div>
                   </div>
-                  <div class="sim-log" id="ps-t3-log">Strict escalation isolation active. Unverified alerts stay at Tier 2.</div>
+                  <div class="sim-log" id="ps-t3-log">Station view stays clean until Tier 2 verifies or the 30s timer runs out.</div>
                 </div>
               </div>
 
               <div class="kpi-strip">
                 <div class="kpi-tile"><div class="kpi-num">3 Tiers</div><div class="kpi-lbl">BYOD &rarr; Kiosk &rarr; Command</div></div>
-                <div class="kpi-tile"><div class="kpi-num">PHP 0.00</div><div class="kpi-lbl">Public Agency Cost</div></div>
-                <div class="kpi-tile"><div class="kpi-num">Kotlin</div><div class="kpi-lbl">Hardened Android APKs</div></div>
-                <div class="kpi-tile"><div class="kpi-num">24/7</div><div class="kpi-lbl">Keyless Maps + Static Cloud</div></div>
+                <div class="kpi-tile"><div class="kpi-num">PHP 0.00</div><div class="kpi-lbl">Cost to Public Units</div></div>
+                <div class="kpi-tile"><div class="kpi-num">Kotlin</div><div class="kpi-lbl">Native Android APKs</div></div>
+                <div class="kpi-tile"><div class="kpi-num">24/7</div><div class="kpi-lbl">Static Cloud + Maps</div></div>
               </div>
             </div>
           </article>
 
-          <!-- WINDOW 2: ALISTO APP (PLAYABLE SANDBOX) -->
+          <!-- WINDOW 2: ALISTO APP -->
           <article class="browser-frame is-prev" data-frame="2">
             <div class="browser-chrome">
               <div class="chrome-dots"><span></span><span></span><span></span></div>
@@ -833,24 +839,24 @@
                   </div>
                   <div>
                     <h3>Alisto App</h3>
-                    <p>Hyper-local skills marketplace &bull; Dual native Android APKs + atomic dispatch</p>
+                    <p>Local skills marketplace &bull; Customer + Contractor Android APKs</p>
                   </div>
                 </div>
                 <div class="platform-controls">
-                  <span class="chrome-badge badge-cyan">INTERACTIVE EMULATION</span>
+                  <span class="chrome-badge badge-cyan">PLAYABLE EMULATION</span>
                   <a href="https://alistonetworkph.github.io/AlistoApp/" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Live Portal &nearr;</a>
                 </div>
               </div>
 
               <div class="sim-grid-2">
                 <div class="sim-box" id="aa-cust-box">
-                  <div class="sim-head"><span>CUSTOMER APK &bull; BOOKING FLOW</span><span class="sim-status" id="aa-cust-st">READY</span></div>
+                  <div class="sim-head"><span>CUSTOMER APK &bull; BOOKING</span><span class="sim-status" id="aa-cust-st">READY</span></div>
                   <div class="service-pills" id="aa-svc-list">
                     <button class="svc-pill active" data-svc="Aircon Cleaning" data-fare="850">Aircon Cleaning (PHP 850)</button>
                     <button class="svc-pill" data-svc="Electrical Repair" data-fare="650">Electrical (PHP 650)</button>
                     <button class="svc-pill" data-svc="Plumbing Fix" data-fare="700">Plumbing (PHP 700)</button>
                   </div>
-                  <div class="sim-log" id="aa-cust-log">Idempotency key armed. Pick a service and place a test booking.</div>
+                  <div class="sim-log" id="aa-cust-log">Pick a service and place a test booking. Double-tap guard is active.</div>
                   <div style="display:flex;gap:8px;margin-top:auto;">
                     <button class="sim-action-btn btn-emerald" id="aa-book-btn">Place Booking</button>
                     <button class="sim-action-btn btn-slate" id="aa-reset-btn" style="width:auto;padding:10px 14px;">Reset</button>
@@ -859,17 +865,17 @@
 
                 <div class="sim-box" id="aa-cont-box">
                   <div class="sim-head"><span>CONTRACTOR APK + LEDGER</span><span class="sim-status ok" id="aa-cont-st">ONLINE &bull; AUTO</span></div>
-                  <div class="sim-log" id="aa-cont-log">Waiting for nearby OPEN_PENDING dispatch offers...</div>
-                  <button class="sim-action-btn btn-amber" id="aa-claim-btn" disabled>Claim Job (Atomic Lock)</button>
-                  <div class="sim-log" id="aa-ledger-log" style="color:var(--emerald);">Ledger status: PHP 0.00 net float drift (paired append-only rows).</div>
+                  <div class="sim-log" id="aa-cont-log">Waiting for nearby open bookings...</div>
+                  <button class="sim-action-btn btn-amber" id="aa-claim-btn" disabled>Claim Job (Single-Winner Lock)</button>
+                  <div class="sim-log" id="aa-ledger-log" style="color:var(--emerald);">Ledger check: PHP 0.00 drift (paired append-only entries).</div>
                 </div>
               </div>
 
               <div class="kpi-strip">
                 <div class="kpi-tile"><div class="kpi-num">2 APKs</div><div class="kpi-lbl">Customer + Contractor</div></div>
                 <div class="kpi-tile"><div class="kpi-num">API 36</div><div class="kpi-lbl">R8-Hardened Kotlin</div></div>
-                <div class="kpi-tile"><div class="kpi-num">Atomic</div><div class="kpi-lbl">Single-Winner Dispatch</div></div>
-                <div class="kpi-tile"><div class="kpi-num">PHP 0.00</div><div class="kpi-lbl">Ledger Float Drift</div></div>
+                <div class="kpi-tile"><div class="kpi-num">Atomic</div><div class="kpi-lbl">No Double Claims</div></div>
+                <div class="kpi-tile"><div class="kpi-num">PHP 0.00</div><div class="kpi-lbl">Ledger Drift</div></div>
               </div>
             </div>
           </article>
@@ -878,78 +884,78 @@
       </div>
     </section>
 
-    <!-- HOW WE BUILD -->
-    <section id="foundry" class="band">
+    <!-- HOW WE WORK -->
+    <section id="how-we-work" class="band">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-eyebrow">THE FOUNDRY ADVANTAGE</div>
-          <h2>Skip the 12-Layer Agency Circus.</h2>
-          <p>Every platform and custom enterprise system is designed directly by Chief Systems Architect <strong>DA Cortez</strong> alongside a handpicked specialist engineering cell. We proved the model with our own money first—now we build for partners who value working software over decorative slide decks.</p>
+          <div class="sec-eyebrow">HOW WE WORK</div>
+          <h2>No Agency Bloat. Just Working Software.</h2>
+          <p>Systems architecture and development are handled directly by <strong>DA Cortez</strong> together with a handpicked specialist team. We self-funded our R&amp;D to ship two real platforms before even filing incorporation papers, because working code speaks louder than pitch decks.</p>
         </div>
 
         <div class="vs-grid">
           <div class="vs-card">
-            <h3>Typical Software Agencies</h3>
+            <h3>Usual Software Vendors</h3>
             <ul class="vs-list">
-              <li><span class="vs-mark bad">[x]</span><span>Senior pitch team disappears the day after you sign the retainer.</span></li>
-              <li><span class="vs-mark bad">[x]</span><span>Months of "discovery workshops" before a single real screen compiles.</span></li>
-              <li><span class="vs-mark bad">[x]</span><span>Bloated cloud servers that rack up monthly bills even at 2 AM with zero traffic.</span></li>
-              <li><span class="vs-mark bad">[x]</span><span>Off-the-shelf SaaS templates forcing your staff to change how your business runs.</span></li>
+              <li><span class="vs-mark bad">[x]</span><span>The senior people who pitched you vanish right after the downpayment.</span></li>
+              <li><span class="vs-mark bad">[x]</span><span>Months of meetings and wireframes before anything actually compiles.</span></li>
+              <li><span class="vs-mark bad">[x]</span><span>Heavy servers racking up monthly bills even at 2 AM with zero traffic.</span></li>
+              <li><span class="vs-mark bad">[x]</span><span>Off-the-shelf software that forces your staff to work backwards.</span></li>
             </ul>
           </div>
 
           <div class="vs-card alisto">
             <h3>Alisto Network PH</h3>
             <ul class="vs-list">
-              <li><span class="vs-mark good">[+]</span><span>Direct access to the Chief Systems Architect and a vetted specialist cell from sprint one.</span></li>
-              <li><span class="vs-mark good">[+]</span><span>Two live, compiled platforms already in the wild—proof before incorporation.</span></li>
-              <li><span class="vs-mark good">[+]</span><span>Lean, hardened architecture (R8-obfuscated Android, zero-leak static edges, RLS-locked data).</span></li>
-              <li><span class="vs-mark good">[+]</span><span>Custom ERPs, internal company comms, and logistics workflows built around your real ops.</span></li>
+              <li><span class="vs-mark good">[+]</span><span>Direct access to the systems architect and the people actually building your system.</span></li>
+              <li><span class="vs-mark good">[+]</span><span>Two finished platforms already live online before incorporation.</span></li>
+              <li><span class="vs-mark good">[+]</span><span>Lean, hardened builds across native Android APKs, web consoles, and locked databases.</span></li>
+              <li><span class="vs-mark good">[+]</span><span>Custom ERPs, company comms, logistics tools, and awesome software built around your real ops.</span></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE MISSION & PARTNERSHIP DESK -->
-    <section id="mission" class="band">
+    <!-- CONTACT & PARTNERSHIPS -->
+    <section id="contact" class="band">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-eyebrow">CHOOSE YOUR MISSION</div>
-          <h2>Let's Build—Or Incorporate Together.</h2>
-          <p>Select what brings you here and our direct comms desk will prep the brief for you. No automated gatekeepers, no ticket queues.</p>
+          <div class="sec-eyebrow">GET IN TOUCH</div>
+          <h2>Build With Us or Partner Up.</h2>
+          <p>Pick what you have in mind to pre-fill an email, or just call or text us directly. No ticket queues or bots.</p>
         </div>
 
         <div class="mission-layout">
-          <div class="mission-grid" role="radiogroup" aria-label="Partnership Track">
+          <div class="mission-grid" role="radiogroup" aria-label="Inquiry Type">
             <button class="mission-card active" data-mission="custom">
               <span class="mission-tag">ENTERPRISE BUILD</span>
-              <h3>Commission Custom Software</h3>
-              <p>Custom ERPs, internal company comms, logistics &amp; dispatch engines, or bespoke web/Android tools.</p>
+              <h3>Custom Software</h3>
+              <p>Custom ERPs, internal company comms, logistics tools, or awesome web and Android apps.</p>
             </button>
             <button class="mission-card" data-mission="partner">
               <span class="mission-tag">PRE-INCORPORATION</span>
-              <h3>Co-Incorporation &amp; Strategic Partner</h3>
-              <p>Join forces on corporate formation, governance, capital, or commercial scaling of the studio.</p>
+              <h3>Strategic Partnership</h3>
+              <p>Partner with us on corporate registration, funding, or scaling the company together.</p>
             </button>
             <button class="mission-card" data-mission="sentinel">
-              <span class="mission-tag">CIVIC / INSTITUTIONAL</span>
+              <span class="mission-tag">PUBLIC SAFETY</span>
               <h3>Project Sentinel Pilot</h3>
-              <p>Onboard schools, private estates, barangays, or LGU response units onto autonomous rescue dispatch.</p>
+              <p>Roll out rescue dispatch for a school, private estate, barangay, or LGU response unit.</p>
             </button>
             <button class="mission-card" data-mission="alisto">
-              <span class="mission-tag">MARKETPLACE ROLLOUT</span>
-              <h3>Alisto App Commercial Alliance</h3>
-              <p>Regional service-network expansion, contractor onboarding, or local commercial partnerships.</p>
+              <span class="mission-tag">LOCAL SERVICES</span>
+              <h3>Alisto App Rollout</h3>
+              <p>Regional expansion, service provider onboarding, or local commercial partnerships.</p>
             </button>
           </div>
 
-          <aside class="comms-desk" aria-label="Direct Contact Desk">
-            <div class="comms-title">Direct Comms Terminal</div>
-            <div class="comms-brief" id="comms-brief">SUBJECT: Custom Software Inquiry — Alisto Network PH
-TRACK: Enterprise ERP / Comms / Logistics Build
+          <aside class="comms-desk" aria-label="Direct Contact">
+            <div class="comms-title">Direct Contact</div>
+            <div class="comms-brief" id="comms-brief">SUBJECT: Custom Software Inquiry - Alisto Network PH
+TOPIC: ERP / Company Comms / Logistics / Awesome Software
 
-Hi DA, we'd like to discuss a custom software build for our operations...</div>
+Hi DA, we'd like to talk about a custom build for our team...</div>
 
             <div class="contact-row">
               <span>AlistoNetworkPH@gmail.com</span>
@@ -961,7 +967,7 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
             </div>
 
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
-              <a id="mailto-cta" href="mailto:AlistoNetworkPH@gmail.com?subject=Custom%20Software%20Inquiry%20%E2%80%94%20Alisto%20Network%20PH" class="btn-primary" style="flex:1;">Open Pre-Filled Email</a>
+              <a id="mailto-cta" href="mailto:AlistoNetworkPH@gmail.com?subject=Custom%20Software%20Inquiry%20-%20Alisto%20Network%20PH" class="btn-primary" style="flex:1;">Send Pre-Filled Email</a>
               <a href="tel:+639491940357" class="btn-ghost">Call / Text</a>
             </div>
           </aside>
@@ -973,8 +979,8 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong style="color:#fff;">Alisto Network PH</strong> &bull; Central Luzon, Philippines<br />
-        <span>Independent systems engineering venture currently in pre-incorporation &amp; pre-registration (100% self-funded R&amp;D).</span>
+        <strong style="color:#fff;">Alisto Network PH</strong> &bull; Philippines<br />
+        <span>Independent software studio currently pre-incorporation and pre-registration. All R&amp;D to date is self-funded.</span>
       </div>
       <div class="footer-links">
         <a href="https://devprojectsentinel.github.io/Project-Sentinel/" target="_blank" rel="noopener noreferrer">Project Sentinel Portal</a>
@@ -997,7 +1003,7 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
       toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
     }
 
-    /* ---- 1. 3-FRAME PEEK ARENA CAROUSEL ---- */
+    /* 1. 3-window showcase switcher */
     let activeSlide = 0;
     const frames = Array.from(document.querySelectorAll('.browser-frame'));
     const pills = Array.from(document.querySelectorAll('.stage-pill'));
@@ -1043,63 +1049,63 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
       io.observe(document.getElementById('arena'));
     }
 
-    /* ---- 2. CUSTOM SOFTWARE FOUNDRY CONFIGURATOR ---- */
-    const foundryData = {
+    /* 2. Custom software preview tabs */
+    const buildData = {
       erp: {
-        kicker: 'CUSTOM ENTERPRISE RESOURCE PLANNING',
-        title: 'ERP Built Around How You Actually Work',
-        desc: 'Stop duct-taping five overpriced subscriptions together. We architect unified inventory, billing, payroll-ready ledgers, and role-locked approvals tailored to Philippine operations.',
-        c1t: 'Core Operational Modules',
-        c1d: 'Multi-branch stock control, automated purchase orders, supplier ledgers, and real-time P&L dashboards without spreadsheet chaos.',
-        c1tags: ['Inventory + COGS', 'Role-Locked Approvals', 'Audit Exports'],
-        c2t: 'Security & Deployment Posture',
-        c2d: 'Row-level access isolation, hardened web/Android clients, automated backups, and lean hosting that does not burn cash while idle.',
-        c2tags: ['Zero-Leak Builds', 'Native Android + Web', 'Low OpEx'],
-        kpis: [['100%', 'Tailored Workflow'], ['0', 'Per-Seat SaaS Tax'], ['24/7', 'Cloud-Static Uptime'], ['Direct', 'To Chief Architect']]
+        kicker: 'CUSTOM ERP',
+        title: 'ERP Built Around Your Actual Ops',
+        desc: 'Inventory, billing, purchasing, and role-based approvals shaped around how your company actually runs instead of forcing your team into rigid templates.',
+        c1t: 'Daily Operations',
+        c1d: 'Multi-branch stock tracking, purchase orders, supplier balances, and clean financial reports without chasing broken spreadsheets.',
+        c1tags: ['Inventory', 'Approvals', 'Audit Exports'],
+        c2t: 'Built to Stay Fast & Lean',
+        c2d: 'Role-isolated data access, native Android or web interfaces, automated backups, and lean cloud hosting that does not bleed cash.',
+        c2tags: ['Web + Android', 'Role Isolation', 'Low OpEx'],
+        kpis: [['100%', 'Custom Fit'], ['0', 'Per-Seat Fees'], ['24/7', 'Cloud Uptime'], ['Direct', 'Architect Access']]
       },
       comms: {
-        kicker: 'INTERNAL COMPANY COMMUNICATIONS',
-        title: 'Private Dispatch, Alerts & Team Comms You Own',
-        desc: 'Keep operational directives, shift handovers, field escalations, and incident logs off scattered personal chat apps—inside one auditable, role-segregated system.',
-        c1t: 'Operational Channels',
-        c1d: 'Priority broadcast alerts, branch-to-HQ escalation queues, shift handover ledgers, and timestamped acknowledgement trails.',
-        c1tags: ['Shift Handover', 'Priority Alerts', 'Role Isolation'],
-        c2t: 'Built For Real Field Conditions',
-        c2d: 'Optimized for low-bandwidth mobile data across Android fleets and desktop command consoles without bloated video-call overhead.',
-        c2tags: ['Mobile Data Ready', 'Web + Android', 'Full Audit Trail'],
-        kpis: [['Zero', 'Chat App Leakage'], ['Live', 'Shift Handover Log'], ['RLS', 'Role-Isolated Data'], ['Owned', 'Your Infrastructure']]
+        kicker: 'COMPANY COMMUNICATIONS',
+        title: 'Private Team Comms & Internal Dispatch',
+        desc: 'Move shift handovers, operational directives, incident reports, and branch escalations off personal chat apps and into one private system your company owns.',
+        c1t: 'Structured Channels',
+        c1d: 'Priority alerts, branch-to-HQ queues, shift handover logs, and timestamped read confirmations.',
+        c1tags: ['Shift Handover', 'Priority Alerts', 'Escalation Logs'],
+        c2t: 'Ready for Field Teams',
+        c2d: 'Lightweight enough for regular mobile data on Android phones and clean enough for desktop control rooms.',
+        c2tags: ['Low Bandwidth', 'Android + Web', 'Full History'],
+        kpis: [['Private', 'Company Owned'], ['Live', 'Shift Logs'], ['Scoped', 'Role Access'], ['Fast', 'Mobile Ready']]
       },
       logistics: {
-        kicker: 'LOGISTICS, FLEET & FIELD DISPATCH',
-        title: 'Real-Time Routing, Proof of Delivery & Fleet Ops',
-        desc: 'Track riders, technicians, or delivery trucks with atomic job assignment, keyless live maps, automated status checkpoints, and clean settlement ledgers.',
-        c1t: 'Dispatch & Tracking Engine',
-        c1d: 'Single-winner claim locks prevent double-booking, while live presence heartbeats keep active fleet availability accurate.',
-        c1tags: ['Atomic Dispatch', 'Keyless Live Maps', 'Proof of Delivery'],
-        c2t: 'Financial Reconciliation',
-        c2d: 'Append-only trip and COD ledgers reconcile driver remittances and partner payouts down to the centavo.',
-        c2tags: ['Zero-Drift Ledger', 'Offline Tolerant', 'CSV / XLS Exports'],
-        kpis: [['0', 'Double Assignments'], ['Keyless', 'OSM + Satellite'], ['Live', 'Fleet Heartbeat'], ['Exact', 'Centavo Ledgers']]
+        kicker: 'LOGISTICS & FLEET',
+        title: 'Live Dispatch, Tracking & Remittance',
+        desc: 'Assign riders, technicians, or trucks with conflict-free booking locks, live maps without recurring map API fees, and exact daily settlement logs.',
+        c1t: 'Fleet & Job Control',
+        c1d: 'One-winner job claims stop double bookings while live presence checks keep your active roster accurate.',
+        c1tags: ['Atomic Claims', 'Keyless Maps', 'Status Tracking'],
+        c2t: 'Clean Remittances',
+        c2d: 'Append-only trip and COD ledgers track collections and payouts down to the centavo.',
+        c2tags: ['Zero-Drift Ledger', 'CSV / XLS Export', 'Driver Logs'],
+        kpis: [['0', 'Double Bookings'], ['Free', 'OSM + Satellite'], ['Live', 'Fleet Status'], ['Exact', 'Centavo Ledgers']]
       },
-      bespoke: {
-        kicker: 'BESPOKE PLATFORMS & VENTURE BUILDS',
-        title: 'Got an Operational Bottleneck? We Architect the Fix.',
-        desc: 'From multi-tier marketplaces and kiosk wrappers to executive analytics portals, we take gnarly operational ideas from whiteboard architecture to hardened release.',
-        c1t: 'Full-Lifecycle Ownership',
-        c1d: 'Database schema design, RPC security boundaries, native Android Kotlin packaging, CI/CD release verification, and zero-downtime rollout.',
-        c1tags: ['PostgreSQL + RPC', 'Android Kotlin', 'CI/CD Hardened'],
-        c2t: 'Flexible Engagement Models',
-        c2d: 'Commission a fixed-scope custom build or explore a strategic venture partnership when the platform has broader market legs.',
-        c2tags: ['Fixed-Scope Build', 'Strategic Equity', 'PH-Grounded'],
-        kpis: [['End-to-End', 'Schema to APK'], ['R8', 'Release Hardening'], ['Rapid', 'Sprint Cadence'], ['No Fluff', 'Working Code First']]
+      awesome: {
+        kicker: 'AWESOME PLATFORMS',
+        title: "Have a Tricky Idea? Let's Build It Properly.",
+        desc: 'Marketplaces, kiosk systems, field apps, or internal company tools. We handle the whole chain from database schema to compiled Android APKs and live deployment.',
+        c1t: 'Full-Stack Delivery',
+        c1d: 'Database design, secure server functions, native Android Kotlin apps, web portals, and automated release checks.',
+        c1tags: ['PostgreSQL', 'Android Kotlin', 'Static Web'],
+        c2t: 'Flexible Setup',
+        c2d: 'Hire us for a scoped custom build, or talk to us about a strategic partnership if the platform has bigger commercial legs.',
+        c2tags: ['Custom Build', 'Joint Venture', 'PH-Based'],
+        kpis: [['Full', 'Schema to APK'], ['R8', 'Hardened Builds'], ['Direct', 'No Account Reps'], ['Real', 'Working Code']]
       }
     };
 
-    const foundryBtns = Array.from(document.querySelectorAll('[data-foundry]'));
-    function renderFoundry(key) {
-      const d = foundryData[key];
+    const buildBtns = Array.from(document.querySelectorAll('[data-build]'));
+    function renderBuild(key) {
+      const d = buildData[key];
       if (!d) return;
-      foundryBtns.forEach(b => b.classList.toggle('active', b.dataset.foundry === key));
+      buildBtns.forEach(b => b.classList.toggle('active', b.dataset.build === key));
       document.getElementById('f-kicker').textContent = d.kicker;
       document.getElementById('f-title').textContent = d.title;
       document.getElementById('f-desc').textContent = d.desc;
@@ -1114,13 +1120,13 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
         document.getElementById('f-l' + (i + 1)).textContent = pair[1];
       });
     }
-    foundryBtns.forEach(b => b.addEventListener('click', () => renderFoundry(b.dataset.foundry)));
+    buildBtns.forEach(b => b.addEventListener('click', () => renderBuild(b.dataset.build)));
     document.getElementById('f-cta').addEventListener('click', () => {
       selectMission('custom');
-      document.getElementById('mission').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     });
 
-    /* ---- 3. PROJECT SENTINEL 3-TIER SIMULATOR ---- */
+    /* 3. Project Sentinel 3-tier demo */
     let psTimer = null;
     let psSec = 30;
     const psT1Box = document.getElementById('ps-t1-box');
@@ -1141,8 +1147,8 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
       psT1St.textContent = 'STANDBY'; psT1St.className = 'sim-status';
       psT2St.textContent = 'MONITORING'; psT2St.className = 'sim-status';
       psT3St.textContent = 'CLEAR'; psT3St.className = 'sim-status';
-      psT2Log.textContent = 'Waiting for Tier 1 alert. 30s auto-escalation guard armed.';
-      psT3Log.textContent = 'Strict escalation isolation active. Unverified alerts stay at Tier 2.';
+      psT2Log.textContent = 'Waiting for a Tier 1 alert. 30-second auto-escalation timer is armed.';
+      psT3Log.textContent = 'Station view stays clean until Tier 2 verifies or the 30s timer runs out.';
       psDispatchBtn.disabled = true;
       psPin.classList.remove('active');
     }
@@ -1156,7 +1162,7 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
       psT3Box.classList.add('alert-red');
       psT3St.textContent = 'DISPATCH ACTIVE'; psT3St.className = 'sim-status live';
       psPin.classList.add('active');
-      psT3Log.textContent = reason + ' -> Pin locked on Station Command map. Nearest PNP/EMS unit notified (PHP 0.00 public cost).';
+      psT3Log.textContent = reason + ' -> Pin dropped on Station Command map. Nearest PNP/EMS unit alerted (PHP 0.00 public cost).';
     }
 
     function triggerSentinel(modeLabel) {
@@ -1166,12 +1172,12 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
       psT2Box.classList.add('alert-red');
       psT2St.textContent = 'TRIAGE 30s'; psT2St.className = 'sim-status live';
       psDispatchBtn.disabled = false;
-      psT2Log.textContent = 'INCOMING ' + modeLabel + ' -> A/V feed live on Guardhouse Kiosk. Auto-escalating in 30s unless cleared.';
-      psT3Log.textContent = 'Isolated: Tier 3 remains clean until Tier 2 dispatches or 30s timer expires.';
+      psT2Log.textContent = 'INCOMING ' + modeLabel + ' -> Live A/V feed active on Guardhouse Kiosk. Auto-escalating in 30s unless cleared.';
+      psT3Log.textContent = 'Isolated: Tier 3 stays clean until Tier 2 dispatches or the 30s timer expires.';
       psTimer = setInterval(() => {
         psSec -= 1;
         if (psSec <= 0) {
-          escalateToTier3('30s Dead-Man Timer Expired');
+          escalateToTier3('30s Auto-Escalation Triggered');
         } else {
           psT2St.textContent = 'TRIAGE ' + psSec + 's';
         }
@@ -1183,7 +1189,7 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
     document.getElementById('ps-dispatch-btn').addEventListener('click', () => escalateToTier3('Guard Verified & Dispatched'));
     document.getElementById('ps-reset').addEventListener('click', resetSentinel);
 
-    /* ---- 4. ALISTO APP LIVE BOOKING & LEDGER SIMULATOR ---- */
+    /* 4. Alisto App booking & ledger demo */
     let selectedSvc = { name: 'Aircon Cleaning', fare: 850 };
     let openJobId = null;
     const svcPills = Array.from(document.querySelectorAll('.svc-pill'));
@@ -1209,9 +1215,9 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
       aaContBox.classList.remove('alert-emerald');
       aaCustSt.textContent = 'READY'; aaCustSt.className = 'sim-status';
       aaContSt.textContent = 'ONLINE • AUTO'; aaContSt.className = 'sim-status ok';
-      aaCustLog.textContent = 'Idempotency key armed. Pick a service and place a test booking.';
-      aaContLog.textContent = 'Waiting for nearby OPEN_PENDING dispatch offers...';
-      aaLedgerLog.textContent = 'Ledger status: PHP 0.00 net float drift (paired append-only rows).';
+      aaCustLog.textContent = 'Pick a service and place a test booking. Double-tap guard is active.';
+      aaContLog.textContent = 'Waiting for nearby open bookings...';
+      aaLedgerLog.textContent = 'Ledger check: PHP 0.00 drift (paired append-only entries).';
       aaBookBtn.disabled = false;
       aaClaimBtn.disabled = true;
     }
@@ -1222,10 +1228,10 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
       aaClaimBtn.disabled = false;
       aaCustBox.classList.add('alert-emerald');
       aaCustSt.textContent = 'OPEN_PENDING'; aaCustSt.className = 'sim-status ok';
-      aaCustLog.textContent = openJobId + ' placed (' + selectedSvc.name + ' • PHP ' + selectedSvc.fare + '). Broadcasting to online contractors...';
+      aaCustLog.textContent = openJobId + ' placed (' + selectedSvc.name + ' / PHP ' + selectedSvc.fare + '). Sending to nearby online contractors...';
       aaContBox.classList.add('alert-emerald');
       aaContSt.textContent = 'OFFER RECEIVED'; aaContSt.className = 'sim-status live';
-      aaContLog.textContent = 'NEW OFFER ' + openJobId + ': ' + selectedSvc.name + ' (PHP ' + selectedSvc.fare + '). Tap Claim to acquire atomic lock.';
+      aaContLog.textContent = 'NEW JOB ' + openJobId + ': ' + selectedSvc.name + ' (PHP ' + selectedSvc.fare + '). Tap Claim to lock it.';
     });
 
     aaClaimBtn.addEventListener('click', () => {
@@ -1234,33 +1240,33 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
       const fee = Math.round(selectedSvc.fare * 0.1);
       aaContSt.textContent = 'ASSIGNED'; aaContSt.className = 'sim-status ok';
       aaCustSt.textContent = 'CONTRACTOR EN ROUTE';
-      aaContLog.textContent = openJobId + ' locked exclusively to Contractor #042. Stale offers purged for other riders.';
-      aaCustLog.textContent = openJobId + ' confirmed! Live ETA active on Customer map.';
+      aaContLog.textContent = openJobId + ' locked exclusively to Contractor #042. Stale offers cleared for other riders.';
+      aaCustLog.textContent = openJobId + ' confirmed. Live ETA active on Customer map.';
       aaLedgerLog.textContent = 'LEDGER POSTED: -PHP ' + fee + ' / +PHP ' + fee + ' (Net Drift: PHP 0.00).';
     });
 
     document.getElementById('aa-reset-btn').addEventListener('click', resetAlistoSim);
 
-    /* ---- 5. MISSION SELECTOR & DIRECT COMMS ---- */
+    /* 5. Contact switcher + copy buttons */
     const missions = {
       custom: {
-        subject: 'Custom Software Inquiry — Alisto Network PH',
-        track: 'Enterprise ERP / Comms / Logistics Build',
-        body: "Hi DA,\n\nWe'd like to discuss a custom software build (ERP / internal comms / logistics / bespoke tool) for our operations.\n\nCompany / Team:\nCore workflow to solve:\nPreferred call/chat schedule:"
+        subject: 'Custom Software Inquiry - Alisto Network PH',
+        track: 'ERP / Company Comms / Logistics / Awesome Software',
+        body: "Hi DA,\n\nWe'd like to talk about a custom software build (ERP, company comms, logistics, or an awesome platform) for our team.\n\nCompany / Team:\nWhat we want to solve:\nBest time to call or chat:"
       },
       partner: {
-        subject: 'Strategic Partnership & Co-Incorporation — Alisto Network PH',
-        track: 'Pre-Incorporation & Venture Scaling',
-        body: "Hi DA,\n\nI'm reaching out regarding strategic partnership / co-incorporation opportunities with Alisto Network PH.\n\nBackground / Role:\nHow we might collaborate:\nPreferred time to connect:"
+        subject: 'Strategic Partnership - Alisto Network PH',
+        track: 'Pre-Incorporation & Co-Incorporation',
+        body: "Hi DA,\n\nI'm reaching out about strategic partnership or co-incorporation opportunities with Alisto Network PH.\n\nBackground / Role:\nHow we might work together:\nBest time to connect:"
       },
       sentinel: {
-        subject: 'Project Sentinel Pilot Inquiry — Alisto Network PH',
-        track: 'LGU / School / Estate Rescue Dispatch Pilot',
-        body: "Hi DA,\n\nWe'd like to explore a Project Sentinel deployment or briefing for our institution / municipality.\n\nOrganization / LGU:\nEstimated coverage:\nPreferred schedule:"
+        subject: 'Project Sentinel Pilot - Alisto Network PH',
+        track: 'School / Estate / Barangay / LGU Dispatch Pilot',
+        body: "Hi DA,\n\nWe'd like to schedule a Project Sentinel demo or discuss a pilot for our organization / LGU.\n\nOrganization / LGU:\nCoverage area:\nPreferred schedule:"
       },
       alisto: {
-        subject: 'Alisto App Commercial Alliance — Alisto Network PH',
-        track: 'Regional Skills Marketplace Rollout',
+        subject: 'Alisto App Commercial Partnership - Alisto Network PH',
+        track: 'Local Skills Marketplace Rollout',
         body: "Hi DA,\n\nWe're interested in exploring a commercial or regional rollout partnership for Alisto App.\n\nOrganization / Area:\nPartnership idea:\nPreferred schedule:"
       }
     };
@@ -1272,7 +1278,7 @@ Hi DA, we'd like to discuss a custom software build for our operations...</div>
     function selectMission(key) {
       const m = missions[key] || missions.custom;
       missionCards.forEach(c => c.classList.toggle('active', c.dataset.mission === key));
-      briefEl.textContent = 'SUBJECT: ' + m.subject + '\nTRACK: ' + m.track + '\n\n' + m.body.split('\n')[0] + ' ' + m.body.split('\n')[2];
+      briefEl.textContent = 'SUBJECT: ' + m.subject + '\nTOPIC: ' + m.track + '\n\n' + m.body.split('\n')[0] + ' ' + m.body.split('\n')[2];
       mailtoCta.href = 'mailto:AlistoNetworkPH@gmail.com?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
     }
 
