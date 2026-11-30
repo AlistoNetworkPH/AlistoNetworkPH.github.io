@@ -1417,12 +1417,12 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
       });
 
       Promise.all([
-        fetch('assets/founder/founder_sprites.json').then(r => r.json()),
+        fetch('assets/founder/founder_sprites.json?v=2').then(r => r.json()),
         new Promise((res, rej) => {
           const im = new Image();
           im.onload = () => res(im);
           im.onerror = rej;
-          im.src = 'assets/founder/founder_sprites.webp';
+          im.src = 'assets/founder/founder_sprites.webp?v=2';
         })
       ]).then(([manifest, im]) => {
         anims = manifest.animations;
