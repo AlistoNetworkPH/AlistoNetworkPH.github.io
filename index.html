@@ -496,6 +496,53 @@
     }
     .copy-btn:hover { background: rgba(56, 189, 248, 0.28); }
 
+
+    /* ---- FOUNDER & CHIEF ARCHITECT STAGE ---- */
+    .founder-card {
+      display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: center;
+      padding: 24px; border-radius: 18px;
+      background:
+        radial-gradient(circle at 18% 50%, rgba(2, 132, 199, 0.16), transparent 55%),
+        var(--bg-card);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+    }
+    .founder-stage {
+      position: relative; border-radius: 14px; overflow: hidden;
+      background: linear-gradient(180deg, #070d1c 0%, #0b1528 72%, #111827 72%, #070a12 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      aspect-ratio: 4 / 3; cursor: pointer; user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .founder-stage canvas {
+      width: 100%; height: 100%; display: block;
+      image-rendering: pixelated; image-rendering: crisp-edges;
+    }
+    .founder-pill {
+      position: absolute; top: 10px; left: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700;
+      letter-spacing: 0.06em; padding: 4px 9px; border-radius: 999px;
+      color: var(--amber); background: rgba(7, 10, 18, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      pointer-events: none;
+    }
+    .founder-bio h3 {
+      font-family: 'Orbitron', sans-serif; font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      color: #fff; margin-bottom: 4px;
+    }
+    .founder-role {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      color: var(--sky); margin-bottom: 14px; letter-spacing: 0.05em;
+    }
+    .founder-bio p { color: #cbd5e1; font-size: 0.94rem; margin-bottom: 12px; }
+    .founder-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .founder-spec {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      padding: 5px 10px; border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border); color: #e2e8f0;
+    }
+    @media (max-width: 900px) { .founder-card { grid-template-columns: 1fr; } }
+
     footer { border-top: 1px solid var(--border); padding: 30px 0 42px; color: var(--muted); font-size: 0.82rem; }
     .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
@@ -552,6 +599,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#arena">Live Demos</a>
         <a href="#how-we-work">How We Work</a>
+        <a href="#founder">Founder</a>
         <a href="#contact">Partner / Contact</a>
       </nav>
 
@@ -912,6 +960,37 @@
               <li><span class="vs-mark good">[+]</span><span>Lean, hardened builds across native Android APKs, web consoles, and locked databases.</span></li>
               <li><span class="vs-mark good">[+]</span><span>Custom ERPs, company comms, logistics tools, and awesome software built around your real ops.</span></li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ABOUT THE FOUNDER & CHIEF SYSTEMS ARCHITECT -->
+    <section id="founder" class="band">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-eyebrow">ABOUT THE FOUNDER</div>
+          <h2>Meet the Chief Systems Architect.</h2>
+        </div>
+
+        <div class="founder-card">
+          <div class="founder-stage" id="founder-stage" title="DA Cortez">
+            <canvas id="founder-canvas" width="360" height="270" aria-label="Animated pixel sprite of DA Cortez"></canvas>
+            <span class="founder-pill" id="founder-badge">CHIEF ARCHITECT &bull; PH</span>
+          </div>
+
+          <div class="founder-bio">
+            <h3>DA Cortez</h3>
+            <div class="founder-role">FOUNDER &amp; CHIEF SYSTEMS ARCHITECT &bull; ALISTO NETWORK PH</div>
+            <p>Computer Engineer and full-lifecycle systems architect designing and building the company's software end-to-end alongside a handpicked specialist team. From PostgreSQL database schemas and native Android Kotlin APKs to 24/7 static cloud consoles, every line of architecture is built to survive real-world Philippine field conditions.</p>
+            <p>Both Project Sentinel and Alisto App were self-funded and shipped into live portals before filing incorporation papers. If you partner with Alisto Network PH or commission a custom system, you deal straight with the builder.</p>
+            <div class="founder-specs">
+              <span class="founder-spec">Full-Lifecycle Architecture</span>
+              <span class="founder-spec">Native Android Kotlin</span>
+              <span class="founder-spec">Custom ERP &amp; Logistics</span>
+              <span class="founder-spec">Security-First Releases</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1296,6 +1375,143 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         }
       });
     });
+
+    /* 6. Interactive Founder Sprite Renderer (Idle -> Smoke Break -> Tap for Cafe Racer Ride) */
+    (() => {
+      const stage = document.getElementById('founder-stage');
+      const canvas = document.getElementById('founder-canvas');
+      const badge = document.getElementById('founder-badge');
+      if (!stage || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+
+      let spriteImg = null;
+      let anims = null;
+      let state = 'idle';
+      let frameIdx = 0;
+      let accMs = 0;
+      let stateMs = 0;
+      let roadOffset = 0;
+      const puffs = [];
+
+      const fpsMap = { idle: 5.5, smoke: 5.5, ride: 10, turbo: 13 };
+      const badgeMap = {
+        idle: 'CHIEF ARCHITECT • PH',
+        smoke: 'ARCHITECTURE BREAK',
+        ride: 'SHIPPING TO PROD',
+        turbo: 'FULL THROTTLE'
+      };
+
+      function setState(next) {
+        state = next;
+        frameIdx = 0;
+        accMs = 0;
+        stateMs = 0;
+        if (badge && badgeMap[next]) badge.textContent = badgeMap[next];
+      }
+
+      stage.addEventListener('click', () => {
+        if (!anims) return;
+        if (state === 'ride') setState('turbo');
+        else setState('ride');
+      });
+
+      Promise.all([
+        fetch('assets/founder/founder_sprites.json').then(r => r.json()),
+        new Promise((res, rej) => {
+          const im = new Image();
+          im.onload = () => res(im);
+          im.onerror = rej;
+          im.src = 'assets/founder/founder_sprites.webp';
+        })
+      ]).then(([manifest, im]) => {
+        anims = manifest.animations;
+        spriteImg = im;
+        let lastTs = performance.now();
+
+        function loop(now) {
+          const dt = Math.min(80, now - lastTs);
+          lastTs = now;
+          accMs += dt;
+          stateMs += dt;
+
+          const frames = anims[state] || anims.idle;
+          const stepMs = 1000 / (fpsMap[state] || 6);
+          if (accMs >= stepMs) {
+            accMs -= stepMs;
+            frameIdx = (frameIdx + 1) % frames.length;
+          }
+
+          if (state === 'idle' && stateMs > 4600) {
+            setState('smoke');
+          } else if (state === 'smoke' && stateMs > (anims.smoke.length * (1000 / fpsMap.smoke) * 1.15)) {
+            setState('idle');
+          } else if (state === 'ride' && stateMs > 2300) {
+            setState('turbo');
+          } else if (state === 'turbo' && stateMs > 2800) {
+            setState('idle');
+          }
+
+          const cw = canvas.width;
+          const ch = canvas.height;
+          const groundY = Math.round(ch * 0.84);
+          ctx.clearRect(0, 0, cw, ch);
+
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.10)';
+          ctx.lineWidth = 1;
+          for (let y = 32; y < groundY; y += 28) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
+          }
+
+          ctx.fillStyle = '#0b1222';
+          ctx.fillRect(0, groundY - 6, cw, ch - groundY + 6);
+          ctx.fillStyle = state === 'turbo' ? '#fbbf24' : '#38bdf8';
+          ctx.fillRect(0, groundY - 6, cw, 2);
+
+          const speed = state === 'turbo' ? 0.34 : (state === 'ride' ? 0.21 : 0);
+          if (speed > 0) {
+            roadOffset = (roadOffset + dt * speed) % 44;
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+            for (let x = cw - roadOffset; x > -44; x -= 44) {
+              ctx.fillRect(Math.round(x), groundY + 12, 22, 3);
+            }
+            if (Math.random() < (state === 'turbo' ? 0.45 : 0.25)) {
+              puffs.push({ x: cw * 0.34, y: groundY - 14 + (Math.random() * 6 - 3), r: 3 + Math.random() * 3, a: 0.7 });
+            }
+          }
+
+          for (let i = puffs.length - 1; i >= 0; i--) {
+            const p = puffs[i];
+            p.x -= dt * (state === 'turbo' ? 0.24 : 0.14);
+            p.y -= dt * 0.025;
+            p.r += dt * 0.008;
+            p.a -= dt * 0.0014;
+            if (p.a <= 0) { puffs.splice(i, 1); continue; }
+            ctx.fillStyle = 'rgba(148, 163, 184,' + p.a.toFixed(2) + ')';
+            ctx.fillRect(Math.round(p.x), Math.round(p.y), Math.round(p.r), Math.round(p.r));
+          }
+
+          const f = frames[frameIdx % frames.length];
+          const targetH = (state === 'ride' || state === 'turbo') ? 132 : 148;
+          const scale = targetH / f.h;
+          const dw = Math.round(f.w * scale);
+          const dh = Math.round(f.h * scale);
+          const bob = (state === 'ride' || state === 'turbo') ? Math.round(Math.sin(now * 0.03) * 1.5) : 0;
+          const dx = Math.round((cw - dw) / 2);
+          const dy = Math.round(groundY - dh + bob);
+
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+          ctx.beginPath();
+          ctx.ellipse(cw / 2, groundY + 2, Math.max(28, dw * 0.36), 7, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.drawImage(spriteImg, f.x, f.y, f.w, f.h, dx, dy, dw, dh);
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      }).catch(() => {});
+    })();
+
   })();
   </script>
 </body>
