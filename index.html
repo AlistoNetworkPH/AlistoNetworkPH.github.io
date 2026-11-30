@@ -1508,127 +1508,131 @@
     }
 
 
-    /* ---- MOBILE TRANSFORMER ANIMATIONS ---- */
-    @keyframes tfTransformNext {
+    /* ---- MOBILE TRANSFORMER ANIMATIONS (EXTRUDE FIRST -> FOLD & REVEAL) ---- */
+    @keyframes tfChassisExtrudeNext {
       0% {
-        opacity: 0;
-        transform: perspective(1100px) rotateX(-16deg) rotateY(12deg) scale(0.91);
-        clip-path: inset(0 16% 0 16% round 14px);
-        filter: brightness(1.35);
+        opacity: 0.72;
+        transform: perspective(1200px) translate3d(18px, 0, 0px) rotateX(0deg) rotateY(4deg) scale(0.985);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
       }
-      45% {
+      38% {
         opacity: 1;
-        transform: perspective(1100px) rotateX(4deg) rotateY(-2deg) scale(1.018);
-        clip-path: inset(0 0% 0 0% round 14px);
-        filter: brightness(1.12);
+        transform: perspective(1200px) translate3d(0, -4px, 46px) rotateX(5deg) rotateY(8deg) scale(1.032);
+        box-shadow: -10px 26px 52px rgba(0, 0, 0, 0.68), 0 0 28px var(--tf-seam, rgba(56, 189, 248, 0.32));
       }
-      72% {
-        transform: perspective(1100px) rotateX(-1.5deg) rotateY(0.8deg) scale(0.994);
-        filter: brightness(1.02);
+      52% {
+        transform: perspective(1200px) translate3d(0, 0, 28px) rotateX(2deg) rotateY(3deg) scale(1.015);
       }
       100% {
         opacity: 1;
-        transform: perspective(1100px) rotateX(0deg) rotateY(0deg) scale(1);
-        clip-path: inset(0 0% 0 0% round 14px);
-        filter: brightness(1);
+        transform: perspective(1200px) translate3d(0, 0, 0px) rotateX(0deg) rotateY(0deg) scale(1);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
       }
     }
-    @keyframes tfTransformPrev {
+    @keyframes tfChassisExtrudePrev {
       0% {
-        opacity: 0;
-        transform: perspective(1100px) rotateX(-16deg) rotateY(-12deg) scale(0.91);
-        clip-path: inset(0 16% 0 16% round 14px);
-        filter: brightness(1.35);
+        opacity: 0.72;
+        transform: perspective(1200px) translate3d(-18px, 0, 0px) rotateX(0deg) rotateY(-4deg) scale(0.985);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
       }
-      45% {
+      38% {
         opacity: 1;
-        transform: perspective(1100px) rotateX(4deg) rotateY(2deg) scale(1.018);
-        clip-path: inset(0 0% 0 0% round 14px);
-        filter: brightness(1.12);
+        transform: perspective(1200px) translate3d(0, -4px, 46px) rotateX(5deg) rotateY(-8deg) scale(1.032);
+        box-shadow: 10px 26px 52px rgba(0, 0, 0, 0.68), 0 0 28px var(--tf-seam, rgba(56, 189, 248, 0.32));
       }
-      72% {
-        transform: perspective(1100px) rotateX(-1.5deg) rotateY(-0.8deg) scale(0.994);
-        filter: brightness(1.02);
+      52% {
+        transform: perspective(1200px) translate3d(0, 0, 28px) rotateX(2deg) rotateY(-3deg) scale(1.015);
       }
       100% {
         opacity: 1;
-        transform: perspective(1100px) rotateX(0deg) rotateY(0deg) scale(1);
-        clip-path: inset(0 0% 0 0% round 14px);
-        filter: brightness(1);
+        transform: perspective(1200px) translate3d(0, 0, 0px) rotateX(0deg) rotateY(0deg) scale(1);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
       }
     }
-    @keyframes tfSeamSweep {
-      0%   { opacity: 0.95; transform: translateY(-100%); }
-      100% { opacity: 0;    transform: translateY(220%); }
-    }
-    @keyframes tfBuildModule {
+    @keyframes tfPartFoldUnfold {
       0% {
-        opacity: 0.18;
-        transform: perspective(900px) rotateX(-14deg) scale(0.96);
-        filter: brightness(1.25);
-      }
-      55% {
         opacity: 1;
-        transform: perspective(900px) rotateX(2.5deg) scale(1.01);
-        filter: brightness(1.06);
+        transform: perspective(950px) translate3d(0, 0, 18px) rotateX(0deg) scale(1);
+      }
+      36% {
+        opacity: 1;
+        transform: perspective(950px) translate3d(0, -3px, 34px) rotateX(4deg) scale(1.022);
+      }
+      54% {
+        opacity: 0.05;
+        transform: perspective(950px) translate3d(0, -10px, 12px) rotateX(-68deg) scale(0.95);
+      }
+      56% {
+        opacity: 0.05;
+        transform: perspective(950px) translate3d(0, 10px, 12px) rotateX(68deg) scale(0.95);
+      }
+      84% {
+        opacity: 1;
+        transform: perspective(950px) translate3d(0, -1px, 6px) rotateX(-5deg) scale(1.008);
       }
       100% {
         opacity: 1;
-        transform: perspective(900px) rotateX(0deg) scale(1);
-        filter: brightness(1);
+        transform: perspective(950px) translate3d(0, 0, 0px) rotateX(0deg) scale(1);
       }
     }
-    @keyframes tfHydraulicSnap {
-      0%   { transform: scale(0.91); }
-      50%  { transform: scale(1.05); }
-      80%  { transform: scale(0.985); }
-      100% { transform: scale(1); }
+    @keyframes tfExtrudeScan {
+      0%   { opacity: 0;    transform: translateY(-90%); }
+      35%  { opacity: 0.9;  transform: translateY(45%); }
+      100% { opacity: 0;    transform: translateY(230%); }
+    }
+    @keyframes tfBtnLock {
+      0%   { transform: translateZ(0) scale(0.94); }
+      45%  { transform: translateZ(14px) scale(1.05); }
+      100% { transform: translateZ(0) scale(1); }
     }
 
     @media (max-width: 960px), (max-height: 540px) and (orientation: landscape) {
-      .browser-frame.tf-anim-next,
-      .browser-frame.tf-anim-prev {
+      .browser-frame.tf-extrude-next,
+      .browser-frame.tf-extrude-prev {
         position: relative;
-        overflow: hidden;
-        transform-origin: center top;
-        will-change: transform, opacity, clip-path;
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
+        will-change: transform, box-shadow;
       }
-      .browser-frame.tf-anim-next {
-        animation: tfTransformNext 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      .browser-frame.tf-extrude-next {
+        animation: tfChassisExtrudeNext 0.96s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      .browser-frame.tf-anim-prev {
-        animation: tfTransformPrev 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      .browser-frame.tf-extrude-prev {
+        animation: tfChassisExtrudePrev 0.96s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      .browser-frame.tf-anim-next::after,
-      .browser-frame.tf-anim-prev::after {
+      .browser-frame.tf-extrude-next::after,
+      .browser-frame.tf-extrude-prev::after {
         content: "";
         position: absolute;
         inset: 0;
-        height: 42%;
+        height: 36%;
         pointer-events: none;
         z-index: 30;
-        background: linear-gradient(180deg, transparent, var(--tf-seam, rgba(56, 189, 248, 0.45)), transparent);
-        animation: tfSeamSweep 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+        background: linear-gradient(180deg, transparent, var(--tf-seam, rgba(56, 189, 248, 0.48)), transparent);
+        animation: tfExtrudeScan 0.92s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .tf-part-fold {
+        transform-origin: top center;
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
+        animation: tfPartFoldUnfold 0.92s cubic-bezier(0.22, 1, 0.36, 1) var(--tf-delay, 0ms) both;
+        will-change: transform, opacity;
       }
       .stage-pill.tf-pill-snap,
       .side-btn.tf-pill-snap {
-        animation: tfHydraulicSnap 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .tf-build-swap {
-        transform-origin: center top;
-        animation: tfBuildModule 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-        will-change: transform, opacity;
+        transform-style: preserve-3d;
+        animation: tfBtnLock 0.36s cubic-bezier(0.22, 1, 0.36, 1);
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .browser-frame.tf-anim-next,
-      .browser-frame.tf-anim-prev,
-      .browser-frame.tf-anim-next::after,
-      .browser-frame.tf-anim-prev::after,
+      .browser-frame.tf-extrude-next,
+      .browser-frame.tf-extrude-prev,
+      .browser-frame.tf-extrude-next::after,
+      .browser-frame.tf-extrude-prev::after,
+      .tf-part-fold,
       .stage-pill.tf-pill-snap,
-      .side-btn.tf-pill-snap,
-      .tf-build-swap {
+      .side-btn.tf-pill-snap {
         animation: none !important;
       }
     }
@@ -3949,7 +3953,7 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
     })();
 
 
-    /* 11. Mobile Transformer Animations (3D Chassis Fold/Lock + Energy Seam) */
+    /* 11. Mobile Transformer Animations (Extrude First -> Individual Element Fold & Reveal) */
     (() => {
       const pills = Array.from(document.querySelectorAll('.stage-pill'));
       const frames = Array.from(document.querySelectorAll('.browser-frame'));
@@ -3958,21 +3962,66 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
 
       const mobileMq = window.matchMedia('(max-width: 960px), (max-height: 540px) and (orientation: landscape)');
       const seamColors = [
-        'rgba(56, 189, 248, 0.45)',  /* Slide 0: What We Build (Cyan) */
-        'rgba(248, 113, 113, 0.45)', /* Slide 1: Project Sentinel (Red) */
-        'rgba(52, 211, 153, 0.45)'   /* Slide 2: Alisto App (Emerald) */
+        'rgba(56, 189, 248, 0.48)',  /* Slide 0: What We Build (Cyan) */
+        'rgba(248, 113, 113, 0.48)', /* Slide 1: Project Sentinel (Red) */
+        'rgba(52, 211, 153, 0.48)'   /* Slide 2: Alisto App (Emerald) */
       ];
       let lastSlideIdx = Math.max(0, pills.findIndex(p => p.classList.contains('active')));
 
-      function triggerAnim(el, cls, seamColor) {
+      function collectFoldableParts(container) {
+        if (!container) return [];
+        const candidates = Array.from(container.querySelectorAll(
+          '.browser-chrome, .arena-dash > div, .sim-grid-3 > *, .sim-grid-2 > *, .dev-grid-3 > *, .dev-grid-2 > *, .kpi-strip, .dual-cards > *'
+        ));
+        /* Filter out elements nested inside an already-selected foldable part so nested hinges don't double-fold */
+        return candidates.filter((el, idx) =>
+          !candidates.some((other, oIdx) => oIdx !== idx && other.contains(el))
+        ).slice(0, 8);
+      }
+
+      function clearAnimClasses(el) {
         if (!el) return;
-        el.classList.remove('tf-anim-next', 'tf-anim-prev', 'tf-pill-snap', 'tf-build-swap');
-        if (seamColor) el.style.setProperty('--tf-seam', seamColor);
-        void el.offsetWidth;
-        el.classList.add(cls);
-        el.addEventListener('animationend', (ev) => {
-          if (ev.target === el) el.classList.remove(cls);
-        }, { once: true });
+        el.classList.remove('tf-extrude-next', 'tf-extrude-prev', 'tf-part-fold', 'tf-pill-snap');
+        el.style.removeProperty('--tf-delay');
+      }
+
+      function runExtrudeAndFold(container, chassisCls, seamColor) {
+        if (!container) return;
+        const parts = collectFoldableParts(container);
+
+        clearAnimClasses(container);
+        parts.forEach(clearAnimClasses);
+
+        if (seamColor) container.style.setProperty('--tf-seam', seamColor);
+        void container.offsetWidth;
+
+        if (chassisCls) {
+          container.classList.add(chassisCls);
+          container.addEventListener('animationend', (ev) => {
+            if (ev.target === container) container.classList.remove(chassisCls);
+          }, { once: true });
+        }
+
+        parts.forEach((part, i) => {
+          const delayMs = Math.min(i * 65, 260);
+          part.style.setProperty('--tf-delay', delayMs + 'ms');
+          void part.offsetWidth;
+          part.classList.add('tf-part-fold');
+          part.addEventListener('animationend', (ev) => {
+            if (ev.target === part) {
+              part.classList.remove('tf-part-fold');
+              part.style.removeProperty('--tf-delay');
+            }
+          }, { once: true });
+        });
+      }
+
+      function triggerPillSnap(btn) {
+        if (!btn) return;
+        btn.classList.remove('tf-pill-snap');
+        void btn.offsetWidth;
+        btn.classList.add('tf-pill-snap');
+        btn.addEventListener('animationend', () => btn.classList.remove('tf-pill-snap'), { once: true });
       }
 
       function onSlideChange() {
@@ -3987,25 +4036,27 @@ Hi DA, we'd like to talk about a custom build for our team...</div>
         lastSlideIdx = nextIdx;
         if (!mobileMq.matches) return;
 
-        triggerAnim(
+        triggerPillSnap(pills[nextIdx]);
+        runExtrudeAndFold(
           frames[nextIdx],
-          goingForward ? 'tf-anim-next' : 'tf-anim-prev',
+          goingForward ? 'tf-extrude-next' : 'tf-extrude-prev',
           seamColors[nextIdx] || seamColors[0]
         );
-        triggerAnim(pills[nextIdx], 'tf-pill-snap');
       }
 
       const obs = new MutationObserver(onSlideChange);
       pills.forEach(p => obs.observe(p, { attributes: true, attributeFilter: ['class'] }));
 
-      /* 3D mechanical flip-lock for What We Build options on mobile */
+      /* Extrude & fold individual What We Build panels on mobile */
       const buildAnchor = document.getElementById('f-c1-title');
       const buildPanel = buildAnchor ? (buildAnchor.closest('.arena-dash > div:last-child') || buildAnchor.parentElement) : null;
       sideBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           if (!mobileMq.matches) return;
-          triggerAnim(btn, 'tf-pill-snap');
-          if (buildPanel) triggerAnim(buildPanel, 'tf-build-swap');
+          triggerPillSnap(btn);
+          if (buildPanel) {
+            runExtrudeAndFold(buildPanel, null, 'rgba(56, 189, 248, 0.45)');
+          }
         });
       });
     })();
